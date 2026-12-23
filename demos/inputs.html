@@ -1,9 +1,8 @@
 <!--
-  Inputs — broad native form-control showcase
-  Covers: text/email/password/search/url/tel/number/date/time, datalist, selects,
-  textarea, checkbox/radio groups, range/output, color, file, read-only,
-  disabled, reset, and submit. Uses the small Neo grid layer for the 1/4 + 3/4
-  label/control layout.
+  Inputs — complete native form-control showcase
+  Covers: native switch, checkbox, radio, range/output, text/email/password/search/url/tel/number/date/time,
+  datalist, selects, textarea, color, file, read-only, disabled, reset, and submit.
+  Every control uses app.css reset-layer defaults with zero component classes; utilities override cleanly where needed.
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -13,54 +12,110 @@
   <title>Inputs — tachyons-neo demo</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../tachyons.css">
+  <link rel="stylesheet" href="../app.css">
   <style>
-    .form-control {
-      height: 2.5rem;
-    }
-
-    .form-choice {
-      width: 1.125rem;
-      height: 1.125rem;
-      flex: 0 0 auto;
+    .field-plain:focus-visible {
+      box-shadow: none;
     }
   </style>
 </head>
-<body class="pa4 pa5-ns sans-serif bg-near-white near-black lh-copy">
+<body class="pa4 pa5-ns sans-serif bg-surface-base text-1 lh-copy">
 
-  <main class="mw7 root">
-    <h1 class="f2 fw7 lh-title mt0 mb4">Inputs</h1>
+  <main class="mw7 center root flex flex-column g4">
+    <header class="flex flex-column g1 pb3 bb b--border-1">
+      <a href="./" class="link f7 text-3 hover-text-1 mb2">&larr; Demos</a>
+      <h1 class="f3 fw6 lh-title ma0">Inputs</h1>
+      <p class="f6 text-2 ma0">Default HTML form elements styled cleanly in <code>app.css</code> <code>@layer reset</code>—no class soup required.</p>
+    </header>
 
     <form action="#" class="grid gtc1 gtc4-m g3 g4-m">
-      <label for="title" class="fw6 pt2">Text input</label>
-      <input id="title" name="title" type="text" class="form-control input-reset ba b--black-30 br2 ph3 pv2 w-100 csp3-m bg-white near-black lh-copy" placeholder="The title">
+      <div class="f6 fw5 pv1">Switches</div>
+      <fieldset class="bn pa0 ma0 csp3-m flex flex-column g2">
+        <legend class="clip">Switches</legend>
+        <label class="flex items-center justify-between g3 pointer f6 select-none">
+          <span>Automatic dark mode</span>
+          <input type="checkbox" switch checked>
+        </label>
+        <label class="flex items-center justify-between g3 pointer f6 select-none">
+          <span>Email digests</span>
+          <input type="checkbox" switch>
+        </label>
+        <label class="flex items-center justify-between g3 f6 text-3 select-none">
+          <span>Locked setting</span>
+          <input type="checkbox" switch disabled>
+        </label>
+      </fieldset>
 
-      <label for="email" class="fw6 pt2">Email</label>
-      <input id="email" name="email" type="email" class="form-control input-reset ba b--black-30 br2 ph3 pv2 w-100 csp3-m bg-white near-black lh-copy" placeholder="you@example.com">
+      <div class="f6 fw5 pv1">Checkboxes</div>
+      <fieldset class="bn pa0 ma0 csp3-m flex flex-column g2">
+        <legend class="clip">Checkboxes</legend>
+        <label class="flex items-center g2 pointer f6 select-none">
+          <input type="checkbox" name="features" value="grid" checked>
+          <span>Grid utilities</span>
+        </label>
+        <label class="flex items-center g2 pointer f6 select-none">
+          <input type="checkbox" name="features" value="spacing">
+          <span>Spacing scale</span>
+        </label>
+        <label class="flex items-center g2 f6 text-3 select-none">
+          <input type="checkbox" name="features" value="disabled" disabled>
+          <span>Disabled option</span>
+        </label>
+      </fieldset>
 
-      <label for="password" class="fw6 pt2">Password</label>
-      <input id="password" name="password" type="password" class="form-control input-reset ba b--black-30 br2 ph3 pv2 w-100 csp3-m bg-white near-black lh-copy" value="password">
+      <div class="f6 fw5 pv1">Radio buttons</div>
+      <fieldset class="bn pa0 ma0 csp3-m flex flex-column g2">
+        <legend class="clip">Radio buttons</legend>
+        <label class="flex items-center g2 pointer f6 select-none">
+          <input type="radio" name="density" value="compact">
+          <span>Compact</span>
+        </label>
+        <label class="flex items-center g2 pointer f6 select-none">
+          <input type="radio" name="density" value="comfortable" checked>
+          <span>Comfortable</span>
+        </label>
+        <label class="flex items-center g2 pointer f6 select-none">
+          <input type="radio" name="density" value="spacious">
+          <span>Spacious</span>
+        </label>
+      </fieldset>
 
-      <label for="search" class="fw6 pt2">Search</label>
-      <input id="search" name="search" type="search" class="form-control input-reset ba b--black-30 br2 ph3 pv2 w-100 csp3-m bg-white near-black lh-copy" placeholder="Search forms">
+      <label for="volume" class="f6 fw5 pv1">Range</label>
+      <div class="csp3-m flex items-center g3">
+        <input id="volume" name="volume" type="range" min="0" max="100" value="64" class="w-100" oninput="this.nextElementSibling.value = this.value">
+        <output for="volume" class="code f7 text-2 tnum w2 tr">64</output>
+      </div>
 
-      <label for="url" class="fw6 pt2">URL</label>
-      <input id="url" name="url" type="url" class="form-control input-reset ba b--black-30 br2 ph3 pv2 w-100 csp3-m bg-white near-black lh-copy" value="https://tachyons.io">
+      <label for="title" class="f6 fw5 pt2">Text input</label>
+      <input id="title" name="title" type="text" class="w-100 csp3-m" placeholder="The title">
 
-      <label for="phone" class="fw6 pt2">Telephone</label>
-      <input id="phone" name="phone" type="tel" class="form-control input-reset ba b--black-30 br2 ph3 pv2 w-100 csp3-m bg-white near-black lh-copy" placeholder="+1 555 123 4567">
+      <label for="email" class="f6 fw5 pt2">Email</label>
+      <input id="email" name="email" type="email" class="w-100 csp3-m" placeholder="you@example.com">
 
-      <label for="quantity" class="fw6 pt2">Number</label>
-      <input id="quantity" name="quantity" type="number" min="1" max="10" value="3" class="form-control input-reset ba b--black-30 br2 ph3 pv2 w-100 csp3-m bg-white near-black lh-copy">
+      <label for="password" class="f6 fw5 pt2">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" class="w-100 csp3-m" value="password">
 
-      <label for="appointment" class="fw6 pt2">Date</label>
-      <input id="appointment" name="appointment" type="date" value="2026-06-08" class="form-control input-reset ba b--black-30 br2 ph3 pv2 w-100 csp3-m bg-white near-black lh-copy">
+      <label for="search" class="f6 fw5 pt2">Search</label>
+      <input id="search" name="search" type="search" class="w-100 csp3-m" placeholder="Search forms">
 
-      <label for="time" class="fw6 pt2">Time</label>
-      <input id="time" name="time" type="time" value="09:30" class="form-control input-reset ba b--black-30 br2 ph3 pv2 w-100 csp3-m bg-white near-black lh-copy">
+      <label for="url" class="f6 fw5 pt2">URL</label>
+      <input id="url" name="url" type="url" class="w-100 csp3-m" value="https://tachyonsneo.com">
 
-      <label for="city" class="fw6 pt2">Datalist</label>
+      <label for="phone" class="f6 fw5 pt2">Telephone</label>
+      <input id="phone" name="phone" type="tel" class="w-100 csp3-m" placeholder="+49 30 555 0100">
+
+      <label for="quantity" class="f6 fw5 pt2">Number</label>
+      <input id="quantity" name="quantity" type="number" min="1" max="10" value="3" class="w-100 csp3-m tnum">
+
+      <label for="appointment" class="f6 fw5 pt2">Date</label>
+      <input id="appointment" name="appointment" type="date" value="2026-12-23" class="w-100 csp3-m tnum">
+
+      <label for="time" class="f6 fw5 pt2">Time</label>
+      <input id="time" name="time" type="time" value="09:30" class="w-100 csp3-m tnum">
+
+      <label for="city" class="f6 fw5 pt2">Datalist</label>
       <div class="csp3-m">
-        <input id="city" name="city" list="cities" class="form-control input-reset ba b--black-30 br2 ph3 pv2 w-100 bg-white near-black lh-copy" placeholder="Choose a city">
+        <input id="city" name="city" list="cities" class="w-100" placeholder="Choose a city">
         <datalist id="cities">
           <option value="Berlin">
           <option value="New York">
@@ -68,87 +123,47 @@
         </datalist>
       </div>
 
-      <label for="category" class="fw6 pt2">Select</label>
-      <select id="category" name="category" class="form-control ba b--black-30 br2 ph3 pv2 w-100 csp3-m bg-white near-black lh-copy">
+      <label for="category" class="f6 fw5 pt2">Select</label>
+      <select id="category" name="category" class="w-100 csp3-m">
         <option>Design systems</option>
         <option>Documentation</option>
         <option>Examples</option>
       </select>
 
-      <label for="topics" class="fw6 pt2">Multiple select</label>
-      <select id="topics" name="topics" multiple size="4" class="ba b--black-30 br2 ph3 pv2 w-100 csp3-m bg-white near-black lh-copy">
+      <label for="topics" class="f6 fw5 pt2">Multiple select</label>
+      <select id="topics" name="topics" multiple size="4" class="w-100 csp3-m">
         <option selected>Layout</option>
         <option>Typography</option>
         <option>Color</option>
         <option>Interaction</option>
       </select>
 
-      <label for="description" class="fw6 pt2">Textarea</label>
-      <textarea id="description" name="description" rows="4" class="input-reset ba b--black-30 br2 ph3 pv2 w-100 csp3-m bg-white near-black lh-copy">Description</textarea>
+      <label for="description" class="f6 fw5 pt2">Textarea</label>
+      <textarea id="description" name="description" rows="3" class="w-100 csp3-m">Description</textarea>
 
-      <div class="fw6 pv2">Checkboxes</div>
-      <fieldset class="bn pa0 ma0 csp3-m">
-        <legend class="clip">Checkboxes</legend>
-        <label class="flex items-center g2 mb2">
-          <input type="checkbox" name="features" value="grid" class="form-choice" checked>
-          <span>Grid utilities</span>
-        </label>
-        <label class="flex items-center g2 mb2">
-          <input type="checkbox" name="features" value="spacing" class="form-choice">
-          <span>Spacing scale</span>
-        </label>
-        <label class="flex items-center g2">
-          <input type="checkbox" name="features" value="disabled" class="form-choice" disabled>
-          <span class="o-50">Disabled option</span>
-        </label>
-      </fieldset>
+      <label for="accent" class="f6 fw5 pv1">Color</label>
+      <input id="accent" name="accent" type="color" value="#0070f3" class="csp3-m">
 
-      <div class="fw6 pv2">Radio buttons</div>
-      <fieldset class="bn pa0 ma0 csp3-m">
-        <legend class="clip">Radio buttons</legend>
-        <label class="flex items-center g2 mb2">
-          <input type="radio" name="density" value="compact" class="form-choice">
-          <span>Compact</span>
-        </label>
-        <label class="flex items-center g2 mb2">
-          <input type="radio" name="density" value="comfortable" class="form-choice" checked>
-          <span>Comfortable</span>
-        </label>
-        <label class="flex items-center g2">
-          <input type="radio" name="density" value="spacious" class="form-choice">
-          <span>Spacious</span>
-        </label>
-      </fieldset>
+      <label for="attachment" class="f6 fw5 pv1">File</label>
+      <input id="attachment" name="attachment" type="file" class="csp3-m">
 
-      <label for="volume" class="fw6 pv2">Range</label>
-      <div class="csp3-m flex items-center g3">
-        <input id="volume" name="volume" type="range" min="0" max="100" value="64" class="w-100">
-        <output for="volume">64</output>
-      </div>
+      <label for="readonly" class="f6 fw5 pt2">Read-only</label>
+      <input id="readonly" name="readonly" type="text" readonly value="Read-only value" class="w-100 csp3-m">
 
-      <label for="accent" class="fw6 pv2">Color</label>
-      <input id="accent" name="accent" type="color" value="#357edd" class="w4 h3 csp3-m">
+      <label for="disabled" class="f6 fw5 pt2">Disabled</label>
+      <input id="disabled" name="disabled" type="text" disabled value="Disabled value" class="w-100 csp3-m">
 
-      <label for="attachment" class="fw6 pv2">File</label>
-      <input id="attachment" name="attachment" type="file" class="csp3-m lh-copy">
-
-      <label for="readonly" class="fw6 pv2">Read-only</label>
-      <input id="readonly" name="readonly" type="text" readonly value="Read-only value" class="form-control input-reset ba b--black-30 br2 ph3 pv2 w-100 csp3-m bg-near-white mid-gray lh-copy">
-
-      <label for="disabled" class="fw6 pv2">Disabled</label>
-      <input id="disabled" name="disabled" type="text" disabled value="Disabled value" class="form-control input-reset ba b--black-20 br2 ph3 pv2 w-100 csp3-m bg-light-gray gray lh-copy o-60">
-
-      <div class="bt csp-full b--black-20 flex justify-between pv4">
-        <input type="reset" class="button-reset bn lh-copy link pointer bg-animate bg-black-10 hover-bg-black-20 active-dim near-black ph4 pv2 inline-flex items-center g2 flex-grow-0 self-start f5 br3" value="Reset">
-        <button type="submit" class="button-reset bn lh-copy link pointer bg-animate bg-blue hover-bg-dark-blue active-dim white ph4 pv2 inline-flex items-center g2 flex-grow-0 self-start f5 br3">Save</button>
+      <div class="bt csp-full b--border-1 flex justify-between pt4">
+        <input type="reset" value="Reset">
+        <button type="submit" class="bg-accent on-accent">Save</button>
       </div>
     </form>
 
-    <section class="mv5">
-      <h2 class="f3 fw7 lh-title mt0 mb3">Mega input</h2>
+    <section class="pt4 bt b--border-1">
+      <h2 class="f7 fw6 ttu tracked text-3 mt0 mb2">Utility Override (Borderless Title)</h2>
       <form action="#">
         <label for="mega_title" class="clip">Mega input</label>
-        <input id="mega_title" name="mega_title" type="text" class="input-reset f3 bn ph0 pv2 w-100 bg-white near-black lh-copy o-70 glow outline-0" placeholder="Fill this out.">
+        <input id="mega_title" name="mega_title" type="text" class="field-plain f3 fw6 bn ph0 pv2 w-100 bg-transparent text-1 lh-title outline-0" placeholder="Untitled document…">
       </form>
     </section>
   </main>

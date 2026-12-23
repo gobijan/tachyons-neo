@@ -1,234 +1,671 @@
 ---
 layout: home
 title: Tachyons Neo
-description: A small, composable CSS toolkit with modern viewport defaults, CSS variable tokens, grid helpers, and application UI tokens.
+description: Functional CSS without a build step. One stylesheet with container queries, design tokens, cascade layers, and an optional semantic app layer.
 ---
 
 <main>
-  <section class="docs-hero ph3 ph4-ns pt4 pt5-ns pb4 bg-purple white flex flex-column justify-between">
-    <div>
-      <div class="ttu tracked f6 fw7 mb4 mb5-ns flex items-baseline">
-        <span class="tnum nowrap w3">&sect; 00</span>
-        <span>Index - A Functional CSS Toolkit</span>
+  <header class="home-hero tc">
+    <h1 class="home-title fw7 ma0">Functional CSS,<br>zero build step.</h1>
+    <p class="home-sub fw4 center mt3 mb0">
+      One stylesheet. Container queries, CSS variables, and cascade layers.
+    </p>
+
+    <div class="flex flex-wrap justify-center g2 mt4 pt2">
+      <a href="{{ '/docs/' | relative_url }}" class="link home-pill home-pill-primary focus-ring">Read the docs</a>
+      <a href="{{ site.github_url }}" class="link home-pill home-pill-secondary focus-ring">View on GitHub</a>
+    </div>
+
+    <div class="home-install pa3 tl flex flex-column flex-row-ns items-start items-center-ns justify-between g3">
+      <pre id="home-cdn-snippet" class="ma0 home-install-code code flex-auto min-w-0 w-100"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@{{ site.cdn_ref }}/tachyons.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@{{ site.cdn_ref }}/app.css"&gt;</code></pre>
+      <button type="button" id="home-copy" class="button-reset home-copy-btn pointer focus-ring select-none">Copy</button>
+    </div>
+  </header>
+
+  <section class="home-stage" aria-label="Interactive live preview">
+    <div class="home-controls flex flex-wrap items-center justify-between g2 mb3">
+      <div class="home-seg home-width-controls select-none" role="group" aria-label="Container width">
+        <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-set-width="380" aria-pressed="false">Compact</button>
+        <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-set-width="800" aria-pressed="false">Medium</button>
+        <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-set-width="full" aria-pressed="true">Full</button>
       </div>
 
-      <h1 class="lh-headline ttu fw9 ma0 f1 f-subheadline-m f-headline-l tracked-tight">
-        Tachyons<br>
-        <span class="stroke stroke-2 yellow i">Neo</span>
-      </h1>
-    </div>
-
-    <div class="grid-l gtc4-l g4-l mt5 mt6-l">
-      <div class="csp3-l">
-        <p class="f4 f3-l lh-copy measure-wide mt0 mb0">
-          A small, composable CSS toolkit. Sharper defaults for modern viewports, CSS variable design tokens, a small CSS Grid layer, and a handful of utilities for prototyping. No build step, no dependencies, one core stylesheet; add <code class="ph1 bg-black-20 white">app.css</code> for semantic application tokens.
-        </p>
-      </div>
-      <aside class="dn db-l mt0-l csp1-l">
-        <ul class="list pa0 ma0 f6 ttu tracked tnum">
-          <li class="bt b--near-black bw1 pv2 flex justify-between"><span class="fw7">{{ site.data.patches.size }}</span><span>Patch sets</span></li>
-          <li class="bt b--near-black bw1 pv2 flex justify-between"><span class="fw7">03</span><span>Query steps</span></li>
-          <li class="bt b--near-black bw1 pv2 flex justify-between"><span class="fw7">00</span><span>Build steps</span></li>
-          <li class="bt bb b--near-black bw1 pv2 flex justify-between"><span class="fw7">01</span><span>Core file</span></li>
-        </ul>
-      </aside>
-    </div>
-  </section>
-
-  <section id="install" class="bt b--near-black bw1 bw2-ns ph3 ph4-ns pt4 pt5-ns pb4 pb5-ns">
-    <div class="ttu tracked f6 fw7 mb4 mb5-ns flex items-baseline">
-      <span class="tnum nowrap w3">&sect; 01</span>
-      <span>Install</span>
-    </div>
-
-    <div class="grid-l gtc3-l g4-l mb4 mb5-ns">
-      <div class="csp2-l">
-        <p class="f4 f3-l lh-copy measure-wide mt0 mb0">
-          Drop the core stylesheet in and go. Page-level responsive utilities work by default. Load it from jsDelivr, vendor it with curl, or copy the file into your project. Add <code class="ph1 bg-light-blue near-black">app.css</code> after it when product UI needs semantic light/dark tokens.
-        </p>
-      </div>
-    </div>
-
-    <div class="grid-l gtc2-l g3">
-      <article>
-        <h3 class="ttu tracked f6 fw7 mt0 mb3 bt b--near-black bw1 pt3">CDN - {% if site.cdn_ref == 'main' %}development{% else %}pinned{% endif %}</h3>
-        <pre class="ma0 code-panel f6 lh-copy"><code>&lt;link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@{{ site.cdn_ref }}/tachyons.css"&gt;
-&lt;link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@{{ site.cdn_ref }}/app.css"&gt;</code></pre>
-      </article>
-
-      <article class="mt4 mt0-l">
-        <h3 class="ttu tracked f6 fw7 mt0 mb3 bt b--near-black bw1 pt3">Local files</h3>
-        <pre class="ma0 code-panel f6 lh-copy"><code>&lt;link rel="stylesheet" href="/tachyons.css"&gt;
-&lt;link rel="stylesheet" href="/app.css"&gt;</code></pre>
-      </article>
-    </div>
-  </section>
-
-  <section id="principles" class="bt b--near-black bw1 bw2-ns ph3 ph4-ns pt4 pt5-ns pb4 pb5-ns bg-white">
-    <div class="ttu tracked f6 fw7 mb4 mb5-ns flex items-baseline">
-      <span class="tnum nowrap w3">&sect; 02</span>
-      <span>Principles</span>
-    </div>
-
-    <div class="grid-l gtc4-l g3">
-      <article class="bt b--near-black bw1 pt3">
-        <h2 class="ttu tracked f5 fw7 mt0 mb3">Composable</h2>
-        <p class="lh-copy ma0">Build interface pieces from small utilities instead of waiting for a component abstraction.</p>
-      </article>
-      <article class="bt b--near-black bw1 pt3">
-        <h2 class="ttu tracked f5 fw7 mt0 mb3">Readable</h2>
-        <p class="lh-copy ma0">Use a stable type scale, measures, and high-contrast color combinations by default.</p>
-      </article>
-      <article class="bt b--near-black bw1 pt3">
-        <h2 class="ttu tracked f5 fw7 mt0 mb3">Responsive</h2>
-        <p class="lh-copy ma0">Keep the familiar suffixes, but move them onto container queries for modern layouts.</p>
-      </article>
-      <article class="bt b--near-black bw1 pt3">
-        <h2 class="ttu tracked f5 fw7 mt0 mb3">Layered</h2>
-        <p class="lh-copy ma0">Use cascade layers so reset, utilities, app helpers, debug helpers, and project CSS compose predictably.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="modules" class="bt b--near-black bw1 bw2-ns ph3 ph4-ns pt4 pt5-ns pb4 pb5-ns">
-    <div class="ttu tracked f6 fw7 mb4 mb5-ns flex items-baseline">
-      <span class="tnum nowrap w3">&sect; 03</span>
-      <span>Reference Modules</span>
-    </div>
-
-    <div class="grid-l gtc3-l g3">
-      {% for module in site.data.modules %}
-        <a href="{{ module.url | relative_url }}" class="db link near-black bg-white hover-bg-light-blue ba b--black-10 pa3 shadow-hover">
-          <h2 class="ttu tracked f5 fw7 mt0 mb3">{{ module.title }}</h2>
-          <p class="lh-copy ma0">{{ module.summary }}</p>
-          <p class="code f6 mt3 mb0">{{ module.classes }}</p>
-        </a>
-      {% endfor %}
-    </div>
-  </section>
-
-  <section id="patches" class="bt b--near-black bw1 bw2-ns ph3 ph4-ns pt4 pt5-ns pb4 pb5-ns bg-near-black light-blue">
-    <div class="ttu tracked f6 fw7 mb4 mb5-ns flex items-baseline">
-      <span class="tnum nowrap w3">&sect; 04</span>
-      <span>Neo Patches</span>
-    </div>
-
-    {% for patch in site.data.patches %}
-      <article class="bt b--light-blue bw1 pv4 flex flex-column flex-row-l g3 g0-l">
-        <div class="tnum f3 f1-l fw9 lh-solid w-100 w-10-l">{{ patch.number }}</div>
-        <div class="w-100 w-40-l pr4-l">
-          <h2 class="ttu tracked f5 f4-l fw7 mt0 mb3 white">{{ patch.title }}</h2>
-          <p class="lh-copy mt0 measure">{{ patch.summary }}</p>
+      <div class="flex flex-wrap items-center justify-center g2">
+        <div class="home-swatches select-none" role="group" aria-label="Accent seed">
+          <button type="button" class="button-reset home-swatch pointer focus-ring" data-set-accent="default" aria-label="Blue accent" aria-pressed="true" style="background: oklch(0.54 0.21 258);"></button>
+          <button type="button" class="button-reset home-swatch pointer focus-ring" data-set-accent="ink" aria-label="Monochrome accent" aria-pressed="false" style="background: var(--text-1);"></button>
+          <button type="button" class="button-reset home-swatch pointer focus-ring" data-set-accent="emerald" aria-label="Emerald accent" aria-pressed="false" style="background: oklch(0.52 0.15 152);"></button>
+          <button type="button" class="button-reset home-swatch pointer focus-ring" data-set-accent="vermilion" aria-label="Vermilion accent" aria-pressed="false" style="background: oklch(0.57 0.21 28);"></button>
+          <button type="button" class="button-reset home-swatch pointer focus-ring" data-set-accent="violet" aria-label="Violet accent" aria-pressed="false" style="background: oklch(0.52 0.21 288);"></button>
         </div>
-        <pre class="w-100 w-50-l ma0 pa3 bg-black white-80 f6 lh-copy overflow-auto"><code>{{ patch.sample | escape }}</code></pre>
-      </article>
-    {% endfor %}
-  </section>
 
-  <section id="tokens" class="bt b--near-black bw1 bw2-ns ph3 ph4-ns pt4 pt5-ns pb4 pb5-ns bg-white">
-    <div class="ttu tracked f6 fw7 mb4 mb5-ns flex items-baseline">
-      <span class="tnum nowrap w3">&sect; 05</span>
-      <span>Tokens</span>
+        <div class="home-seg select-none" role="group" aria-label="Color theme">
+          <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-set-theme="light" aria-pressed="true">Light</button>
+          <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-set-theme="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
     </div>
 
-    <div class="grid-l gtc3-l g4-l">
-      <div class="csp2-l">
-        <p class="f4 lh-copy measure-wide mt0">
-          Every design value - spacing, type scale, measures, radii, shadows, durations, and colors - is available as a custom property. The utilities and your custom CSS can speak the same language.
-        </p>
-        <pre class="ma0 code-panel f6 lh-copy"><code>.card {
-  padding: var(--spacing-3);
-  color: var(--dark-pink);
-  line-height: var(--lh-copy);
+    <div class="home-specimen-wrap">
+      <div id="home-specimen-shell" class="home-specimen-shell">
+        <div id="home-specimen" class="home-specimen root bg-surface-base text-1 ba b--border-1 overflow-hidden">
+          <div id="home-specimen-layout" class="flex flex-column flex-row-m">
+            <aside class="w-100 w5-m flex-shrink-0 bg-surface-1 bb br-m b--border-1 pa3 flex flex-column justify-between g3">
+              <div>
+                <div class="ph2 pb3">
+                  <span class="f6 fw6 text-1 lh-solid">Workspace</span>
+                </div>
+                <div class="flex flex-row flex-column-m g1 overflow-x-auto" role="tablist" aria-label="Specimen sections">
+                  <button type="button" id="tab-appearance" role="tab" aria-selected="true" aria-controls="panel-appearance" data-tab="appearance" class="button-reset home-tab pointer focus-ring flex items-center justify-between g2 ph2 pv2 f6 nowrap w-100-m">
+                    <span>Appearance</span>
+                    <span class="dn db-m code f7 text-3">1</span>
+                  </button>
+                  <button type="button" id="tab-typography" role="tab" aria-selected="false" aria-controls="panel-typography" data-tab="typography" class="button-reset home-tab pointer focus-ring flex items-center justify-between g2 ph2 pv2 f6 nowrap w-100-m">
+                    <span>Typography</span>
+                    <span class="dn db-m code f7 text-3">2</span>
+                  </button>
+                  <button type="button" id="tab-layout" role="tab" aria-selected="false" aria-controls="panel-layout" data-tab="layout" class="button-reset home-tab pointer focus-ring flex items-center justify-between g2 ph2 pv2 f6 nowrap w-100-m">
+                    <span>Layout</span>
+                    <span class="dn db-m code f7 text-3">3</span>
+                  </button>
+                  <button type="button" id="tab-tokens" role="tab" aria-selected="false" aria-controls="panel-tokens" data-tab="tokens" class="button-reset home-tab pointer focus-ring flex items-center justify-between g2 ph2 pv2 f6 nowrap w-100-m">
+                    <span>Tokens</span>
+                    <span class="dn db-m code f7 text-3">4</span>
+                  </button>
+                </div>
+              </div>
+              <div class="dn db-m pt3 bt b--border-1 ph2">
+                <div class="f7 code text-3">app.css · 4.3 KB</div>
+              </div>
+            </aside>
+
+            <div class="home-panels flex-auto min-w-0 pa3 pa4-ns">
+              <div id="panel-appearance" role="tabpanel" aria-labelledby="tab-appearance" aria-hidden="false" class="home-panel">
+                <div class="flex flex-column flex-row-ns items-start items-center-ns justify-between g3 pb3">
+                  <div class="min-w-0">
+                    <div class="f4 fw6 lh-title home-tight">Appearance</div>
+                    <div class="f6 text-2 mt1">Semantic tokens derived from one accent seed.</div>
+                  </div>
+                  <div class="flex items-center g2 flex-shrink-0">
+                    <button type="button" id="home-specimen-reset">Reset</button>
+                    <button type="button" id="home-specimen-apply" class="bg-accent on-accent bn">Apply</button>
+                  </div>
+                </div>
+
+                <div class="home-specimen-row bt b--border-1 pv3 flex flex-column flex-row-ns items-start items-center-ns justify-between g3">
+                  <div class="min-w-0">
+                    <div class="f6 fw5 text-1">Surface ramp</div>
+                    <div id="home-surface-label" class="f7 text-2 code">--surface-base · opaque oklch steps</div>
+                  </div>
+                  <div class="flex items-center g1" role="group" aria-label="Surface swatches">
+                    <button type="button" class="button-reset home-chip db br2 bg-surface-base ba b--border-1 pointer focus-ring" data-surface="--surface-base · canvas" aria-label="surface-base" aria-pressed="true"></button>
+                    <button type="button" class="button-reset home-chip db br2 bg-surface-1 ba b--border-1 pointer focus-ring" data-surface="--surface-1 · +2.5% ink" aria-label="surface-1" aria-pressed="false"></button>
+                    <button type="button" class="button-reset home-chip db br2 bg-surface-2 ba b--border-1 pointer focus-ring" data-surface="--surface-2 · +5% ink" aria-label="surface-2" aria-pressed="false"></button>
+                    <button type="button" class="button-reset home-chip db br2 bg-surface-3 ba b--border-1 pointer focus-ring" data-surface="--surface-3 · +8% ink" aria-label="surface-3" aria-pressed="false"></button>
+                    <button type="button" class="button-reset home-chip db br2 bg-surface-4 ba b--border-1 pointer focus-ring" data-surface="--surface-4 · +12% ink" aria-label="surface-4" aria-pressed="false"></button>
+                  </div>
+                </div>
+
+                <div class="home-specimen-row bt b--border-1 pv3 flex flex-column flex-row-ns items-start items-center-ns justify-between g3">
+                  <div class="min-w-0">
+                    <div class="f6 fw5 text-1">Control radius</div>
+                    <div class="f7 text-2">Adjust <code class="code f7">--radius-control</code> &amp; <code class="code f7">--radius-button</code></div>
+                  </div>
+                  <div class="home-seg select-none" role="group" aria-label="Control radius">
+                    <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-set-radius="sharp" aria-pressed="false">Sharp</button>
+                    <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-set-radius="soft" aria-pressed="false">Soft</button>
+                    <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-set-radius="pill" aria-pressed="true">Pill</button>
+                  </div>
+                </div>
+
+                <div class="home-specimen-row bt b--border-1 pv3 flex flex-column flex-row-ns items-start items-center-ns justify-between g3">
+                  <div class="min-w-0">
+                    <div class="f6 fw5 text-1">Container query</div>
+                    <div class="f7 text-2">Drag the right edge to resize .root live</div>
+                  </div>
+                  <span id="home-specimen-query" class="bg-accent-subtle text-1 ba b--accent-subtle br-pill ph2 pv1 f7 code tnum nowrap">-l · 1088px</span>
+                </div>
+
+                <div class="home-specimen-row bt b--border-1 pv3 flex flex-column flex-row-ns items-start items-center-ns justify-between g3">
+                  <div class="min-w-0">
+                    <div class="f6 fw5 text-1">Spacing rhythm</div>
+                    <div class="flex items-center g2 mt1">
+                      <span id="home-spacing-bar" class="home-spacing-bar db" style="width: 16px;"></span>
+                      <span id="home-spacing-token" class="f7 text-2 code">--spacing-3</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center g2">
+                    <input id="home-specimen-range" type="range" min="1" max="5" value="3" aria-label="Spacing step" class="home-range">
+                    <output id="home-specimen-range-out" for="home-specimen-range" class="code f7 text-2 tnum w2 tr">16px</output>
+                  </div>
+                </div>
+
+                <div class="home-specimen-row bt b--border-1 pt3 flex items-center justify-between g3">
+                  <div class="min-w-0">
+                    <div class="f6 fw5 text-1">Smooth motion</div>
+                    <div id="home-motion-label" class="f7 text-2">Duration tokens active (150ms / 250ms)</div>
+                  </div>
+                  <label class="flex items-center g2 pointer f6 text-2 select-none">
+                    <input id="home-motion-toggle" type="checkbox" switch checked aria-label="Smooth motion">
+                  </label>
+                </div>
+              </div>
+
+              <div id="panel-typography" role="tabpanel" aria-labelledby="tab-typography" aria-hidden="true" inert class="home-panel">
+                <div class="flex flex-column flex-row-ns items-start items-center-ns justify-between g3 pb3">
+                  <div class="min-w-0">
+                    <div class="f4 fw6 lh-title home-tight">Typography</div>
+                    <div class="f6 text-2 mt1">System font stacks, modular scale, and tabular numerals.</div>
+                  </div>
+                  <a href="{{ '/docs/typography/' | relative_url }}" class="link f6 fw5 accent hover-text-1 focus-ring br2 nowrap">Typography docs &rarr;</a>
+                </div>
+
+                <div class="home-specimen-row bt b--border-1 pv3 flex flex-column flex-row-ns items-start items-center-ns justify-between g3">
+                  <div class="min-w-0">
+                    <div class="f6 fw5 text-1">Font stack</div>
+                    <div class="f7 text-2">Zero webfonts—override <code>--font-*</code> tokens anytime</div>
+                  </div>
+                  <select id="home-font-select" aria-label="Font family">
+                    <option value="sans-serif" selected>sans-serif</option>
+                    <option value="serif">serif</option>
+                    <option value="code">code (monospace)</option>
+                  </select>
+                </div>
+
+                <div id="home-type-sample" class="bt b--border-1 pv3 flex flex-column g2 sans-serif">
+                  <div class="flex items-baseline justify-between g3">
+                    <span class="f2 fw6 lh-title home-tight truncate">Swiss clarity</span>
+                    <span class="code f7 text-3 nowrap">f2 · 2.25rem</span>
+                  </div>
+                  <div class="flex items-baseline justify-between g3">
+                    <span class="f4 fw5 lh-title truncate">Composable functional CSS</span>
+                    <span class="code f7 text-3 nowrap">f4 · 1.25rem</span>
+                  </div>
+                  <div class="flex items-baseline justify-between g3">
+                    <span class="f6 text-2 lh-copy">Measures stay comfortable with <code class="code f7">measure</code> (30em) and <code class="code f7">lh-copy</code> (1.5).</span>
+                    <span class="code f7 text-3 nowrap">f6 · 0.875rem</span>
+                  </div>
+                </div>
+
+                <div class="home-specimen-row bt b--border-1 pt3 flex items-center justify-between g3">
+                  <div class="min-w-0">
+                    <div class="f6 fw5 text-1">Tabular figures (<code class="code f7">.tnum</code>)</div>
+                    <div id="home-tnum-sample" class="f6 text-2 tnum mt1">1,088.40 &middot; 1,111.10 &middot; 8,420.00</div>
+                  </div>
+                  <label class="flex items-center g2 pointer f6 text-2 select-none">
+                    <input id="home-tnum-toggle" type="checkbox" switch checked aria-label="Toggle tabular numerals">
+                  </label>
+                </div>
+              </div>
+
+              <div id="panel-layout" role="tabpanel" aria-labelledby="tab-layout" aria-hidden="true" inert class="home-panel">
+                <div class="flex flex-column flex-row-ns items-start items-center-ns justify-between g3 pb3">
+                  <div class="min-w-0">
+                    <div class="f4 fw6 lh-title home-tight">Layout</div>
+                    <div class="f6 text-2 mt1">Shrink-safe CSS Grid tracks and container-query columns.</div>
+                  </div>
+                  <a href="{{ '/docs/layout/' | relative_url }}" class="link f6 fw5 accent hover-text-1 focus-ring br2 nowrap">Layout docs &rarr;</a>
+                </div>
+
+                <div class="home-specimen-row bt b--border-1 pv3 flex flex-wrap items-center justify-between g3">
+                  <div class="flex items-center g2">
+                    <span class="f6 fw5 text-1">Columns</span>
+                    <div class="home-seg select-none" role="group" aria-label="Grid columns">
+                      <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-grid-cols="gtc2-ns" aria-pressed="false">2</button>
+                      <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-grid-cols="gtc3-ns" aria-pressed="true">3</button>
+                      <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-grid-cols="gtc4-ns" aria-pressed="false">4</button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center g2">
+                    <span class="f6 fw5 text-1">Gap</span>
+                    <div class="home-seg select-none" role="group" aria-label="Grid gap">
+                      <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-grid-gap="g1" aria-pressed="false">g1</button>
+                      <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-grid-gap="g2" aria-pressed="false">g2</button>
+                      <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-grid-gap="g3" aria-pressed="true">g3</button>
+                      <button type="button" class="button-reset home-seg-btn pointer focus-ring" data-grid-gap="g4" aria-pressed="false">g4</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bt b--border-1 pv3">
+                  <div id="home-layout-grid" class="grid gtc1 gtc3-ns g3">
+                    <div class="home-grid-cell pa3 br2 bg-surface-1 ba b--border-1 flex items-center justify-between min-w-0">
+                      <span class="f6 fw5 text-1">01</span>
+                      <span class="code f7 text-3">1fr</span>
+                    </div>
+                    <div class="home-grid-cell pa3 br2 bg-surface-1 ba b--border-1 flex items-center justify-between min-w-0">
+                      <span class="f6 fw5 text-1">02</span>
+                      <span class="code f7 text-3">1fr</span>
+                    </div>
+                    <div class="home-grid-cell pa3 br2 bg-surface-1 ba b--border-1 flex items-center justify-between min-w-0">
+                      <span class="f6 fw5 text-1">03</span>
+                      <span class="code f7 text-3">1fr</span>
+                    </div>
+                    <div class="home-grid-cell pa3 br2 bg-accent-subtle ba b--accent-subtle flex items-center justify-between min-w-0 csp2-ns">
+                      <span class="f6 fw5 text-1">04 · span 2</span>
+                      <span class="code f7 text-2">csp2-ns</span>
+                    </div>
+                    <div class="home-grid-cell pa3 br2 bg-surface-1 ba b--border-1 flex items-center justify-between min-w-0">
+                      <span class="f6 fw5 text-1">05</span>
+                      <span class="code f7 text-3">1fr</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt2 flex items-center justify-between g2 f7 code text-3">
+                  <span id="home-layout-classes">grid gtc1 gtc3-ns g3</span>
+                  <span>minmax(0, 1fr)</span>
+                </div>
+              </div>
+
+              <div id="panel-tokens" role="tabpanel" aria-labelledby="tab-tokens" aria-hidden="true" inert class="home-panel">
+                <div class="flex flex-column flex-row-ns items-start items-center-ns justify-between g3 pb3">
+                  <div class="min-w-0">
+                    <div class="f4 fw6 lh-title home-tight">Tokens</div>
+                    <div class="f6 text-2 mt1">Live theme override reflecting your active accent &amp; spacing.</div>
+                  </div>
+                  <div class="flex items-center g3">
+                    <button type="button" id="home-copy-tokens">Copy CSS</button>
+                    <a href="{{ '/docs/tokens/' | relative_url }}" class="link f6 fw5 accent hover-text-1 focus-ring br2 nowrap">All 118 &rarr;</a>
+                  </div>
+                </div>
+
+                <div class="bt b--border-1 pv3">
+                  <pre id="home-tokens-code" class="ma0 pa3 br3 bg-surface-1 ba b--border-1 code f7 lh-copy overflow-x-auto text-1"><code>:root {
+  --accent-light: oklch(0.54 0.21 258);
+  --accent-dark: oklch(0.56 0.21 258);
+  --spacing-3: 1rem;
 }</code></pre>
-      </div>
-      <aside class="mt4 mt0-l">
-        <a href="{{ '/docs/tokens/' | relative_url }}" class="db link near-black bg-light-blue hover-bg-yellow pa3 fw7 ttu tracked">Read token docs</a>
-      </aside>
-    </div>
-  </section>
+                </div>
 
-  <section id="app-css" class="bt b--near-black bw1 bw2-ns ph3 ph4-ns pt4 pt5-ns pb4 pb5-ns bg-surface-base text-1">
-    <div class="ttu tracked f6 fw7 mb4 mb5-ns flex items-baseline">
-      <span class="tnum nowrap w3">&sect; 06</span>
-      <span>Application CSS</span>
-    </div>
-
-    <div class="grid-l gtc3-l g4-l">
-      <div class="csp2-l">
-        <p class="f4 lh-copy measure-wide mt0">
-          The optional app layer adds semantic tokens for product UI: surfaces, text, borders, accent, state colors, focus rings, and scoped light/dark themes.
-        </p>
-      </div>
-      <aside data-theme="dark" class="pa3 bg-surface-1 text-1 ba b--border-1">
-        <div class="f6 ttu tracked fw7 mb3">Scoped dark surface</div>
-        <button class="button-reset bg-accent on-accent focus-ring ph3 pv2 ba b--accent pointer">Save</button>
-      </aside>
-    </div>
-  </section>
-
-  <section id="demos" class="bt b--near-black bw1 bw2-ns ph3 ph4-ns pt4 pt5-ns pb4 pb5-ns">
-    <div class="ttu tracked f6 fw7 mb4 mb5-ns flex items-baseline">
-      <span class="tnum nowrap w3">&sect; 07</span>
-      <span>Demos</span>
-    </div>
-
-    <div class="grid-l gtc4-l g3">
-      {% for demo in site.data.demos %}
-        <a href="{{ demo.url | relative_url }}" class="db link near-black bg-white hover-bg-light-blue ba b--black-10 pa3">
-          <h2 class="ttu tracked f6 fw7 mt0 mb2">{{ demo.title }}</h2>
-          <p class="lh-copy ma0 f6">{{ demo.features }}</p>
-        </a>
-      {% endfor %}
-    </div>
-  </section>
-
-  <section id="changelog" class="bt b--near-black bw1 bw2-ns ph3 ph4-ns pt4 pt5-ns pb4 pb5-ns bg-white">
-    <div class="ttu tracked f6 fw7 mb4 mb5-ns flex items-baseline">
-      <span class="tnum nowrap w3">&sect; 08</span>
-      <span>Changelog</span>
-    </div>
-
-    {% for release in site.data.releases limit: 5 %}
-      <article class="bt b--near-black bw1 pv4 flex flex-column flex-row-l g3 g0-l">
-        <div class="tnum f3 f1-l fw9 lh-solid w-100 w-20-l">
-          {{ release.version }}
-          <div class="f6 fw4 ttu tracked mt2 silver">{{ release.date }}</div>
+                <div class="bt b--border-1 pt3 grid gtc1 gtc2-ns g2 f7">
+                  <div class="flex items-center justify-between g2 pa2 br2 bg-surface-1 ba b--border-1">
+                    <span class="flex items-center g2"><span class="home-token-dot db bg-accent"></span><code class="code text-1">--accent</code></span>
+                    <span class="text-3">seed</span>
+                  </div>
+                  <div class="flex items-center justify-between g2 pa2 br2 bg-surface-1 ba b--border-1">
+                    <span class="flex items-center g2"><span class="home-token-dot db bg-accent-subtle ba b--border-2"></span><code class="code text-1">--accent-subtle</code></span>
+                    <span class="text-3">10% mix</span>
+                  </div>
+                  <div class="flex items-center justify-between g2 pa2 br2 bg-surface-1 ba b--border-1">
+                    <span class="flex items-center g2"><span class="home-token-dot db bg-surface-2 ba b--border-2"></span><code class="code text-1">--surface-1..4</code></span>
+                    <span class="text-3">opaque oklch</span>
+                  </div>
+                  <div class="flex items-center justify-between g2 pa2 br2 bg-surface-1 ba b--border-1">
+                    <span class="flex items-center g2"><span class="home-token-dot db bg-text-1"></span><code class="code text-1">--text-1..3</code></span>
+                    <span class="text-3">92 / 58 / 38%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="w-100 w-80-l pr4-l">
-          <ul class="list pa0 ma0 lh-copy measure-wide">
-            {% for note in release.notes %}
-              <li class="mb2">{{ note }}</li>
-            {% endfor %}
-          </ul>
+
+        <div id="home-resize-handle" class="home-resize-handle" title="Drag to resize container" aria-hidden="true">
+          <span class="home-resize-grip"></span>
         </div>
-      </article>
-    {% endfor %}
+      </div>
+    </div>
   </section>
 
-  <section id="colophon" class="bt b--near-black bw1 bw2-ns ph3 ph4-ns pt4 pt5-ns pb5 pb6-ns">
-    <div class="ttu tracked f6 fw7 mb4 mb5-ns flex items-baseline">
-      <span class="tnum nowrap w3">&sect; 09</span>
-      <span>Colophon</span>
-    </div>
-    <div class="grid-l gtc3-l g4-l">
-      <div class="csp2-l">
-        <p class="f4 lh-copy measure mt0">
-          A Screen Island edition of Tachyons. Set in the system Helvetica stack at the body, with system mono for code. Descended from Tachyons under the long shadow of Muller-Brockmann, Hofmann, and Crouwel. Built for internal use at Screen Island; published in case it is useful to you.
-        </p>
+  <section class="home-purpose">
+    <div class="home-purpose-inner grid gtc1 gtc2-l g4 g5-l items-start">
+      <div>
+        <p class="home-label ma0">Purpose</p>
+        <h2 class="home-purpose-heading fw6 mt3 mb0">Small utilities,<br>real CSS underneath</h2>
+        <div class="home-purpose-copy f5 lh-copy mt4">
+          <p class="mt0 mb3">
+            Modern browsers already ship cascade layers, container queries, custom properties, <code class="code f6">light-dark()</code>, and <code class="code f6">color-mix()</code>. You no longer need a compiler just to compose clean interfaces.
+          </p>
+          <p class="mt0 mb3">
+            Tachyons Neo keeps the tiny, legible class vocabulary of Tachyons, drops its 2016 layout baggage, and puts every value behind a CSS variable. Anything beyond utilities belongs in plain project CSS—where your unlayered rules always win.
+          </p>
+          <p class="ma0">
+            Free, open source, and built to outlast your toolchain.
+          </p>
+        </div>
       </div>
-      <div class="mt4 mt0-l f6 ttu tracked csp1-l">
-        <dl class="ma0">
-          <dt class="bt b--near-black bw1 pv2 fw7">Source</dt>
-          <dd class="ma0 pv2 lh-copy"><a href="{{ site.github_url }}" class="link dark-blue underline-hover">github.com/gobijan/tachyons-neo</a></dd>
-          <dt class="bt b--near-black bw1 pv2 fw7">Upstream</dt>
-          <dd class="ma0 pv2 lh-copy"><a href="{{ site.upstream_url }}" class="link dark-blue underline-hover">tachyons.io</a> - v4.13.0</dd>
-          <dt class="bt bb b--near-black bw1 pv2 fw7">License</dt>
-          <dd class="ma0 pv2 lh-copy">MIT</dd>
-        </dl>
-      </div>
+
+      <dl class="home-spec ma0 f6 lh-copy">
+        <div class="home-spec-row">
+          <dt class="fw6 text-1">Layers</dt>
+          <dd class="ma0 text-2"><code class="code f7">@layer reset, tachyons, app, debug</code></dd>
+        </div>
+        <div class="home-spec-row">
+          <dt class="fw6 text-1">Responsive</dt>
+          <dd class="ma0 text-2"><a href="{{ '/docs/responsive/' | relative_url }}" class="home-spec-link">Container queries</a> (<code class="code f7">-ns</code>, <code class="code f7">-m</code>, <code class="code f7">-l</code>) + <code class="code f7">.root</code></dd>
+        </div>
+        <div class="home-spec-row">
+          <dt class="fw6 text-1">Tokens</dt>
+          <dd class="ma0 text-2"><a href="{{ '/docs/tokens/' | relative_url }}" class="home-spec-link">118 custom properties</a> across 17 groups</dd>
+        </div>
+        <div class="home-spec-row">
+          <dt class="fw6 text-1">Layout</dt>
+          <dd class="ma0 text-2"><a href="{{ '/docs/layout/' | relative_url }}" class="home-spec-link">Flex, shrink-safe grid &amp; gap</a> (<code class="code f7">gtc1</code>–<code class="code f7">gtc4</code>, <code class="code f7">g0</code>–<code class="code f7">g7</code>)</dd>
+        </div>
+        <div class="home-spec-row">
+          <dt class="fw6 text-1">App layer</dt>
+          <dd class="ma0 text-2"><a href="{{ '/docs/app-css/' | relative_url }}" class="home-spec-link">Optional app.css</a> for surfaces, subtle states &amp; dark mode</dd>
+        </div>
+        <div class="home-spec-row">
+          <dt class="fw6 text-1">Patterns</dt>
+          <dd class="ma0 text-2"><a href="{{ '/demos/' | relative_url }}" class="home-spec-link">{{ site.data.demos.size }} self-contained HTML demos</a> (Popover, Dialog, Forms)</dd>
+        </div>
+        <div class="home-spec-row">
+          <dt class="fw6 text-1">Agent ready</dt>
+          <dd class="ma0 text-2"><a href="{{ '/llms.txt' | relative_url }}" class="home-spec-link">Single-file llms.txt</a> reference for coding assistants</dd>
+        </div>
+        <div class="home-spec-row">
+          <dt class="fw6 text-1">Payload</dt>
+          <dd class="ma0 text-2 tnum">18.3 KB core + 4.3 KB app gzipped · MIT</dd>
+        </div>
+      </dl>
     </div>
   </section>
 </main>
+
+<script>
+  (() => {
+    const shell = document.getElementById("home-specimen-shell");
+    const specimen = document.getElementById("home-specimen");
+    const queryBadge = document.getElementById("home-specimen-query");
+    const widthButtons = document.querySelectorAll("[data-set-width]");
+    const themeButtons = document.querySelectorAll("[data-set-theme]");
+    const accentButtons = document.querySelectorAll("[data-set-accent]");
+    const tabs = document.querySelectorAll("[data-tab]");
+    const panels = document.querySelectorAll(".home-panel");
+    const handle = document.getElementById("home-resize-handle");
+    const range = document.getElementById("home-specimen-range");
+    const rangeOut = document.getElementById("home-specimen-range-out");
+    const spacingBar = document.getElementById("home-spacing-bar");
+    const spacingToken = document.getElementById("home-spacing-token");
+    const surfaceChips = document.querySelectorAll("[data-surface]");
+    const surfaceLabel = document.getElementById("home-surface-label");
+    const motionToggle = document.getElementById("home-motion-toggle");
+    const motionLabel = document.getElementById("home-motion-label");
+    const fontSelect = document.getElementById("home-font-select");
+    const typeSample = document.getElementById("home-type-sample");
+    const tnumToggle = document.getElementById("home-tnum-toggle");
+    const tnumSample = document.getElementById("home-tnum-sample");
+    const layoutGrid = document.getElementById("home-layout-grid");
+    const layoutClasses = document.getElementById("home-layout-classes");
+    const gridColButtons = document.querySelectorAll("[data-grid-cols]");
+    const gridGapButtons = document.querySelectorAll("[data-grid-gap]");
+    const radiusButtons = document.querySelectorAll("[data-set-radius]");
+    const tokensCode = document.getElementById("home-tokens-code");
+    const copyTokensBtn = document.getElementById("home-copy-tokens");
+    const resetBtn = document.getElementById("home-specimen-reset");
+    const applyBtn = document.getElementById("home-specimen-apply");
+
+    const accents = {
+      default: ["oklch(0.54 0.21 258)", "oklch(0.56 0.21 258)", "#fff", "#fff"],
+      ink: ["oklch(0.16 0 none)", "oklch(0.96 0 none)", "#fff", "#000"],
+      emerald: ["oklch(0.52 0.15 152)", "oklch(0.72 0.15 154)", "#fff", "#000"],
+      vermilion: ["oklch(0.57 0.21 28)", "oklch(0.70 0.18 26)", "#fff", "#000"],
+      violet: ["oklch(0.52 0.21 288)", "oklch(0.70 0.17 288)", "#fff", "#000"]
+    };
+    const spacingSteps = {
+      "1": { px: "4px", rem: ".25rem", width: 8 },
+      "2": { px: "8px", rem: ".5rem", width: 16 },
+      "3": { px: "16px", rem: "1rem", width: 32 },
+      "4": { px: "32px", rem: "2rem", width: 56 },
+      "5": { px: "64px", rem: "4rem", width: 88 }
+    };
+
+    const radiusPresets = {
+      sharp: ["0px", "0px"],
+      soft: ["6px", "6px"],
+      pill: ["var(--radius-3)", "var(--radius-pill)"]
+    };
+
+    let activeAccent = "default";
+    let activeRadius = "pill";
+    let activeCols = "gtc3-ns";
+    let activeGap = "g3";
+
+    const updateTokensCode = () => {
+      const pair = accents[activeAccent];
+      const rad = radiusPresets[activeRadius];
+      const step = range.value;
+      const spec = spacingSteps[step];
+      const lines = [
+        ":root {",
+        `  --accent-light: ${pair[0]};`,
+        `  --accent-dark: ${pair[1]};`,
+        `  --radius-control: ${rad[0]};`,
+        `  --radius-button: ${rad[1]};`,
+        `  --spacing-${step}: ${spec.rem};`
+      ];
+      if (!motionToggle.checked) lines.push("  --duration-fast: 0s;");
+      lines.push("}");
+      tokensCode.textContent = lines.join("\n");
+    };
+
+    const setTab = (name) => {
+      tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === name)));
+      panels.forEach((p) => {
+        const active = p.id === `panel-${name}`;
+        p.setAttribute("aria-hidden", String(!active));
+        p.inert = !active;
+      });
+    };
+
+    tabs.forEach((t) => t.addEventListener("click", () => setTab(t.dataset.tab)));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      const order = ["appearance", "typography", "layout", "tokens"];
+      const idx = Number(e.key) - 1;
+      if (idx >= 0 && idx < order.length) setTab(order[idx]);
+    });
+
+    const setWidth = (value) => {
+      shell.style.width = value === "full" ? "100%" : `${value}px`;
+      widthButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setWidth === String(value))));
+    };
+
+    const colorScheme = window.matchMedia
+      ? window.matchMedia("(prefers-color-scheme: dark)")
+      : { matches: false };
+
+    const getSiteTheme = () => {
+      const explicit = document.documentElement.getAttribute("data-theme");
+      if (explicit === "light" || explicit === "dark") return explicit;
+      return colorScheme.matches ? "dark" : "light";
+    };
+
+    const syncThemeButtons = (active) => {
+      themeButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setTheme === active)));
+    };
+
+    const syncSpecimenToSite = () => {
+      specimen.removeAttribute("data-theme");
+      syncThemeButtons(getSiteTheme());
+    };
+
+    const setTheme = (theme) => {
+      specimen.dataset.theme = theme;
+      syncThemeButtons(theme);
+    };
+
+    syncSpecimenToSite();
+
+    if ("MutationObserver" in window) {
+      new MutationObserver(() => syncSpecimenToSite()).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+      });
+    }
+    if (colorScheme.addEventListener) {
+      colorScheme.addEventListener("change", () => {
+        if (!specimen.hasAttribute("data-theme")) syncThemeButtons(getSiteTheme());
+      });
+    }
+
+    const setAccent = (key) => {
+      activeAccent = key;
+      if (key === "default") {
+        specimen.style.removeProperty("--accent");
+        specimen.style.removeProperty("--accent-subtle");
+        specimen.style.removeProperty("--on-accent");
+        specimen.style.removeProperty("--focus");
+      } else {
+        const pair = accents[key];
+        specimen.style.setProperty("--accent", `light-dark(${pair[0]}, ${pair[1]})`);
+        specimen.style.setProperty("--accent-subtle", "color-mix(in oklch, var(--surface-base), var(--accent) 10%)");
+        specimen.style.setProperty("--focus", "var(--accent)");
+        specimen.style.setProperty(
+          "--on-accent",
+          CSS.supports("color", "contrast-color(white)")
+            ? "contrast-color(var(--accent))"
+            : `light-dark(${pair[2]}, ${pair[3]})`
+        );
+      }
+      accentButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setAccent === key)));
+      updateTokensCode();
+    };
+
+    const setRadius = (key) => {
+      activeRadius = key;
+      if (key === "pill") {
+        specimen.style.removeProperty("--radius-control");
+        specimen.style.removeProperty("--radius-button");
+      } else {
+        const pair = radiusPresets[key];
+        specimen.style.setProperty("--radius-control", pair[0]);
+        specimen.style.setProperty("--radius-button", pair[1]);
+      }
+      radiusButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setRadius === key)));
+      updateTokensCode();
+    };
+
+    const setSpacing = (val) => {
+      const spec = spacingSteps[val] || spacingSteps["3"];
+      range.value = val;
+      rangeOut.textContent = spec.px;
+      spacingToken.textContent = `--spacing-${val}`;
+      spacingBar.style.width = `${spec.width}px`;
+      updateTokensCode();
+    };
+
+    const setMotion = (enabled) => {
+      motionToggle.checked = enabled;
+      if (enabled) {
+        specimen.style.removeProperty("--duration-fast");
+        specimen.style.removeProperty("--duration-medium");
+        motionLabel.textContent = "Duration tokens active (150ms / 250ms)";
+      } else {
+        specimen.style.setProperty("--duration-fast", "0s");
+        specimen.style.setProperty("--duration-medium", "0s");
+        motionLabel.textContent = "Instant state changes (--duration-*: 0s)";
+      }
+      updateTokensCode();
+    };
+
+    const setGrid = (cols, gap) => {
+      activeCols = cols;
+      activeGap = gap;
+      layoutGrid.className = `grid gtc1 ${cols} ${gap}`;
+      layoutClasses.textContent = `grid gtc1 ${cols} ${gap}`;
+      gridColButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.gridCols === cols)));
+      gridGapButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.gridGap === gap)));
+    };
+
+    widthButtons.forEach((btn) => btn.addEventListener("click", () => setWidth(btn.dataset.setWidth)));
+    themeButtons.forEach((btn) => btn.addEventListener("click", () => setTheme(btn.dataset.setTheme)));
+    accentButtons.forEach((btn) => btn.addEventListener("click", () => setAccent(btn.dataset.setAccent)));
+    range.addEventListener("input", () => setSpacing(range.value));
+    motionToggle.addEventListener("change", () => setMotion(motionToggle.checked));
+
+    surfaceChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        surfaceLabel.textContent = chip.dataset.surface;
+        surfaceChips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      });
+    });
+
+    fontSelect.addEventListener("change", () => {
+      typeSample.classList.remove("sans-serif", "serif", "code");
+      typeSample.classList.add(fontSelect.value);
+    });
+
+    tnumToggle.addEventListener("change", () => {
+      tnumSample.classList.toggle("tnum", tnumToggle.checked);
+    });
+
+    gridColButtons.forEach((b) => b.addEventListener("click", () => setGrid(b.dataset.gridCols, activeGap)));
+    gridGapButtons.forEach((b) => b.addEventListener("click", () => setGrid(activeCols, b.dataset.gridGap)));
+    radiusButtons.forEach((b) => b.addEventListener("click", () => setRadius(b.dataset.setRadius)));
+
+    applyBtn.addEventListener("click", () => {
+      applyBtn.textContent = "Applied";
+      setTimeout(() => { applyBtn.textContent = "Apply"; }, 1400);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      setWidth("full");
+      syncSpecimenToSite();
+      setAccent("default");
+      setRadius("pill");
+      setSpacing("3");
+      setMotion(true);
+      fontSelect.value = "sans-serif";
+      typeSample.classList.remove("serif", "code");
+      typeSample.classList.add("sans-serif");
+      tnumToggle.checked = true;
+      tnumSample.classList.add("tnum");
+      setGrid("gtc3-ns", "g3");
+      surfaceChips[0].click();
+    });
+
+    const updateQuery = () => {
+      const w = Math.round(specimen.getBoundingClientRect().width);
+      const step = w >= 1024 ? "-l" : w >= 768 ? "-m" : w >= 480 ? "-ns" : "base";
+      queryBadge.textContent = `${step} · ${w}px`;
+    };
+    new ResizeObserver(updateQuery).observe(specimen);
+    updateQuery();
+    setSpacing("3");
+
+    let startX = 0;
+    let startWidth = 0;
+    handle.addEventListener("pointerdown", (event) => {
+      startX = event.clientX;
+      startWidth = shell.getBoundingClientRect().width;
+      shell.classList.add("is-dragging");
+      handle.setPointerCapture(event.pointerId);
+      widthButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+    });
+    handle.addEventListener("pointermove", (event) => {
+      if (!shell.classList.contains("is-dragging")) return;
+      const maxWidth = shell.parentElement.getBoundingClientRect().width;
+      const next = Math.max(340, Math.min(maxWidth, startWidth + (event.clientX - startX) * 2));
+      shell.style.width = `${Math.round(next)}px`;
+    });
+    const endDrag = () => shell.classList.remove("is-dragging");
+    handle.addEventListener("pointerup", endDrag);
+    handle.addEventListener("pointercancel", endDrag);
+
+    const copyBtn = document.getElementById("home-copy");
+    const snippet = document.getElementById("home-cdn-snippet");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(snippet.textContent.trim());
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1600);
+      } catch {}
+    });
+
+    copyTokensBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(tokensCode.textContent.trim());
+        copyTokensBtn.textContent = "Copied";
+        setTimeout(() => { copyTokensBtn.textContent = "Copy CSS"; }, 1600);
+      } catch {}
+    });
+  })();
+</script>

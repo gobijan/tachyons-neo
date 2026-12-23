@@ -1,0 +1,140 @@
+# Tachyons Neo
+
+> Zero-build, composable CSS toolkit with container-query responsive suffixes, 118 CSS custom property design tokens across 17 groups, cascade layers, a small CSS Grid layer, and an optional semantic `app.css` layer for light/dark product UI.
+
+- Docs: https://tachyonsneo.com/
+- Source: https://github.com/gobijan/tachyons-neo
+- Core stylesheet: `tachyons.css` (no build step, no dependencies)
+- Optional semantic app layer: `app.css` (load after `tachyons.css`)
+
+## Mental Model & Cascade Layers
+
+Tachyons Neo ships as four explicit cascade layers (low to high priority):
+
+```css
+@layer reset, tachyons, app, debug;
+```
+
+- Unlayered project CSS always wins over any utility or app helper without `!important`.
+- Put project-level element resets inside `@layer reset { ... }` so utilities can still override them.
+- All 118 design tokens live on `:root` inside `@layer tachyons`; redefining any token in unlayered `:root` overrides it everywhere.
+- Never invent Tailwind classes (`p-4`, `gap-3`, `text-sm`, `rounded-lg`, `md:flex`). Use only the classes below, and write normal project CSS using `var(--...)` tokens for complex selectors, states (`:disabled`, `[aria-selected="true"]`), or custom layouts.
+
+## Responsive Container Queries
+
+Responsive utilities use `@container` queries, not viewport media queries:
+
+- Base (no suffix): always
+- `-ns`: `@container (min-width: 30em)` (480px)
+- `-m`: `@container (min-width: 48em)` (768px, open-ended — continues at large unless overridden by `-l`)
+- `-l`: `@container (min-width: 64em)` (1024px)
+
+`html` is an `inline-size` container by default (page-level responsive behavior works out of the box). Add `root` to any component so its descendants respond to that component's own width.
+
+**Responsive-enabled families:** spacing (`pa*`, `ma*`, `na*`, `g*`, `*-auto`), display (`dn`, `di`, `db`, `dib`, `flex`, `inline-flex`, `grid`, `grid-lanes`), flex & alignment, grid (`gtc1`–`gtc4`, `csp1`–`csp3`, `csp-full`), width/height/dvh/vh (`w-*`, `mw*`, `h*`, `min-w-0`, `min-h-0`, `dvh-*`, `min-dvh-100`), position & offsets (`static`..`sticky`, `top-*`..`left-*`, `absolute--fill`), overflow, aspect-ratio, object-fit, background position/size, borders/widths/styles/radii, typography (`f*`, `lh-*`, `measure*`, `tl`/`tr`/`tc`/`tj`, `fw*`, `i`, `ttu`..`ttn`, `tracked*`, `tnum`, `truncate`, `nowrap`, `pre`, `clip`), rotate, writing-mode.
+
+**Base-only (NO `-ns`/`-m`/`-l` variants):** all colors, hover/focus utilities, shadows, opacity, z-index, interaction helpers, debug helpers, and all `app.css` utilities.
+
+## Core Utilities (`tachyons.css`)
+
+### Spacing (Scale `0`..`7`: `0`, `.25rem`, `.5rem`, `1rem`, `2rem`, `4rem`, `8rem`, `16rem`)
+- Padding: `pa0`–`pa7`, `ph0`–`ph7`, `pv0`–`pv7`, `pt*`, `pr*`, `pb*`, `pl*`
+- Margin: `ma0`–`ma7`, `mh0`–`mh7`, `mv0`–`mv7`, `mt*`, `mr*`, `mb*`, `ml*`, `center`, `ml-auto`, `mr-auto`, `mt-auto`, `mb-auto`
+- Negative margin (`1`..`7`): `na1`–`na7`, `nt*`, `nr*`, `nb*`, `nl*`
+- Flex/Grid gap: `g0`–`g7`
+
+### Layout, Flex, Grid, Sizing
+- Display: `dn`, `di`, `db`, `dib`, `flex`, `inline-flex`, `grid`, `grid-lanes`
+- Query root: `root` (`container-type: inline-size`)
+- Flex: `flex-row`, `flex-column`, `flex-row-reverse`, `flex-column-reverse`, `flex-wrap`, `flex-nowrap`, `flex-auto`, `flex-none`, `flex-grow-0`, `flex-grow-1`, `flex-shrink-0`, `flex-shrink-1`, `items-start|end|center|baseline|stretch`, `self-start|end|center|baseline|stretch`, `justify-start|end|center|between|around`, `content-start|end|center|between|around|stretch`, `order-0`..`order-8`, `order-last`
+- Grid: `gtc1`–`gtc4` (`repeat(n, minmax(0, 1fr))`), `csp1`–`csp3`, `csp-full` (`1 / -1`)
+- Shrink safety: `min-w-0`, `min-h-0`
+- Widths: `w1`–`w5` (`1rem`..`16rem`), `w-10|20|25|30|33|34|40|50|60|70|75|80|90|100`, `w-third`, `w-two-thirds`, `w-auto`, `mw1`–`mw9`, `mw-100`, `mw-none`
+- Heights: `h1`–`h5`, `h-25|50|75|100`, `min-h-100`, `dvh-25|50|75|100`, `min-dvh-100`, `vh-25|50|75|100`, `min-vh-100`, `h-auto`
+- Position & offsets: `static`, `relative`, `absolute`, `fixed`, `sticky`, `top-0|1|2|-1|-2`, `right-*`, `bottom-*`, `left-*`, `absolute--fill`
+- Overflow: `overflow-visible|hidden|scroll|auto`, `overflow-x-*`, `overflow-y-*`
+- Media: `aspect-ratio--16x9|9x16|4x3|3x4|6x4|4x5|4x6|8x5|5x8|7x5|5x7|1x1`, `object-cover`, `object-contain`, `cover`, `contain`, `bg-center|top|right|bottom|left`
+- Tables: `collapse`
+
+### Typography
+- Scale: `f-headline` (`6rem`), `f-subheadline` (`5rem`), `f1` (`3rem`), `f2` (`2.25rem`), `f3` (`1.5rem`), `f4` (`1.25rem`), `f5` (`1rem`), `f6` (`.875rem`), `f7` (`.75rem`)
+- Families: `sans-serif`, `serif`, `system-sans-serif`, `system-serif`, `code`
+- Weight & style: `fw1`–`fw9`, `normal`, `b`, `i`, `fs-normal`, `tnum`, `small-caps`, `stroke`
+- Leading & measure: `lh-headline` (`.85`), `lh-solid` (`1`), `lh-title` (`1.25`), `lh-copy` (`1.5`), `measure` (`30em`), `measure-wide` (`34em`), `measure-narrow` (`20em`)
+- Tracking, transform, alignment: `tracked`, `tracked-tight`, `tracked-mega`, `ttu`, `ttl`, `ttc`, `ttn`, `tl`, `tc`, `tr`, `tj`, `underline`, `no-underline`, `strike`, `underline-hover`
+- Whitespace & a11y: `truncate`, `nowrap`, `ws-normal`, `pre`, `clip` (visually hidden via `clip-path: inset(50%)`)
+- Lists & links: `list`, `list-inside`, `link`
+
+### Borders, Radius, Shadows, Effects, Resets
+- Borders: `ba`, `bt`, `br`, `bb`, `bl`, `bn`, `bw0`–`bw5`, `bt-0`, `br-0`, `bb-0`, `bl-0`, `b--solid`, `b--dashed`, `b--dotted`, `b--none`
+- Radius: `br0`, `br1` (`.125rem`), `br2` (`.25rem`), `br3` (`.5rem`), `br4` (`1rem`), `br-100`, `br-pill`, `br--top|right|bottom|left`
+- Shadows & opacity: `shadow-1`–`shadow-5`, `shadow-hover`, `o-100`, `o-90`..`o-10`, `o-05`, `o-025`, `o-0`
+- Z-index: `z-0`–`z-5`, `z-999`, `z-9999`, `z-max`
+- Resets & interaction: `button-reset` (in `@layer reset`; clears appearance, background, border, color, padding), `input-reset`, `pointer`, `not-allowed`, `select-none`, `pe-none`, `pe-auto`, `resize-none`, `dim`, `active-dim`, `glow`, `grow`, `grow-large`, `bg-animate`, `hide-child` + `child`, `blur`, `invert`
+- Palette colors (static): `black`, `near-black`, `dark-gray`, `mid-gray`, `gray`, `silver`, `light-silver`, `moon-gray`, `light-gray`, `near-white`, `white`, `black-90`..`black-0125`, `white-90`..`white-0125`, plus named hues (`dark-red`, `red`, `blue`, `dark-blue`, `light-blue`, `green`, `dark-green`, `yellow`, `gold`, `orange`, `purple`, `dark-pink`, etc.) in `color`, `bg-*`, `b--*`, `hover-*`, `hover-bg-*` forms.
+
+## Semantic App Layer (`app.css`)
+
+Prefer `app.css` utilities over static palette colors for product UI so light, dark, and scoped `data-theme="light"|"dark"` subtrees work automatically.
+
+- **Seeds (override on `:root`):** `--accent`, `--surface-base`, `--ink`, `--danger`, `--success`, `--warning`, `--info` (or split `*-light` / `*-dark` seeds).
+- **Accent & State** (7 utilities each: `name`, `bg-name`, `b--name`, `on-name`, `hover-name`, `hover-bg-name`, `hover-b--name`):
+  - `accent`, `danger`, `success`, `warning`, `info`
+- **Text** (6 utilities each, no `on-*`):
+  - `text-1` (primary), `text-2` (muted), `text-3` (subtle), `text-inverted`
+- **Surfaces** (6 utilities each):
+  - `surface-base`, `surface-1`, `surface-2`, `surface-3`, `surface-4`
+- **Subtle State Surfaces** (6 utilities each, subtle `oklch` tint into `--surface-base`; pair with `text-1` or matching state color):
+  - `accent-subtle`, `danger-subtle`, `success-subtle`, `warning-subtle`, `info-subtle`
+- **Borders** (6 utilities each):
+  - `border-1`, `border-2`, `border-3`
+- **Focus, Motion & Native Controls:**
+  - `focus-ring` (2px outline on `:focus-visible`), `focus-ring-box` (border + box-shadow for inputs), `hover-border` (inset 1px border on hover/focus), `fade-y` (y-axis entrance motion for `:popover-open` and `dialog[open]`, respects reduced motion).
+  - Native form controls (`input`, `textarea`, `select`, `checkbox`, `checkbox[switch]`, `radio`, `range`, `file`, `color`, `[aria-invalid="true"]`, and `button:not(.button-reset)`) ship with clean, minimalist defaults inside `@layer reset` when `app.css` is loaded—write plain HTML first and layer utilities (`w-100`, `bg-accent on-accent`, `br-pill`) only when customizing. Override `--radius-control` (default `var(--radius-3)`) and `--radius-button` (default `var(--radius-pill)`) on `:root` to change global form roundness.
+
+## Design Tokens (`:root`)
+
+Reuse in custom CSS: `--spacing-0`..`--spacing-7`, `--font-size-headline`, `--font-size-subheadline`, `--font-size-1`..`--font-size-7`, `--measure`, `--measure-wide`, `--measure-narrow`, `--mw-6`..`--mw-9`, `--lh-headline`, `--lh-solid`, `--lh-title`, `--lh-copy`, `--tracked`, `--tracked-tight`, `--tracked-mega`, `--radius-0`..`--radius-4`, `--radius-100`, `--radius-pill`, `--border-width-0`..`--border-width-5`, `--shadow-1`..`--shadow-5`, `--duration-fast`, `--duration-medium`, `--duration-slow`, `--ease-shadow`, `--font-sans-serif`, `--font-serif`, `--font-code`, plus all color and `app.css` tokens.
+
+## Tailwind → Tachyons Neo Quick Map
+
+| Tailwind | Tachyons Neo |
+| --- | --- |
+| `p-1` / `p-2` / `p-4` / `p-8` | `pa1` / `pa2` / `pa3` / `pa4` |
+| `px-4 py-2` | `ph3 pv2` |
+| `gap-2` / `gap-4` / `gap-8` | `g2` / `g3` / `g4` |
+| `text-xs` / `text-sm` / `text-base` / `text-xl` | `f7` / `f6` / `f5` / `f4` |
+| `font-medium` / `font-semibold` / `font-bold` | `fw5` / `fw6` / `fw7` |
+| `rounded` / `rounded-lg` / `rounded-full` | `br2` / `br3` / `br-pill` (or `br-100`) |
+| `border` / `border-b` / `border-none` | `ba` / `bb` / `bn` |
+| `grid-cols-3` / `col-span-2` / `col-span-full` | `gtc3` / `csp2` / `csp-full` |
+| `sm:` / `md:` / `lg:` prefix | `-ns` / `-m` / `-l` suffix (container query) |
+| `flex-col` / `w-full` / `h-screen` | `flex-column` / `w-100` / `dvh-100` |
+| `sr-only` | `clip` |
+| `cursor-pointer` / `cursor-not-allowed` | `pointer` / `not-allowed` |
+| `pointer-events-none` / `select-none` | `pe-none` / `select-none` |
+| `bg-red-50 text-red-700` | `bg-danger-subtle danger` (with `app.css`) |
+
+## Canonical Snippets
+
+```html
+<!-- Primary & secondary buttons (with app.css) -->
+<button class="button-reset bg-accent on-accent focus-ring active-dim pointer br3 ph3 pv2 f6 fw6">Save</button>
+<button class="button-reset bg-surface-1 hover-bg-surface-2 text-1 ba b--border-1 focus-ring pointer br3 ph3 pv2 f6">Cancel</button>
+
+<!-- Subtle status alert (light & dark) -->
+<div role="status" class="bg-success-subtle text-1 ba b--success-subtle br3 pa3 f6">
+  <strong class="success">Saved</strong> — Changes are live.
+</div>
+
+<!-- Component-local responsive grid -->
+<section class="root">
+  <div class="grid gtc1 gtc3-m g3">
+    <article class="pa3 bg-surface-1 ba b--border-1 br3 min-w-0">Item</article>
+  </div>
+</section>
+```
+
+## Removed in v4 (Do Not Use)
+
+Do not emit: `dt`, `dit`, `dtc`, `dt-row`, `dt-row-group`, `dt-column`, `dt-column-group`, `dt--fixed`, `fl`, `fr`, `fn`, `cl`, `cr`, `cb`, `cn`, `cf`, `helvetica`, `avenir`, `athelas`, `georgia`, `times`, `courier`, `bodoni`, `calisto`, `garamond`, `baskerville`, `random-image`, `random-image-landscape`, `random-image-portrait`.

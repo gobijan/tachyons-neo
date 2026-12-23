@@ -1,30 +1,45 @@
 <!--
-  Card — media card with placeholder imagery, elevation, radius, and overflow clipping.
+  Card — editorial media card with self-contained media surface, elevation, radius, hover scale, and overflow clipping.
 -->
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Card — tachyons-neo demo</title>
-	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-	<link rel="stylesheet" href="../tachyons.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — tachyons-neo demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tachyons.css">
+  <link rel="stylesheet" href="../app.css">
+  <style>
+    .card-media {
+      background:
+        radial-gradient(circle at 72% 28%, oklch(0.74 0.16 255 / .85) 0 16%, transparent 48%),
+        radial-gradient(circle at 24% 78%, oklch(0.62 0.14 152 / .45) 0 20%, transparent 55%),
+        linear-gradient(135deg, oklch(0.20 0.01 260) 0%, oklch(0.11 0.01 260) 100%);
+    }
+  </style>
 </head>
+<body class="sans-serif pa4 pa5-ns bg-surface-1 text-1 min-dvh-100 flex flex-column items-center justify-center g4">
 
-<body class="sans-serif pa4 pa5-m pa6-l bg-black-60 min-dvh-100 flex flex-column items-center">
-	<div class="grid bg-near-black br4 shadow-5 mw6 w-100 overflow-hidden">
-		<div class="random-image h5 grow z-1"></div>
-		<div class="ph4 pv4 z-9999 bg-white">
-			<hgroup class="grid g2">
-				<div class="bb"></div>
-				<h2 class="f5 fw3 ttu mv0">Presenting</h2>
-				<div class="bb"></div>
-				<h1 class="f5 mv0 fw6 ttu">Screen Island</h1>
-				<div class="bb"></div>
-			</hgroup>
-		</div>
-	</div>
+  <article class="mw6 w-100 bg-surface-base ba b--border-1 br4 shadow-4 overflow-hidden">
+    <div class="overflow-hidden">
+      <div class="card-media aspect-ratio--16x9 grow"></div>
+    </div>
+    <div class="pa4 flex flex-column g2">
+      <div class="flex items-center justify-between g2 f7 text-3 code">
+        <span>EDITION 04</span>
+        <span>SCREEN ISLAND</span>
+      </div>
+      <h1 class="f3 fw6 lh-title ma0 text-1">Tachyons Neo</h1>
+      <p class="f6 text-2 lh-copy ma0">
+        A small, composable CSS toolkit with container queries, cascade layers, and semantic light/dark tokens.
+      </p>
+      <div class="pt3 mt2 bt b--border-1 flex items-center justify-between g2">
+        <span class="bg-accent-subtle text-1 ba b--accent-subtle br-pill ph2 pv1 f7 code">18.3 KB gzip</span>
+        <a href="./" class="link f6 fw5 accent hover-text-1 focus-ring br2">&larr; All demos</a>
+      </div>
+    </div>
+  </article>
+
 </body>
-
 </html>

@@ -22,3 +22,7 @@
   items:
     - label: App CSS
       url: /docs/app-css/
+- title: Patterns
+  items:
+    - label: Demos
+      url: /demos/

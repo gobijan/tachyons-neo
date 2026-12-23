@@ -29,19 +29,19 @@ Color inheritance and reset helpers are also available: `color-inherit`, `bg-tra
 {% for group in site.data.colors %}
 ### {{ group.name }}
 
-<div class="grid grid-l gtc4-l g3">
+<div class="grid gtc2 gtc3-m g3">
 {% for color in group.colors %}
-  <div class="ba b--black-10 bg-white">
+  <div class="ba b--border-1 bg-surface-1 br3 overflow-hidden">
     <div class="swatch flex items-end pa2 {{ color.text }} bg-{{ color.name }}">
       <code class="swatch-label">{{ color.name }}</code>
     </div>
-    <div class="pa2 f6 lh-copy">
+    <div class="pa2 f7 lh-copy">
       <div><code>{{ color.name }}</code></div>
       <div><code>bg-{{ color.name }}</code></div>
       <div><code>b--{{ color.name }}</code></div>
       <div><code>hover-{{ color.name }}</code></div>
       <div><code>hover-bg-{{ color.name }}</code></div>
-      <div class="silver"><code>{{ color.value }}</code></div>
+      <div class="text-3 mt1"><code>{{ color.value }}</code></div>
     </div>
   </div>
 {% endfor %}

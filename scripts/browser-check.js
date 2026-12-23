@@ -29,6 +29,9 @@ async (page) => {
     }
   }
 
+  const llms = await page.request.get(origin + "/llms.txt");
+  assert(llms.ok() && (await llms.text()).includes("# Tachyons Neo"), "/llms.txt must be published");
+
   await visit("/demos/app.html");
   const readTheme = () => page.evaluate(() => {
     const color = (selector) => getComputedStyle(document.querySelector(selector)).color;
@@ -67,16 +70,70 @@ async (page) => {
         const background = luminance(getComputedStyle(probe).backgroundColor);
         ratios[surface] = (Math.max(focus, background) + 0.05) / (Math.min(focus, background) + 0.05);
       }
+      const subtleText = {};
+      probe.style.color = "var(--text-1)";
+      const textLum = luminance(getComputedStyle(probe).color);
+      for (const token of ["accent", "danger", "success", "warning", "info"]) {
+        probe.style.backgroundColor = `var(--${token}-subtle)`;
+        const background = luminance(getComputedStyle(probe).backgroundColor);
+        subtleText[token] = (Math.max(textLum, background) + 0.05) / (Math.min(textLum, background) + 0.05);
+      }
       probe.remove();
-      return ratios;
+      return { ratios, subtleText };
     });
-    for (const [surface, ratio] of Object.entries(ratios)) {
+    for (const [surface, ratio] of Object.entries(ratios.ratios)) {
       assert(ratio >= 3, `Focus contrast on ${scheme} surface-${surface}: ${ratio.toFixed(2)}:1`);
+    }
+    for (const [token, ratio] of Object.entries(ratios.subtleText)) {
+      assert(ratio >= 4.5, `text-1 contrast on ${scheme} ${token}-subtle: ${ratio.toFixed(2)}:1`);
     }
   }
   assert(themes.light.body !== themes.dark.body, "Root theme must follow the selected color scheme");
   assert(themes.light.scoped === themes.dark.scoped, "Scoped dark theme must stay dark");
   assert(themes.light.body !== themes.light.scoped, "Scoped theme must differ from the light root");
+
+  const buttonReset = await page.evaluate(() => {
+    const plain = document.createElement("button");
+    plain.className = "button-reset";
+    const styled = document.createElement("button");
+    styled.className = "button-reset ba bg-accent ph3";
+    const hidden = document.createElement("span");
+    hidden.className = "clip";
+    hidden.textContent = "Hidden";
+    document.body.append(plain, styled, hidden);
+    const ps = getComputedStyle(plain);
+    const ss = getComputedStyle(styled);
+    const hs = getComputedStyle(hidden);
+    const result = {
+      plainBorder: ps.borderTopWidth,
+      plainBg: ps.backgroundColor,
+      plainPad: ps.paddingTop,
+      styledBorder: ss.borderTopWidth,
+      styledBg: ss.backgroundColor,
+      styledPad: ss.paddingLeft,
+      clipPath: hs.clipPath,
+      clipWidth: hidden.getBoundingClientRect().width
+    };
+    plain.remove();
+    styled.remove();
+    hidden.remove();
+    return result;
+  });
+  assert(buttonReset.plainBorder === "0px" && buttonReset.plainBg === "rgba(0, 0, 0, 0)" && buttonReset.plainPad === "0px", `button-reset failed: ${JSON.stringify(buttonReset)}`);
+  assert(buttonReset.styledBorder === "1px" && buttonReset.styledBg !== "rgba(0, 0, 0, 0)" && buttonReset.styledPad === "16px", `utilities must override button-reset: ${JSON.stringify(buttonReset)}`);
+  assert(buttonReset.clipPath.includes("inset(50%)") && buttonReset.clipWidth <= 1, `modern .clip failed: ${JSON.stringify(buttonReset)}`);
+
+  await visit("/demos/shell.html");
+  for (const scheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme: scheme });
+    const shell = await page.evaluate(() => {
+      const panel = document.querySelector("main").parentElement;
+      return { text: getComputedStyle(document.body).color, panelBg: getComputedStyle(panel).backgroundColor };
+    });
+    assert(shell.text !== shell.panelBg, `Shell ${scheme} text and panel background must contrast`);
+  }
+  await page.emulateMedia({ colorScheme: "light" });
+  await visit("/demos/app.html");
 
   const layout = await page.evaluate(() => {
     const fixture = document.createElement("div");
@@ -129,6 +186,170 @@ async (page) => {
   assert(grow.transform === "none" && grow.duration === "0s", "Reduced motion must disable interaction scaling");
   await visit("/");
   assert(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior) === "auto", "Reduced motion must disable smooth scrolling");
+
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await visit("/");
+  const darkSync = await page.evaluate(() => ({
+    bodyBg: getComputedStyle(document.body).backgroundColor,
+    specimenBg: getComputedStyle(document.getElementById("home-specimen")).backgroundColor,
+    darkPressed: document.querySelector('[data-set-theme="dark"]').getAttribute("aria-pressed")
+  }));
+  assert(darkSync.bodyBg === darkSync.specimenBg && darkSync.darkPressed === "true", `Specimen must follow dark site theme by default: ${JSON.stringify(darkSync)}`);
+  await page.getByRole("button", { name: "Light", exact: true }).click();
+  const lightOverrideBg = await page.evaluate(() => getComputedStyle(document.getElementById("home-specimen")).backgroundColor);
+  assert(lightOverrideBg !== darkSync.specimenBg, "Clicking Light must allow manual light specimen override");
+
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
+  await visit("/");
+  const specimenBefore = await page.evaluate(() => ({
+    bg: getComputedStyle(document.getElementById("home-specimen")).backgroundColor,
+    direction: getComputedStyle(document.getElementById("home-specimen-layout")).flexDirection
+  }));
+  assert(specimenBefore.direction === "row", `Expected row specimen layout at full width, got ${specimenBefore.direction}`);
+  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  await page.getByRole("button", { name: "Compact", exact: true }).click();
+  await page.waitForFunction(() => document.getElementById("home-specimen").getBoundingClientRect().width <= 400);
+  const specimenAfter = await page.evaluate(() => ({
+    bg: getComputedStyle(document.getElementById("home-specimen")).backgroundColor,
+    direction: getComputedStyle(document.getElementById("home-specimen-layout")).flexDirection
+  }));
+  assert(specimenAfter.bg !== specimenBefore.bg, "Specimen theme toggle must change surface color");
+  assert(specimenAfter.direction === "column", `Expected column specimen layout at compact width, got ${specimenAfter.direction}`);
+
+  // Verify interactive specimen sidebar tabs, constant height, keyboard shortcuts, and live controls
+  await page.getByRole("button", { name: "Full", exact: true }).click();
+  await page.waitForFunction(() => document.getElementById("home-specimen").getBoundingClientRect().width >= 900);
+  const specimenHeights = [];
+  const measureHeight = () => page.evaluate(() => Math.round(document.getElementById("home-specimen").getBoundingClientRect().height));
+  specimenHeights.push(await measureHeight());
+  await page.locator("#tab-typography").click();
+  assert(await page.locator("#panel-typography").isVisible(), "Typography tab must reveal Typography panel");
+  specimenHeights.push(await measureHeight());
+  await page.locator("#home-font-select").selectOption("serif");
+  assert(await page.locator("#home-type-sample").evaluate(e => e.classList.contains("serif")), "Font selector must switch specimen font class");
+  await page.locator("#tab-layout").click();
+  assert(await page.locator("#panel-layout").isVisible(), "Layout tab must reveal Layout panel");
+  specimenHeights.push(await measureHeight());
+  await page.locator('[data-grid-cols="gtc4-ns"]').click();
+  assert(await page.locator("#home-layout-grid").evaluate(e => e.classList.contains("gtc4-ns")), "Layout columns toggle must update grid class");
+  await page.keyboard.press("4");
+  assert(await page.locator("#panel-tokens").isVisible(), "Shortcut key 4 must open Tokens panel");
+  specimenHeights.push(await measureHeight());
+  assert((await page.locator("#home-tokens-code").textContent()).includes("--accent-light"), "Tokens panel must render live CSS variables");
+  await page.keyboard.press("1");
+  assert(await page.locator("#panel-appearance").isVisible(), "Shortcut key 1 must return to Appearance panel");
+  assert(specimenHeights.every((h) => Math.abs(h - specimenHeights[0]) <= 1), `Specimen height must stay constant across tabs: ${JSON.stringify(specimenHeights)}`);
+
+  // Verify site-wide System / Light / Dark toggle + persistence + Docs TOC & Search modal
+  const lightPageBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.locator("#mode-toggle").click();
+  const darkPageBg = await page.evaluate(() => ({
+    attr: document.documentElement.getAttribute("data-theme"),
+    bg: getComputedStyle(document.body).backgroundColor
+  }));
+  assert(darkPageBg.attr === "dark" && darkPageBg.bg !== lightPageBg, `Site mode toggle must switch to dark: ${JSON.stringify({ lightPageBg, darkPageBg })}`);
+
+  await visit("/docs/");
+  const docsState = await page.evaluate(() => ({
+    attr: document.documentElement.getAttribute("data-theme"),
+    tocItems: document.querySelectorAll("#toc-list li").length,
+    copyButtons: document.querySelectorAll(".code-copy").length
+  }));
+  assert(docsState.attr === "dark", "Site theme must persist onto /docs/");
+  assert(docsState.tocItems >= 3, `Docs inline TOC must render headings, got ${docsState.tocItems}`);
+  assert(docsState.copyButtons >= 1, "Docs code blocks must include copy buttons");
+
+  await page.locator("#search-open").click();
+  assert(await page.locator("#search-dialog").evaluate(e => e.open), "Docs search dialog must open");
+  await page.locator("#search-input").fill("tokens");
+  const firstResult = await page.locator("#search-results .search-item-title").first().textContent();
+  assert(firstResult && firstResult.toLowerCase().includes("token"), `Search should match Tokens, got ${firstResult}`);
+  await page.keyboard.press("Escape");
+  assert(await page.locator("#search-dialog").evaluate(e => !e.open), "Escape must close search dialog");
+
+  await page.evaluate(() => { localStorage.removeItem("neo-site-mode"); document.documentElement.removeAttribute("data-theme"); });
+
+  // Verify native switch and default form controls in app.css reset layer
+  await visit("/demos/inputs.html");
+  const forms = await page.evaluate(() => {
+    const sw = document.querySelector('input[type="checkbox"][switch]');
+    const swStyle = getComputedStyle(sw);
+    const input = document.getElementById("title");
+    const inputStyle = getComputedStyle(input);
+    const select = document.getElementById("category");
+    const selectStyle = getComputedStyle(select);
+    const submit = document.querySelector('button[type="submit"]');
+    const submitStyle = getComputedStyle(submit);
+    const reset = document.querySelector('input[type="reset"]');
+    const resetStyle = getComputedStyle(reset);
+    return {
+      swWidth: sw.getBoundingClientRect().width,
+      swHeight: sw.getBoundingClientRect().height,
+      swRadius: parseFloat(swStyle.borderTopLeftRadius),
+      inputHeight: input.getBoundingClientRect().height,
+      inputRadius: parseFloat(inputStyle.borderTopLeftRadius),
+      selectHasChevron: selectStyle.backgroundImage.includes("data:image/svg+xml"),
+      submitRadius: parseFloat(submitStyle.borderTopLeftRadius),
+      submitBg: submitStyle.backgroundColor,
+      resetBg: resetStyle.backgroundColor
+    };
+  });
+  assert(forms.swWidth >= 34 && forms.swWidth > forms.swHeight * 1.4 && forms.swRadius >= 10, `Switch control did not render as a pill toggle: ${JSON.stringify(forms)}`);
+  assert(forms.inputHeight >= 36 && forms.inputRadius >= 6, `Default text input reset missing: ${JSON.stringify(forms)}`);
+  assert(forms.selectHasChevron, `Default select custom chevron missing: ${JSON.stringify(forms)}`);
+  assert(forms.submitRadius >= 999 && forms.submitBg !== forms.resetBg, `Default submit/reset button styling or accent override failed: ${JSON.stringify(forms)}`);
+
+  await visit("/demos/form-field.html");
+  const invalidCheck = await page.evaluate(() => {
+    const valid = getComputedStyle(document.getElementById("post_title"));
+    const invalid = getComputedStyle(document.getElementById("post_slug"));
+    return { validBorder: valid.borderTopColor, invalidBorder: invalid.borderTopColor, validBg: valid.backgroundColor, invalidBg: invalid.backgroundColor };
+  });
+  assert(invalidCheck.invalidBorder !== invalidCheck.validBorder && invalidCheck.invalidBg !== invalidCheck.validBg, `aria-invalid styling must override base input reset: ${JSON.stringify(invalidCheck)}`);
+
+  // Focused input must keep its focus border color even while the pointer hovers inside it
+  const titleInput = page.locator("#post_title");
+  await titleInput.click();
+  const focusWhileHovered = await titleInput.evaluate((e) => getComputedStyle(e).borderTopColor);
+  await page.mouse.move(0, 0);
+  const focusWhileUnhovered = await titleInput.evaluate((e) => getComputedStyle(e).borderTopColor);
+  assert(focusWhileHovered === focusWhileUnhovered && focusWhileHovered !== invalidCheck.validBorder, `Focused input border must not change on hover: ${JSON.stringify({ focusWhileHovered, focusWhileUnhovered })}`);
+
+  const slugInput = page.locator("#post_slug");
+  await slugInput.hover();
+  const invalidWhileHovered = await slugInput.evaluate((e) => getComputedStyle(e).borderTopColor);
+  assert(invalidWhileHovered === invalidCheck.invalidBorder, `aria-invalid border must stay danger on hover: ${JSON.stringify({ invalidWhileHovered, expected: invalidCheck.invalidBorder })}`);
+
+  // Verify --radius-control and --radius-button override form control roundness cleanly
+  const sharpRadii = await page.evaluate(() => {
+    document.documentElement.style.setProperty("--radius-control", "0px");
+    document.documentElement.style.setProperty("--radius-button", "0px");
+    const r = {
+      input: getComputedStyle(document.getElementById("post_title")).borderTopLeftRadius,
+      select: getComputedStyle(document.getElementById("post_status")).borderTopLeftRadius,
+      submit: getComputedStyle(document.querySelector('button[type="submit"]')).borderTopLeftRadius
+    };
+    document.documentElement.style.removeProperty("--radius-control");
+    document.documentElement.style.removeProperty("--radius-button");
+    return r;
+  });
+  assert(sharpRadii.input === "0px" && sharpRadii.select === "0px" && sharpRadii.submit === "0px", `Radius tokens must control inputs, selects, and buttons: ${JSON.stringify(sharpRadii)}`);
+
+  await page.emulateMedia({ colorScheme: "dark" });
+  await visit("/demos/");
+  const submitBtn = page.getByRole("button", { name: "Default submit", exact: true });
+  const submitRest = await submitBtn.evaluate((e) => {
+    const s = getComputedStyle(e);
+    return { bg: s.backgroundColor, color: s.color };
+  });
+  await submitBtn.hover();
+  const submitHover = await submitBtn.evaluate((e) => {
+    const s = getComputedStyle(e);
+    return { bg: s.backgroundColor, color: s.color };
+  });
+  assert(submitHover.bg === submitRest.bg && submitHover.color !== submitHover.bg, `Submit button hover lost contrast: ${JSON.stringify({ submitRest, submitHover })}`);
+  await page.emulateMedia({ colorScheme: "light" });
 
   await visit("/demos/modal.html");
   await page.getByRole("button", { name: "Delete post", exact: true }).click();

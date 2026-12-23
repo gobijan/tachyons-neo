@@ -28,17 +28,15 @@
 
   <header class="sticky top-0 z-999 bg-surface-base bb b--border-1">
     <div class="ph3 ph4-ns pv3 flex items-center justify-between g3">
-      <div class="flex items-center g3 min-w-0">
-        <div class="flex items-center justify-center bg-accent on-accent br3 w2 h2 fw7 flex-shrink-0">N</div>
-        <div class="min-w-0">
-          <h1 class="f4 fw7 lh-title mt0 mb0 truncate">Neo Admin</h1>
-          <p class="f7 text-2 mt0 mb0 truncate">Application token layer</p>
-        </div>
+      <div class="min-w-0">
+        <h1 class="f4 fw7 lh-title mt0 mb0 truncate">Neo Admin</h1>
+        <p class="f7 text-2 mt0 mb0 truncate">Application token layer</p>
       </div>
 
       <div class="flex items-center g2">
-        <button class="button-reset bg-surface-1 hover-bg-surface-2 text-1 ba b--border-1 hover-b--border-2 focus-ring pointer br3 ph3 pv2 f6">Preview</button>
-        <button class="button-reset bg-accent on-accent focus-ring active-dim pointer bn br3 ph3 pv2 f6 fw6">Publish</button>
+        <a href="./" class="link f7 text-3 hover-text-1 mr2 dn dib-ns">&larr; Demos</a>
+        <button type="button">Preview</button>
+        <button type="button" class="bg-accent on-accent bn">Publish</button>
       </div>
     </div>
   </header>
@@ -71,7 +69,7 @@
         <article class="pa3 pa4-ns bg-surface-1 ba b--border-1 br3">
           <p class="f7 ttu tracked text-2 mt0 mb2">Revenue</p>
           <div class="f2 fw7 tnum lh-title">$48.2k</div>
-          <p class="f6 mt2 mb0"><span class="bg-success on-success br2 ph1">+12.8%</span> <span class="text-2">from last week</span></p>
+          <p class="f6 mt2 mb0"><span class="bg-success-subtle text-1 ba b--success-subtle br2 ph1">+12.8%</span> <span class="text-2">from last week</span></p>
         </article>
 
         <article class="pa3 pa4-ns bg-surface-1 ba b--border-1 br3">
@@ -80,10 +78,10 @@
           <p class="f6 text-2 mt2 mb0">97 waiting for review</p>
         </article>
 
-        <article class="pa3 pa4-ns bg-surface-1 ba b--border-1 br3">
+        <article class="pa3 pa4-ns bg-danger-subtle ba b--danger-subtle br3">
           <p class="f7 ttu tracked text-2 mt0 mb2">Alerts</p>
           <div class="f2 fw7 tnum lh-title danger">3</div>
-          <p class="f6 text-2 mt2 mb0">Payment retries need attention</p>
+          <p class="f6 text-1 mt2 mb0">Payment retries need attention</p>
         </article>
       </div>
 
@@ -95,11 +93,11 @@
                 <h3 class="f4 fw7 lh-title mt0 mb1">Recent orders</h3>
                 <p class="f6 text-2 mt0 mb0">Synced 2 minutes ago</p>
               </div>
-              <button popovertarget="order-export-menu" class="button-reset bg-surface-base text-1 ba b--border-1 hover-bg-surface-2 focus-ring pointer br3 ph3 pv2 f6" style="anchor-name: --order-export;">Export</button>
+              <button type="button" popovertarget="order-export-menu" style="anchor-name: --order-export;">Export</button>
               <div id="order-export-menu" popover class="app-popover fade-y bg-surface-base text-1 ba b--border-1 br3 shadow-3 pa2 f6 fw5" style="--anchor: --order-export;">
                 <a href="#" class="db link text-1 hover-bg-surface-2 br2 pa2">Download CSV</a>
                 <a href="#" class="db link text-1 hover-bg-surface-2 br2 pa2">Send to finance</a>
-                <button class="button-reset db w-100 tl pointer bg-transparent danger hover-bg-danger hover-text-inverted bn br2 pa2 f6">Archive batch</button>
+                <button type="button" class="button-reset db w-100 tl pointer bg-transparent danger hover-bg-danger-subtle br2 pa2 f6">Archive batch</button>
               </div>
             </div>
           </div>
@@ -146,22 +144,22 @@
 
           <form action="#" class="pa3 pa4-ns">
             <label for="name" class="db f6 fw6 mb2">Campaign name</label>
-            <input id="name" name="name" type="text" value="Spring launch" class="input-reset w-100 bg-surface-1 text-1 ba b--border-2 hover-b--border-3 focus-ring-box br2 ph3 pv2 mb3">
+            <input id="name" name="name" type="text" value="Spring launch" class="w-100 mb3">
 
             <label for="budget" class="db f6 fw6 mb2">Daily budget</label>
             <div class="flex items-center g3 mb3">
-              <input id="budget" name="budget" type="range" min="0" max="100" value="68" class="w-100">
-              <output for="budget" class="tnum text-2">$680</output>
+              <input id="budget" name="budget" type="range" min="0" max="100" value="68" class="w-100" oninput="this.nextElementSibling.value = '$' + (this.value * 10)">
+              <output for="budget" class="tnum text-2 w3 tr">$680</output>
             </div>
 
-            <label class="flex items-center g2 pointer mb4">
-              <input type="checkbox" checked>
-              <span>Notify team when the budget changes</span>
+            <label class="flex items-center justify-between g2 pointer mb4 select-none">
+              <span class="f6">Notify team when the budget changes</span>
+              <input type="checkbox" switch checked>
             </label>
 
             <div class="flex justify-end g2">
-              <button class="button-reset bg-surface-2 hover-bg-surface-3 text-1 ba b--border-1 focus-ring pointer br3 ph3 pv2 f6">Cancel</button>
-              <button class="button-reset bg-accent on-accent focus-ring active-dim pointer bn br3 ph3 pv2 f6 fw6">Save</button>
+              <button type="button">Cancel</button>
+              <button type="submit" class="bg-accent on-accent">Save</button>
             </div>
           </form>
         </article>

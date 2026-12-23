@@ -1,30 +1,44 @@
 <!--
-  Tooltip — .hide-child/.child reveal · :focus-within · visibility + transition-behavior: allow-discrete
+  Tooltip — .hide-child/.child reveal · :focus-within · visibility + allow-discrete transition
   Zero-JS. Rails-ready markup.
 -->
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Tooltip — tachyons-neo demo</title>
-	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-	<link rel="stylesheet" href="../tachyons.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tooltip — tachyons-neo demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tachyons.css">
+  <link rel="stylesheet" href="../app.css">
 </head>
+<body class="pa4 pa5-ns sans-serif bg-surface-base text-1">
 
-<body class="pa4 sans-serif antialiased bg-black-20">
+  <main class="mw6 center flex flex-column g4">
+    <header class="flex flex-column g1 pb3 bb b--border-1">
+      <h1 class="f3 fw6 lh-title ma0">Tooltip</h1>
+      <p class="f6 text-2 ma0">Pure CSS reveal on hover or keyboard focus via <code>.hide-child</code> and <code>.child</code>.</p>
+    </header>
 
-	<span class="relative hide-child">
-		<button aria-describedby="demo-tooltip" class="button-reset pv2 ph3 br3 bg-animate bg-white hover-bg-black-10 active-dim bn pointer fw5 f6">
-			Hover to see tooltip.
-		</button>
-		<div id="demo-tooltip" role="tooltip" class="child absolute mt2 left-0 mb1 bg-black white f6 fw5 br3 pv1 ph2 nowrap">
-			I am the tooltip.
-		</div>
-	</span>
+    <div>
+      <span class="relative dib hide-child">
+        <button type="button" aria-describedby="demo-tooltip">
+          Hover or focus to preview
+        </button>
+        <div
+          id="demo-tooltip"
+          role="tooltip"
+          class="child pe-none absolute mt2 left-0 bg-text-1 text-inverted f7 fw5 br2 pv1 ph2 shadow-3 nowrap"
+        >
+          Accessible tooltip copy
+        </div>
+      </span>
+    </div>
 
+    <footer class="pt4 bt b--border-1">
+      <a href="./" class="link f7 text-3 hover-text-1">&larr; Back to Demos</a>
+    </footer>
+  </main>
 
 </body>
-
 </html>

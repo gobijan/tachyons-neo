@@ -1,21 +1,56 @@
+<!--
+  Minimal shell — three-column responsive workspace shell using container queries and app.css surfaces
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>App shell — tachyons-neo demo</title>
-	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-	<link rel="stylesheet" href="../tachyons.css">
-	<link rel="stylesheet" href="../app.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimal shell — tachyons-neo demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tachyons.css">
+  <link rel="stylesheet" href="../app.css">
 </head>
-<body class="sans-serif flex text-1 bg-surface-1 f6 fw5">
-	<nav class="dn flex-m w5 flex-shrink-0 pa3">nav</nav>
-	<div class="grid gtc2-m w-100 br4-m br--left overflow-hidden bg-white bl b--border-1 shadow-2">
-		<main class="br b--border-1 pa3">
-			main
-		</main>
-		<aside class="dn flex-m flex-column pa3">aside</aside>
-	</div>
+<body class="sans-serif flex text-1 bg-surface-1 f6 min-dvh-100">
+  <nav class="dn flex-m flex-column justify-between w5 flex-shrink-0 pa3" aria-label="Workspace">
+    <div class="flex flex-column g1">
+      <a href="./" class="link f7 text-3 hover-text-1 ph2 pb2">&larr; Demos</a>
+      <a href="#" class="link bg-surface-2 text-1 fw5 br2 ph2 pv2">Inbox</a>
+      <a href="#" class="link text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2">Projects</a>
+      <a href="#" class="link text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2">Activity</a>
+      <a href="#" class="link text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2">Settings</a>
+    </div>
+    <div class="f7 code text-3 ph2">shell.html</div>
+  </nav>
+
+  <div class="grid gtc1 gtc3-m w-100 br4-m br--left overflow-hidden bg-surface-base bl-m b--border-1 shadow-2">
+    <main class="csp2-m br-m b--border-1 pa4 flex flex-column g3">
+      <div class="flex items-center justify-between g2 pb3 bb b--border-1">
+        <h1 class="f4 fw6 lh-title ma0">Inbox</h1>
+        <span class="bg-accent-subtle text-1 ba b--accent-subtle br-pill ph2 pv1 f7 code">3 open</span>
+      </div>
+      <div class="flex flex-column g2">
+        <div class="pa3 br3 bg-surface-1 ba b--border-1">
+          <div class="fw5 text-1">Container queries for component roots</div>
+          <div class="f7 text-2 mt1">Updated 12 minutes ago</div>
+        </div>
+        <div class="pa3 br3 bg-surface-1 ba b--border-1">
+          <div class="fw5 text-1">Native switch styling in reset layer</div>
+          <div class="f7 text-2 mt1">Updated 1 hour ago</div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="dn flex-m flex-column g3 pa4 bg-surface-1">
+      <div class="f7 fw6 ttu tracked text-3">Inspector</div>
+      <label class="flex items-center justify-between g2 pointer f6 select-none">
+        <span class="text-2">Auto-sync</span>
+        <input type="checkbox" switch checked>
+      </label>
+      <div class="pt3 bt b--border-1 f7 text-2 lh-copy">
+        Resize the window to watch the three-column grid collapse cleanly via container queries.
+      </div>
+    </aside>
+  </div>
 </body>
 </html>

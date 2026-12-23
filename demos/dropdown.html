@@ -1,6 +1,6 @@
 <!--
   Dropdown — Popover API · CSS Anchor Positioning · app.css .fade-y · allow-discrete
-  Zero-JS. Rails-ready markup.
+  Zero-JS. Rails-ready markup. Works across light and dark themes.
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -19,35 +19,44 @@
       inset: auto;
       top: anchor(bottom);
       left: anchor(left);
-      margin: 0;
+      margin: var(--spacing-2) 0 0;
+      min-width: 11.5rem;
     }
   </style>
 </head>
-<body class="pa4 sans-serif bg-black-20">
-  
-  
-  <!-- Dropdown 1 -->
-  <div class="dib">
-    <button
-      popovertarget="dropdown-1"
-      class="button-reset pv2 ph3 br4 bg-animate bg-white near-black hover-bg-white-80 active-dim pointer fw4 f6 shadow-1 bn"
-      style="anchor-name: --anchor-1;"
-      aria-controls="dropdown-1"
-    >
-      Actions <span aria-hidden="true">▾</span>
-    </button>
+<body class="pa4 pa5-ns sans-serif bg-surface-base text-1">
 
-    <div
-      id="dropdown-1"
-      popover
-      class="dropdown-menu fade-y pa2 bg-white shadow-3 br4 f6 fw5 bn"
-      style="--anchor: --anchor-1;"
-    >
-      <a href="#" class="db pa2 no-underline dark-gray hover-bg-light-gray bg-animate br3 active-dim">Edit</a>
-      <a href="#" class="db pa2 no-underline dark-gray hover-bg-light-gray bg-animate br3 active-dim">Duplicate</a>
-      <a href="#" class="db pa2 no-underline dark-gray hover-bg-light-gray bg-animate br3 active-dim">Delete</a>
+  <main class="mw6 center flex flex-column g4">
+    <header class="flex flex-column g1 pb3 bb b--border-1">
+      <a href="./" class="link f7 text-3 hover-text-1 mb2">&larr; Demos</a>
+      <h1 class="f3 fw6 lh-title ma0">Dropdown</h1>
+      <p class="f6 text-2 ma0">Zero-JS Popover API anchored in CSS with token-timed entrance motion.</p>
+    </header>
+
+    <div>
+      <button
+        type="button"
+        popovertarget="dropdown-1"
+        style="anchor-name: --anchor-1;"
+        aria-controls="dropdown-1"
+      >
+        <span>Actions</span>
+        <span class="text-3 f7" aria-hidden="true">&#9662;</span>
+      </button>
+
+      <div
+        id="dropdown-1"
+        popover
+        class="dropdown-menu fade-y pa2 bg-surface-base text-1 ba b--border-1 shadow-4 br3 f6"
+        style="--anchor: --anchor-1;"
+      >
+        <a href="#" class="db pa2 link text-1 hover-bg-surface-2 focus-ring bg-animate br2">Edit</a>
+        <a href="#" class="db pa2 link text-1 hover-bg-surface-2 focus-ring bg-animate br2">Duplicate</a>
+        <div class="bt b--border-1 mv1"></div>
+        <a href="#" class="db pa2 link danger hover-bg-danger-subtle focus-ring bg-animate br2">Delete</a>
+      </div>
     </div>
-  </div>
+  </main>
 
 </body>
 </html>

@@ -27,13 +27,13 @@
   summary: ".active-dim, .invert, and .blur add compact interaction and backdrop effects."
   sample: '<button class="active-dim">Save</button>'
 - number: "08"
-  title: Form and list helpers
-  summary: ".resize-none and .list-inside cover common form and prose edge cases."
-  sample: '<textarea class="resize-none"></textarea>'
+  title: Form, reset, and list helpers
+  summary: ".button-reset lives in @layer reset (stripping border, background, and padding); .resize-none and .list-inside cover common form and prose edge cases."
+  sample: '<button class="button-reset bg-accent on-accent ph3 pv2">Save</button>'
 - number: "09"
-  title: Placeholder backgrounds
-  summary: ".random-image variants provide fast image placeholders during prototyping."
-  sample: '<div class="random-image-landscape"></div>'
+  title: Interaction and accessibility helpers
+  summary: ".select-none, .pe-none, .pe-auto, .not-allowed, and a modern clip-path .clip cover everyday UI states."
+  sample: '<button class="button-reset o-50 not-allowed select-none" disabled>Locked</button>'
 - number: "10"
   title: Writing mode
   summary: ".sideways-lr and .horizontal-tb support vertical spine labels and resets."

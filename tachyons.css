@@ -1,22 +1,23 @@
-/*! TACHYONS NEO v3.0.0 | Screen Island edition https://github.com/gobijan/tachyons-neo | http://tachyons.io */
+/*! TACHYONS NEO v3.0.0+dev | Screen Island edition https://github.com/gobijan/tachyons-neo | http://tachyons.io */
 
 /*
 Patches by Screen Island:
-Responsive -ns, -m, and -l variants now use container queries.
+Responsive -ns, -m, and -l variants use container queries.
 The html element is an inline-size container by default for page-level behavior.
 The body keeps a min-height of 100dvh for a full-height page canvas.
 Add .root to a component for local responsive behavior.
-The -m size still has no upper bound, so -m styles continue at large unless overridden.
+The -m size has no upper bound, so -m styles continue at large unless overridden.
 
-There is a new class for inverting images using a filter: .invert
 Added .g0-7 utility classes for Gap (flex and grid).
 Added .dvh-* variations mirroring .vh-* for mobile devices with dynamic toolbars.
 Added a small grid system: .grid, .grid-lanes, .gtc1-4, .csp1-3, .csp-full; .gtc* tracks use minmax(0, 1fr).
-Added .blur (backdrop) and .list-inside utilities.
+Added .active-dim, .invert, .blur (backdrop), .resize-none, .list-inside, .select-none, .pe-none, .pe-auto, and .not-allowed utilities.
 Added .lh-headline (tight leading for display type) and .tnum (tabular figures).
 Added .root utility for declaring component query roots.
+Moved .button-reset into @layer reset so utilities cleanly override its stripped border, background, and padding.
+Modernized .clip with clip-path: inset(50%) and removed legacy CSS table-layout (.dt*), float/clear (.fl/.fr/.cf), named font stacks, .random-image*, and obsolete vendor prefixes.
 Extracted design tokens (spacing, font-size, colors, radius, etc.) into :root custom properties so custom CSS can reference them via var(--spacing-3), var(--dark-pink), etc.
-Wrapped the stylesheet in cascade layers: `@layer reset, tachyons, app, debug;` (reset < utilities < optional app.css < debug < your CSS). Your own unlayered CSS now beats any utility regardless of specificity or load/bundle order — no !important, no specificity hacks. The reset lives in @layer reset so utilities still override it; put your OWN element-level resets in @layer reset too, or a utility won't be able to override them (an unlayered element rule like `dialog{padding:0}` beats a layered `.pa4`). Tokens live in @layer tachyons — var() still resolves everywhere, and redefining a token in your own :root overrides it. Removed the stray !important on .cover/.contain/.clip: they fought overrides, and inside a layer an !important fights even harder (layered !important beats unlayered !important).
+Wrapped the stylesheet in cascade layers: `@layer reset, tachyons, app, debug;` (reset < utilities < optional app.css < debug < your CSS). Your own unlayered CSS now beats any utility regardless of specificity or load/bundle order — no !important, no specificity hacks. The reset lives in @layer reset so utilities still override it; put your OWN element-level resets in @layer reset too, or a utility won't be able to override them (an unlayered element rule like `dialog{padding:0}` beats a layered `.pa4`). Tokens live in @layer tachyons — var() still resolves everywhere, and redefining a token in your own :root overrides it.
 */
 
 /* Layer order (low → high priority): reset loses to utilities, utilities lose
@@ -225,12 +226,19 @@ h1, h2, h3, h4, h5, h6 {
 #root, #__next {
   isolation: isolate;
 }
+.button-reset {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
 
 }  /* end @layer reset */
 
 @layer tachyons {
 
-.border-box, a, article, aside, blockquote, body, code, dd, div, dl, dt, fieldset, figcaption, figure, footer, form, h1, h2, h3, h4, h5, h6, header, html, input[type=email], input[type=number], input[type=password], input[type=tel], input[type=text], input[type=url], legend, li, main, nav, ol, p, pre, section, table, td, textarea, th, tr, ul { box-sizing: border-box }
+.border-box { box-sizing: border-box }
 .root { container-type: inline-size }
 .aspect-ratio { aspect-ratio: auto; }
 .aspect-ratio--16x9 { aspect-ratio: 16/9; }
@@ -245,8 +253,7 @@ h1, h2, h3, h4, h5, h6 {
 .aspect-ratio--7x5 { aspect-ratio: 7/5; }
 .aspect-ratio--5x7 { aspect-ratio: 5/7; }
 .aspect-ratio--1x1 { aspect-ratio: 1; }
-.antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing:grayscale }
-img { max-width: 100% }
+.antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale }
 .cover { background-size: cover }
 .contain { background-size: contain }
 .object-cover { object-fit: cover }
@@ -387,25 +394,10 @@ img { max-width: 100% }
 .bottom--2 { bottom: calc(var(--spacing-4) * -1) }
 .left--2 { left: calc(var(--spacing-4) * -1) }
 .absolute--fill { top: 0; right: 0; bottom: 0; left: 0 }
-.cf:after, .cf:before { content: " "; display: table }
-.cf:after { clear: both }
-.cf { zoom: 1 }
-.cl { clear: left }
-.cr { clear: right }
-.cb { clear: both }
-.cn { clear: none }
 .dn { display: none }
 .di { display: inline }
 .db { display: block }
 .dib { display: inline-block }
-.dit { display: inline-table }
-.dt { display: table }
-.dtc { display: table-cell }
-.dt-row { display: table-row }
-.dt-row-group { display: table-row-group }
-.dt-column { display: table-column }
-.dt-column-group { display: table-column-group }
-.dt--fixed { table-layout: fixed; width: 100% }
 .flex { display: flex }
 .inline-flex { display: inline-flex }
 .grid { display: grid }
@@ -472,25 +464,11 @@ img { max-width: 100% }
 .flex-grow-1 { flex-grow: 1 }
 .flex-shrink-0 { flex-shrink: 0 }
 .flex-shrink-1 { flex-shrink: 1 }
-.fl { float: left }
-.fl, .fr { _display: inline }
-.fr { float: right }
-.fn { float: none }
 .sans-serif { font-family: var(--font-sans-serif) }
 .serif { font-family: var(--font-serif) }
 .system-sans-serif { font-family: var(--font-system-sans-serif) }
 .system-serif { font-family: var(--font-system-serif) }
 .code, code { font-family: var(--font-code) }
-.courier { font-family: Courier Next, courier, monospace }
-.helvetica { font-family: helvetica neue, helvetica, sans-serif }
-.avenir { font-family: avenir next, avenir, sans-serif }
-.athelas { font-family: athelas, georgia, serif }
-.georgia { font-family: georgia, serif }
-.times { font-family: times, serif }
-.bodoni { font-family: Bodoni MT, serif }
-.calisto { font-family: Calisto MT, serif }
-.garamond { font-family: garamond, serif }
-.baskerville { font-family: baskerville, serif }
 .i { font-style: italic }
 .fs-normal { font-style: normal }
 .normal { font-weight: 400 }
@@ -504,8 +482,7 @@ img { max-width: 100% }
 .fw7 { font-weight: 700 }
 .fw8 { font-weight: 800 }
 .fw9 { font-weight: 900 }
-.input-reset { -webkit-appearance: none; -moz-appearance: none; appearance: none; }
-.button-reset::-moz-focus-inner, .input-reset::-moz-focus-inner { border: 0; padding: 0 }
+.input-reset { appearance: none }
 .h1 { height: var(--spacing-3) }
 .h2 { height: var(--spacing-4) }
 .h3 { height: var(--spacing-5) }
@@ -602,13 +579,13 @@ img { max-width: 100% }
 .o-05 { opacity: .05 }
 .o-025 { opacity: .025 }
 .o-0 { opacity: 0 }
-.rotate-45 { -webkit-transform: rotate(45deg); transform: rotate(45deg) }
-.rotate-90 { -webkit-transform: rotate(90deg); transform: rotate(90deg) }
-.rotate-135 { -webkit-transform: rotate(135deg); transform: rotate(135deg) }
-.rotate-180 { -webkit-transform: rotate(180deg); transform: rotate(180deg) }
-.rotate-225 { -webkit-transform: rotate(225deg); transform: rotate(225deg) }
-.rotate-270 { -webkit-transform: rotate(270deg); transform: rotate(270deg) }
-.rotate-315 { -webkit-transform: rotate(315deg); transform: rotate(315deg) }
+.rotate-45 { transform: rotate(45deg) }
+.rotate-90 { transform: rotate(90deg) }
+.rotate-135 { transform: rotate(135deg) }
+.rotate-180 { transform: rotate(180deg) }
+.rotate-225 { transform: rotate(225deg) }
+.rotate-270 { transform: rotate(270deg) }
+.rotate-315 { transform: rotate(315deg) }
 .horizontal-tb { writing-mode: horizontal-tb }
 .sideways-lr { writing-mode: sideways-lr }
 .black-90 { color: var(--black-90) }
@@ -1045,7 +1022,7 @@ img { max-width: 100% }
 .ml-auto { margin-left: auto }
 .mt-auto { margin-top: auto }
 .mb-auto { margin-bottom: auto }
-.clip { position: fixed; clip: rect(1px 1px 1px 1px); clip: rect(1px, 1px, 1px, 1px) }
+.clip { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
 .ws-normal { white-space: normal }
 .nowrap { white-space: nowrap }
 .pre { white-space: pre }
@@ -1062,12 +1039,12 @@ img { max-width: 100% }
 .hide-child .child { opacity: 0; visibility: hidden; transition: opacity var(--duration-fast) ease-out, visibility var(--duration-fast) allow-discrete; }
 .hide-child:hover .child, .hide-child:focus-within .child, .hide-child:active .child { opacity: 1; visibility: visible; }
 .underline-hover:focus-visible, .underline-hover:hover { text-decoration: underline }
-.grow { -moz-osx-font-smoothing: grayscale; -webkit-backface-visibility: hidden; backface-visibility: hidden; -webkit-transform: translateZ(0); transform: translateZ(0); transition: -webkit-transform var(--duration-medium) ease-out; transition: transform var(--duration-medium) ease-out; transition: transform var(--duration-medium) ease-out, -webkit-transform var(--duration-medium) ease-out }
-.grow:focus-visible, .grow:hover { -webkit-transform: scale(1.05); transform: scale(1.05) }
-.grow:active { -webkit-transform: scale(.9); transform: scale(.9) }
-.grow-large { -moz-osx-font-smoothing: grayscale; -webkit-backface-visibility: hidden; backface-visibility: hidden; -webkit-transform: translateZ(0); transform: translateZ(0); transition: -webkit-transform var(--duration-medium) ease-in-out; transition: transform var(--duration-medium) ease-in-out; transition: transform var(--duration-medium) ease-in-out, -webkit-transform var(--duration-medium) ease-in-out }
-.grow-large:focus-visible, .grow-large:hover { -webkit-transform: scale(1.2); transform: scale(1.2) }
-.grow-large:active { -webkit-transform: scale(.95); transform: scale(.95) }
+.grow { backface-visibility: hidden; transform: translateZ(0); transition: transform var(--duration-medium) ease-out }
+.grow:focus-visible, .grow:hover { transform: scale(1.05) }
+.grow:active { transform: scale(.9) }
+.grow-large { backface-visibility: hidden; transform: translateZ(0); transition: transform var(--duration-medium) ease-in-out }
+.grow-large:focus-visible, .grow-large:hover { transform: scale(1.2) }
+.grow-large:active { transform: scale(.95) }
 .pointer:hover, .shadow-hover { cursor: pointer }
 .shadow-hover { position: relative; transition: all var(--duration-slow) var(--ease-shadow) }
 .shadow-hover:after { content: ""; box-shadow: 0 0 16px 2px var(--black-20); border-radius: inherit; opacity: 0; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; transition: opacity var(--duration-slow) var(--ease-shadow) }
@@ -1183,22 +1160,10 @@ img { max-width: 100% }
   .bottom--2-ns { bottom: calc(var(--spacing-4) * -1) }
   .left--2-ns { left: calc(var(--spacing-4) * -1) }
   .absolute--fill-ns { top: 0; right: 0; bottom: 0; left: 0 }
-  .cl-ns { clear: left }
-  .cr-ns { clear: right }
-  .cb-ns { clear: both }
-  .cn-ns { clear: none }
   .dn-ns { display: none }
   .di-ns { display: inline }
   .db-ns { display: block }
   .dib-ns { display: inline-block }
-  .dit-ns { display: inline-table }
-  .dt-ns { display: table }
-  .dtc-ns { display: table-cell }
-  .dt-row-ns { display: table-row }
-  .dt-row-group-ns { display: table-row-group }
-  .dt-column-ns { display: table-column }
-  .dt-column-group-ns { display: table-column-group }
-  .dt--fixed-ns { table-layout: fixed; width: 100% }
   .flex-ns { display: flex }
   .inline-flex-ns { display: inline-flex }
   .grid-ns { display: grid }
@@ -1265,10 +1230,6 @@ img { max-width: 100% }
   .flex-grow-1-ns { flex-grow: 1 }
   .flex-shrink-0-ns { flex-shrink: 0 }
   .flex-shrink-1-ns { flex-shrink: 1 }
-  .fl-ns { float: left }
-  .fl-ns, .fr-ns { _display: inline }
-  .fr-ns { float: right }
-  .fn-ns { float: none }
   .i-ns { font-style: italic }
   .fs-normal-ns { font-style: normal }
   .normal-ns { font-weight: 400 }
@@ -1361,13 +1322,13 @@ img { max-width: 100% }
   .absolute-ns { position: absolute }
   .fixed-ns { position: fixed }
   .sticky-ns { position: sticky }
-  .rotate-45-ns { -webkit-transform: rotate(45deg); transform: rotate(45deg) }
-  .rotate-90-ns { -webkit-transform: rotate(90deg); transform: rotate(90deg) }
-  .rotate-135-ns { -webkit-transform: rotate(135deg); transform: rotate(135deg) }
-  .rotate-180-ns { -webkit-transform: rotate(180deg); transform: rotate(180deg) }
-  .rotate-225-ns { -webkit-transform: rotate(225deg); transform: rotate(225deg) }
-  .rotate-270-ns { -webkit-transform: rotate(270deg); transform: rotate(270deg) }
-  .rotate-315-ns { -webkit-transform: rotate(315deg); transform: rotate(315deg) }
+  .rotate-45-ns { transform: rotate(45deg) }
+  .rotate-90-ns { transform: rotate(90deg) }
+  .rotate-135-ns { transform: rotate(135deg) }
+  .rotate-180-ns { transform: rotate(180deg) }
+  .rotate-225-ns { transform: rotate(225deg) }
+  .rotate-270-ns { transform: rotate(270deg) }
+  .rotate-315-ns { transform: rotate(315deg) }
   .horizontal-tb-ns { writing-mode: horizontal-tb }
   .sideways-lr-ns { writing-mode: sideways-lr }
   .pa0-ns { padding: 0 }
@@ -1550,7 +1511,7 @@ img { max-width: 100% }
   .ml-auto-ns { margin-left: auto }
   .mt-auto-ns { margin-top: auto }
   .mb-auto-ns { margin-bottom: auto }
-  .clip-ns { position: fixed; clip: rect(1px 1px 1px 1px); clip: rect(1px, 1px, 1px, 1px) }
+  .clip-ns { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
   .ws-normal-ns { white-space: normal }
   .nowrap-ns { white-space: nowrap }
   .pre-ns { white-space: pre }
@@ -1649,22 +1610,10 @@ img { max-width: 100% }
   .bottom--2-m { bottom: calc(var(--spacing-4) * -1) }
   .left--2-m { left: calc(var(--spacing-4) * -1) }
   .absolute--fill-m { top: 0; right: 0; bottom: 0; left: 0 }
-  .cl-m { clear: left }
-  .cr-m { clear: right }
-  .cb-m { clear: both }
-  .cn-m { clear: none }
   .dn-m { display: none }
   .di-m { display: inline }
   .db-m { display: block }
   .dib-m { display: inline-block }
-  .dit-m { display: inline-table }
-  .dt-m { display: table }
-  .dtc-m { display: table-cell }
-  .dt-row-m { display: table-row }
-  .dt-row-group-m { display: table-row-group }
-  .dt-column-m { display: table-column }
-  .dt-column-group-m { display: table-column-group }
-  .dt--fixed-m { table-layout: fixed; width: 100% }
   .flex-m { display: flex }
   .inline-flex-m { display: inline-flex }
   .grid-m { display: grid }
@@ -1731,10 +1680,6 @@ img { max-width: 100% }
   .flex-grow-1-m { flex-grow: 1 }
   .flex-shrink-0-m { flex-shrink: 0 }
   .flex-shrink-1-m { flex-shrink: 1 }
-  .fl-m { float: left }
-  .fl-m, .fr-m { _display: inline }
-  .fr-m { float: right }
-  .fn-m { float: none }
   .i-m { font-style: italic }
   .fs-normal-m { font-style: normal }
   .normal-m { font-weight: 400 }
@@ -1827,13 +1772,13 @@ img { max-width: 100% }
   .absolute-m { position: absolute }
   .fixed-m { position: fixed }
   .sticky-m { position: sticky }
-  .rotate-45-m { -webkit-transform: rotate(45deg); transform: rotate(45deg) }
-  .rotate-90-m { -webkit-transform: rotate(90deg); transform: rotate(90deg) }
-  .rotate-135-m { -webkit-transform: rotate(135deg); transform: rotate(135deg) }
-  .rotate-180-m { -webkit-transform: rotate(180deg); transform: rotate(180deg) }
-  .rotate-225-m { -webkit-transform: rotate(225deg); transform: rotate(225deg) }
-  .rotate-270-m { -webkit-transform: rotate(270deg); transform: rotate(270deg) }
-  .rotate-315-m { -webkit-transform: rotate(315deg); transform: rotate(315deg) }
+  .rotate-45-m { transform: rotate(45deg) }
+  .rotate-90-m { transform: rotate(90deg) }
+  .rotate-135-m { transform: rotate(135deg) }
+  .rotate-180-m { transform: rotate(180deg) }
+  .rotate-225-m { transform: rotate(225deg) }
+  .rotate-270-m { transform: rotate(270deg) }
+  .rotate-315-m { transform: rotate(315deg) }
   .horizontal-tb-m { writing-mode: horizontal-tb }
   .sideways-lr-m { writing-mode: sideways-lr }
   .pa0-m { padding: 0 }
@@ -2016,7 +1961,7 @@ img { max-width: 100% }
   .ml-auto-m { margin-left: auto }
   .mt-auto-m { margin-top: auto }
   .mb-auto-m { margin-bottom: auto }
-  .clip-m { position: fixed; clip: rect(1px 1px 1px 1px); clip: rect(1px, 1px, 1px, 1px) }
+  .clip-m { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
   .ws-normal-m { white-space: normal }
   .nowrap-m { white-space: nowrap }
   .pre-m { white-space: pre }
@@ -2115,22 +2060,10 @@ img { max-width: 100% }
   .bottom--2-l { bottom: calc(var(--spacing-4) * -1) }
   .left--2-l { left: calc(var(--spacing-4) * -1) }
   .absolute--fill-l { top: 0; right: 0; bottom: 0; left: 0 }
-  .cl-l { clear: left }
-  .cr-l { clear: right }
-  .cb-l { clear: both }
-  .cn-l { clear: none }
   .dn-l { display: none }
   .di-l { display: inline }
   .db-l { display: block }
   .dib-l { display: inline-block }
-  .dit-l { display: inline-table }
-  .dt-l { display: table }
-  .dtc-l { display: table-cell }
-  .dt-row-l { display: table-row }
-  .dt-row-group-l { display: table-row-group }
-  .dt-column-l { display: table-column }
-  .dt-column-group-l { display: table-column-group }
-  .dt--fixed-l { table-layout: fixed; width: 100% }
   .flex-l { display: flex }
   .inline-flex-l { display: inline-flex }
   .grid-l { display: grid }
@@ -2197,10 +2130,6 @@ img { max-width: 100% }
   .flex-grow-1-l { flex-grow: 1 }
   .flex-shrink-0-l { flex-shrink: 0 }
   .flex-shrink-1-l { flex-shrink: 1 }
-  .fl-l { float: left }
-  .fl-l, .fr-l { _display: inline }
-  .fr-l { float: right }
-  .fn-l { float: none }
   .i-l { font-style: italic }
   .fs-normal-l { font-style: normal }
   .normal-l { font-weight: 400 }
@@ -2293,13 +2222,13 @@ img { max-width: 100% }
   .absolute-l { position: absolute }
   .fixed-l { position: fixed }
   .sticky-l { position: sticky }
-  .rotate-45-l { -webkit-transform: rotate(45deg); transform: rotate(45deg) }
-  .rotate-90-l { -webkit-transform: rotate(90deg); transform: rotate(90deg) }
-  .rotate-135-l { -webkit-transform: rotate(135deg); transform: rotate(135deg) }
-  .rotate-180-l { -webkit-transform: rotate(180deg); transform: rotate(180deg) }
-  .rotate-225-l { -webkit-transform: rotate(225deg); transform: rotate(225deg) }
-  .rotate-270-l { -webkit-transform: rotate(270deg); transform: rotate(270deg) }
-  .rotate-315-l { -webkit-transform: rotate(315deg); transform: rotate(315deg) }
+  .rotate-45-l { transform: rotate(45deg) }
+  .rotate-90-l { transform: rotate(90deg) }
+  .rotate-135-l { transform: rotate(135deg) }
+  .rotate-180-l { transform: rotate(180deg) }
+  .rotate-225-l { transform: rotate(225deg) }
+  .rotate-270-l { transform: rotate(270deg) }
+  .rotate-315-l { transform: rotate(315deg) }
   .horizontal-tb-l { writing-mode: horizontal-tb }
   .sideways-lr-l { writing-mode: sideways-lr }
   .pa0-l { padding: 0 }
@@ -2482,7 +2411,7 @@ img { max-width: 100% }
   .ml-auto-l { margin-left: auto }
   .mt-auto-l { margin-top: auto }
   .mb-auto-l { margin-bottom: auto }
-  .clip-l { position: fixed; clip: rect(1px 1px 1px 1px); clip: rect(1px, 1px, 1px, 1px) }
+  .clip-l { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
   .ws-normal-l { white-space: normal }
   .nowrap-l { white-space: nowrap }
   .pre-l { white-space: pre }
@@ -2496,23 +2425,12 @@ img { max-width: 100% }
 .active-dim:active { opacity: .8; transition: opacity var(--duration-fast) ease-out }
 .invert { filter: invert(1) }
 .resize-none { resize: none }
-.blur { backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); }
-.list-inside {list-style-position: inside;}
-
-.random-image {
-    background-image: url(https://picsum.photos/600/600);
-    background-size: cover;
-}
-
-.random-image-landscape {
-    background-image: url(https://picsum.photos/1920/1080);
-    background-size: cover;
-}
-
-.random-image-portrait {
-    background-image: url(https://picsum.photos/1080/1920);
-    background-size: cover;
-}
+.blur { backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px) }
+.list-inside { list-style-position: inside }
+.select-none { -webkit-user-select: none; user-select: none }
+.pe-none { pointer-events: none }
+.pe-auto { pointer-events: auto }
+.not-allowed { cursor: not-allowed }
 
 /* Keep state changes immediate and remove interaction scaling when motion is reduced.
    Token-based animations in companion styles and demos inherit the same preference. */
@@ -2525,7 +2443,6 @@ img { max-width: 100% }
 
   .grow, .grow:hover, .grow:focus-visible, .grow:active,
   .grow-large, .grow-large:hover, .grow-large:focus-visible, .grow-large:active {
-    -webkit-transform: none;
     transform: none;
     transition: none;
   }

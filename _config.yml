@@ -7,7 +7,7 @@ github_url: "https://github.com/gobijan/tachyons-neo"
 upstream_url: "https://tachyons.io"
 # Latest release; cdn_ref identifies the files described by this documentation.
 version: "3.0.0"
-cdn_ref: "v3.0.0"
+cdn_ref: "main"
 lang: en
 
 markdown: kramdown

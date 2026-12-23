@@ -12,14 +12,6 @@ summary: "Use display, flexbox, widths, overflow, and Neo's tiny grid layer to g
 | `di` | `display: inline` |
 | `db` | `display: block` |
 | `dib` | `display: inline-block` |
-| `dit` | `display: inline-table` |
-| `dt` | `display: table` |
-| `dtc` | `display: table-cell` |
-| `dt-row` | `display: table-row` |
-| `dt-row-group` | `display: table-row-group` |
-| `dt-column` | `display: table-column` |
-| `dt-column-group` | `display: table-column-group` |
-| `dt--fixed` | fixed-layout table with full width |
 | `flex` | `display: flex` |
 | `inline-flex` | `display: inline-flex` |
 | `grid` | `display: grid` |
@@ -106,13 +98,11 @@ Use percentages for layout, spacing-based fixed sizes for controls, and dynamic 
 | Position | `static`, `relative`, `absolute`, `fixed`, `sticky` |
 | Fill | `absolute--fill` |
 
-## Float, Clear, and Tables
+## Tables
 
-| Group | Classes |
+| Class | Output |
 | --- | --- |
-| Float | `fl`, `fr`, `fn` |
-| Clear | `cl`, `cr`, `cb`, `cn`, `cf` |
-| Table helpers | `collapse`, `dt`, `dtc`, `dt-row`, `dt--fixed` |
+| `collapse` | `border-collapse: collapse; border-spacing: 0` |
 
 ## Border, Radius, and Shadow
 
@@ -136,9 +126,13 @@ Use percentages for layout, spacing-based fixed sizes for controls, and dynamic 
 
 | Class | Output |
 | --- | --- |
+| `button-reset` | resets button `appearance`, `background`, `border`, `color`, and `padding` in `@layer reset` |
+| `input-reset` | `appearance: none` |
 | `active-dim` | active-state opacity dimming |
 | `invert` | `filter: invert(1)` |
 | `blur` | backdrop blur |
 | `resize-none` | disables textarea resizing |
 | `list-inside` | list markers inside |
-| `random-image`, `random-image-landscape`, `random-image-portrait` | placeholder image backgrounds |
+| `select-none` | disables text selection |
+| `pe-none`, `pe-auto` | `pointer-events: none` / `auto` |
+| `not-allowed` | `cursor: not-allowed` |

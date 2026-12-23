@@ -1,18 +1,32 @@
-<header class="ph3 ph4-ns pv3 flex flex-column flex-row-ns justify-between items-start items-baseline-ns g2 f6 ttu tracked fw7 bg-black white">
-  <a href="{{ '/' | relative_url }}" class="link white underline-hover">Tachyons Neo</a>
-  <div class="flex flex-wrap items-baseline g3">
-    <nav class="flex flex-wrap items-baseline g3" aria-label="Primary">
-      {% for item in site.data.nav %}
-        {% assign is_current = false %}
-        {% if item.match and page.url contains item.match %}
-          {% assign is_current = true %}
-        {% elsif page.url == item.url %}
-          {% assign is_current = true %}
-        {% endif %}
-        <a href="{{ item.url | relative_url }}" class="link white underline-hover{% if is_current %} bb b--white{% endif %}"{% if is_current %} aria-current="location"{% endif %}>{{ item.label }}</a>
-      {% endfor %}
-      <a href="{{ site.github_url }}" class="link white underline-hover">GitHub</a>
-    </nav>
-    <span class="site-version tnum f7 fw4 white-60 nowrap pl3 bl b--white-20">{% if site.cdn_ref == 'main' %}main · unreleased{% else %}v{{ site.version }}{% endif %}</span>
+<nav class="site-nav flex items-center justify-between g3" aria-label="Primary">
+  <div class="flex items-center g2">
+    {% if page.layout == 'doc' %}
+      <button class="button-reset mode-btn docs-menu-btn focus-ring" type="button" id="menu-open" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    {% endif %}
+    <a href="{{ '/' | relative_url }}" class="link site-brand text-1 fw6 nowrap focus-ring">Tachyons Neo</a>
   </div>
-</header>
+
+  <div class="site-nav-right flex items-center text-2">
+    {% assign is_home = false %}
+    {% assign is_docs = false %}
+    {% assign is_demos = false %}
+    {% if page.url == '/' %}{% assign is_home = true %}{% endif %}
+    {% if page.url contains '/docs/' %}{% assign is_docs = true %}{% endif %}
+    {% if page.url contains '/demos/' %}{% assign is_demos = true %}{% endif %}
+    {% if site.cdn_ref == 'main' %}
+      <a href="{{ '/docs/#migrating-to-v4' | relative_url }}" class="link site-nav-meta f7 tnum focus-ring">v4 dev</a>
+    {% else %}
+      <span class="site-nav-meta f7 tnum">v{{ site.version }}</span>
+    {% endif %}
+    <a href="{{ '/' | relative_url }}" class="link site-nav-link site-nav-hide-sm focus-ring{% if is_home %} is-active{% endif %}"{% if is_home %} aria-current="page"{% endif %}>Home</a>
+    <a href="{{ '/docs/' | relative_url }}" class="link site-nav-link focus-ring{% if is_docs %} is-active{% endif %}"{% if is_docs %} aria-current="page"{% endif %}>Docs</a>
+    <a href="{{ '/demos/' | relative_url }}" class="link site-nav-link site-nav-hide-sm focus-ring{% if is_demos %} is-active{% endif %}"{% if is_demos %} aria-current="page"{% endif %}>Demos</a>
+    <a href="{{ '/llms.txt' | relative_url }}" class="link site-nav-link site-nav-hide-sm focus-ring">llms.txt</a>
+    <a href="{{ site.github_url }}" class="link site-nav-link focus-ring">GitHub</a>
+    <button class="button-reset mode-btn focus-ring" type="button" id="mode-toggle" aria-label="Theme: System (auto)" title="Theme: System (auto)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+</nav>

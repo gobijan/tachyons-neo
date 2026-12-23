@@ -3,10 +3,10 @@
   <head>
     {% include head.html %}
   </head>
-  <body class="sans-serif bg-near-white near-black ma0 pa0">
+  <body class="site-body sans-serif bg-surface-base text-1 ma0 pa0">
+    <a class="skip-link link focus-ring" href="#main-content">Skip to content</a>
     {% include site_header.html %}
-    {% include version_notice.html %}
     {{ content }}
-    {% include site_footer.html %}
+    <script defer src="{{ '/site.js' | relative_url }}"></script>
   </body>
 </html>

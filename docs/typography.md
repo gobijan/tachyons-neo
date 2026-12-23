@@ -33,7 +33,8 @@ summary: "Type utilities cover scale, families, measure, leading, tracking, tran
 | `system-sans-serif` | UI sans generic |
 | `system-serif` | UI serif generic |
 | `code` | UI monospace stack |
-| `helvetica`, `avenir`, `athelas`, `georgia`, `times`, `courier`, `bodoni`, `calisto`, `garamond`, `baskerville` | named stacks |
+
+Override `--font-sans-serif`, `--font-serif`, or `--font-code` in `:root` when a project needs custom or web fonts.
 
 ## Measure and Leading
 
@@ -66,6 +67,7 @@ summary: "Type utilities cover scale, families, measure, leading, tracking, tran
 | Whitespace | `ws-normal`, `nowrap`, `pre` |
 | Vertical align | `v-base`, `v-mid`, `v-top`, `v-btm` |
 | Overflow copy | `truncate`, `overflow-container` |
+| Screen-reader only | `clip` (`-ns`, `-m`, `-l`) via `clip-path: inset(50%)` |
 
 `pre` preserves whitespace and enables scrolling. Its `-ns`, `-m`, and `-l` variants apply both behaviors at the matching container width.
 

@@ -44,15 +44,35 @@ When `prefers-reduced-motion: reduce` is active, Neo sets its three duration tok
 
 ## Modules
 
-<div class="grid-l gtc2-l g3">
+<div class="grid gtc1 gtc2-ns g3">
 {% for module in site.data.modules %}
-  <a href="{{ module.url | relative_url }}" class="db link near-black bg-white hover-bg-light-blue ba b--black-10 pa3 shadow-hover">
-    <h2 class="f5 ttu tracked fw7 mt0 mb2">{{ module.title }}</h2>
-    <p class="ma0 lh-copy">{{ module.summary }}</p>
-    <p class="code f6 mt3 mb0">{{ module.classes }}</p>
+  <a href="{{ module.url | relative_url }}" class="doc-card db link text-1 bg-surface-1 hover-bg-surface-2 ba b--border-1 pa3 focus-ring">
+    <h2 class="fw6">{{ module.title }}</h2>
+    <p class="text-2">{{ module.summary }}</p>
+    <p class="code f7 text-3 mt2">{{ module.classes }}</p>
   </a>
 {% endfor %}
 </div>
+
+## AI and Coding Agents
+
+Load [`/llms.txt`]({{ '/llms.txt' | relative_url }}) into your coding agent or project rules for a compact single-file reference of utilities, design tokens, `app.css` semantics, and common Tailwind-to-Tachyons Neo translations.
+
+## Migrating to v4
+
+v4 trims legacy Tachyons layout and prototyping helpers that modern CSS has replaced, while keeping the core utility model intact:
+
+| Removed in v4 | Replacement |
+| --- | --- |
+| Table display (`dit`, `dt`, `dtc`, `dt-row`, `dt-row-group`, `dt-column`, `dt-column-group`, `dt--fixed`) | Use `flex`, `grid`, and semantic HTML `<table>` with `collapse`. |
+| Float and clear (`fl`, `fr`, `fn`, `cl`, `cr`, `cb`, `cn`, `cf`) | Use `flex` or `grid` layout utilities. |
+| Named font classes (`helvetica`, `avenir`, `athelas`, `georgia`, `times`, `courier`, `bodoni`, `calisto`, `garamond`, `baskerville`) | Use the token-backed families (`sans-serif`, `serif`, `system-sans-serif`, `system-serif`, `code`) or override `--font-*` tokens in `:root`. |
+| Placeholder backgrounds (`random-image`, `random-image-landscape`, `random-image-portrait`) | Use local assets or project-owned placeholder styles. |
+
+Also note two behavior refinements in v4:
+
+- `button-reset` now lives in `@layer reset` and resets `appearance`, `background`, `border`, `color`, and `padding`. Utility classes (`ba`, `bg-*`, `ph*`, `pv*`) still override it cleanly without needing `bn` just to clear default browser button borders.
+- `clip` (and `-ns`, `-m`, `-l`) now uses modern `clip-path: inset(50%)` with `position: absolute` instead of deprecated `clip: rect(...)`.
 
 ## Demos
 

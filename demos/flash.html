@@ -1,11 +1,10 @@
 <!--
   Flash / toast — dismissible status messages
-  Platform: CSS @keyframes for slide-in, inline onclick for dismiss
+  Platform: CSS @keyframes slide-in, inline onclick for dismiss, app.css subtle state surfaces
   Rails pattern:
     <% flash.each do |type, msg| %>
       <div data-flash role="status" class="..."> ... </div>
     <% end %>
-  For auto-dismiss, append <script>setTimeout(() => el.remove(), 5000)</script> per flash.
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -15,6 +14,7 @@
   <title>Flash — tachyons-neo demo</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../tachyons.css">
+  <link rel="stylesheet" href="../app.css">
   <style>
     [data-flash] {
       animation: flash-in var(--duration-medium) ease-out;
@@ -26,54 +26,66 @@
         transform: translateX(var(--spacing-2));
       }
     }
+
+    .flash-dot {
+      width: 8px;
+      height: 8px;
+      margin-top: 6px;
+    }
   </style>
 </head>
-<body class="pa4 sans-serif antialiased bg-black-20">
+<body class="pa4 pa5-ns sans-serif bg-surface-base text-1">
 
-  <div class="fixed top-1 right-1 flex flex-column g2 w-100 measure-narrow">
+  <main class="mw6 center flex flex-column g4">
+    <header class="flex flex-column g1 pb3 bb b--border-1">
+      <a href="./" class="link f7 text-3 hover-text-1 mb2">&larr; Demos</a>
+      <h1 class="f3 fw6 lh-title ma0">Flash Toasts</h1>
+      <p class="f6 text-2 ma0">Dismissible status messages ready for Rails <code>flash.each</code>.</p>
+    </header>
+  </main>
 
-    <div
-      data-flash
-      role="status"
-      class="pv2 ph3 pr4 br4 shadow-3 bg-white-80 f6 lh-copy relative"
-    >
-      <span class="db fw5 dark-green">Saved</span>
-      <span class="black-80">Post "Hello world" was published.</span>
+  <div class="fixed top-1 right-1 flex flex-column g2 w-100 measure-narrow ph3 ph0-ns">
+    <div data-flash role="status" class="pa3 pr4 br3 shadow-4 bg-surface-base ba b--border-1 f6 lh-copy relative flex items-start g2">
+      <span class="flash-dot db br-100 bg-success flex-shrink-0" aria-hidden="true"></span>
+      <div class="min-w-0">
+        <span class="db fw6 text-1">Saved</span>
+        <span class="text-2">Post "Hello world" was published.</span>
+      </div>
       <button
-        class="button-reset bn bg-transparent absolute top-0 right-0 pa3 pointer hover-black dim"
+        type="button"
+        class="button-reset absolute top-0 right-0 pa3 pointer text-3 hover-text-1 focus-ring br2"
         aria-label="Dismiss"
         onclick="this.closest('[data-flash]').remove()"
-      >×</button>
+      >&times;</button>
     </div>
 
-    <div
-      data-flash
-      role="alert"
-      class="pv2 ph3 pr4 br4 shadow-3 bg-white-80 f6 lh-copy relative"
-    >
-      <span class="db fw5 dark-red">Something went wrong</span>
-      <span class="black-80">We couldn't delete the post. Try again?</span>
+    <div data-flash role="alert" class="pa3 pr4 br3 shadow-4 bg-danger-subtle ba b--danger-subtle f6 lh-copy relative flex items-start g2">
+      <span class="flash-dot db br-100 bg-danger flex-shrink-0" aria-hidden="true"></span>
+      <div class="min-w-0">
+        <span class="db fw6 danger">Something went wrong</span>
+        <span class="text-1">We could not delete the post. Try again?</span>
+      </div>
       <button
-        class="button-reset bn bg-transparent absolute top-0 right-0 pa3 pointer  hover-black dim"
+        type="button"
+        class="button-reset absolute top-0 right-0 pa3 pointer text-3 hover-text-1 focus-ring br2"
         aria-label="Dismiss"
         onclick="this.closest('[data-flash]').remove()"
-      >×</button>
+      >&times;</button>
     </div>
 
-    <div
-      data-flash
-      role="status"
-      class="pv2 ph3 pr4 br4 shadow-3 bg-white-80 f6 lh-copy relative"
-    >
-      <span class="db fw5">Heads up</span>
-      <span class="black-80">Your session expires in 5 minutes.</span>
+    <div data-flash role="status" class="pa3 pr4 br3 shadow-4 bg-surface-base ba b--border-1 f6 lh-copy relative flex items-start g2">
+      <span class="flash-dot db br-100 bg-info flex-shrink-0" aria-hidden="true"></span>
+      <div class="min-w-0">
+        <span class="db fw6 text-1">Heads up</span>
+        <span class="text-2">Your session expires in 5 minutes.</span>
+      </div>
       <button
-        class="button-reset bn bg-transparent absolute top-0 right-0 pa3 pointer hover-black dim"
+        type="button"
+        class="button-reset absolute top-0 right-0 pa3 pointer text-3 hover-text-1 focus-ring br2"
         aria-label="Dismiss"
         onclick="this.closest('[data-flash]').remove()"
-      >×</button>
+      >&times;</button>
     </div>
-
   </div>
 
 </body>

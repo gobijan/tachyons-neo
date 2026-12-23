@@ -13,6 +13,9 @@
 - name: State
   tokens: ["--danger", "--success", "--warning", "--info", "--on-danger", "--on-success", "--on-warning", "--on-info"]
   utilities: ["danger", "success", "warning", "info", "bg-*", "b--*", "on-*", "hover-*", "hover-bg-*", "hover-b--*"]
+- name: Subtle surfaces
+  tokens: ["--accent-subtle", "--danger-subtle", "--success-subtle", "--warning-subtle", "--info-subtle"]
+  utilities: ["*-subtle", "bg-*-subtle", "b--*-subtle", "hover-*-subtle", "hover-bg-*-subtle", "hover-b--*-subtle"]
 - name: Focus and motion
   tokens: ["--focus", "--focus-offset", "--focus-ring"]
   utilities: ["focus-ring", "focus-ring-box", "hover-border", "fade-y"]

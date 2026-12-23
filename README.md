@@ -5,7 +5,7 @@ A small, composable CSS toolkit. Sharper defaults for modern viewports, finer-gr
 **Docs:** [tachyonsneo.com](https://tachyonsneo.com/) · **Upstream:** [tachyons.io](http://tachyons.io) v4.13.0 · **License:** MIT
 
 <!-- RELEASE:STATUS -->
-**Released documentation: v3.0.0.** The downloads below match this release.
+**Development documentation: main.** Preparing v4 on `main`; the latest published release is v3.0.0. Pin to a release tag in production.
 <!-- /RELEASE:STATUS -->
 
 ---
@@ -30,11 +30,11 @@ For application UI, load the optional semantic layer after the core utilities:
 Or load from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v3.0.0/tachyons.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v3.0.0/app.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/app.css">
 ```
 
-For production, vendor both matching files or pin both URLs to the same published tag or full commit SHA. `@main` follows development; a floating major such as `@2` stays on that release line. v2.0.1 uses the earlier app API and cannot run the current app examples unchanged.
+For production, vendor both matching files or pin both URLs to the same published tag or full commit SHA. `@main` follows development; a floating major such as `@3` stays on that release line. Working with an AI coding assistant? Point it at [`llms.txt`](llms.txt) (also published at [tachyonsneo.com/llms.txt](https://tachyonsneo.com/llms.txt)) for a compact utility, token, and Tailwind-to-Neo reference.
 
 Or vendor it:
 
@@ -78,8 +78,8 @@ Fourteen additions on top of Tachyons v4.13.0.
 | 05 | Outlined type              | `.stroke` using `-webkit-text-stroke`.                                  |
 | 06 | Grid system                | `.grid`, `.grid-lanes`, `.gtc1-4`, `.csp1-3`, `.csp-full`; `gtc*` tracks use `minmax(0, 1fr)`. |
 | 07 | Filters & effects          | `.active-dim`, `.invert`, `.blur` (backdrop).                           |
-| 08 | Form & list helpers        | `.resize-none`, `.list-inside`.                                         |
-| 09 | Placeholder backgrounds    | `.random-image`, `.random-image-landscape`, `.random-image-portrait`.   |
+| 08 | Form, reset & list helpers | `.button-reset` in `@layer reset` (strips border, background, padding), `.resize-none`, `.list-inside`. |
+| 09 | Interaction & a11y helpers | `.select-none`, `.pe-none`, `.pe-auto`, `.not-allowed`, and modern `clip-path` `.clip`. |
 | 10 | Writing-mode               | `.sideways-lr` for vertical spine labels; `.horizontal-tb` reset.       |
 | 11 | Object-fit                 | `.object-cover` / `.object-contain` (+ responsive) — the `<img>` counterpart to `.cover`/`.contain`; pair with `.aspect-ratio--*` to crop without distortion. |
 | 12 | Cascade layers             | Ships as `@layer reset, tachyons, app, debug` — optional `app.css` sits above utilities, debug stays above app, and your own unlayered CSS beats any layered rule. Put your own element resets in `@layer reset` so utilities still win. |
@@ -146,13 +146,20 @@ Use `data-theme="light"` or `data-theme="dark"` on `html` or any subtree to forc
 </aside>
 ```
 
-Accent and state colours expose seven utilities: `.color`, `.bg-color`, `.b--color`, `.on-color`, `.hover-color`, `.hover-bg-color`, and `.hover-b--color`. Text, surface, and border ramps omit `on-*` and expose the other six utilities, for example `.surface-1`, `.bg-surface-1`, `.b--surface-1`, `.hover-surface-1`, `.hover-bg-surface-1`, and `.hover-b--surface-1`. Focus helpers are `.focus-ring`, `.focus-ring-box`, and `.hover-border`; `.fade-y` adds token-timed y-axis entrance motion to popovers and open dialogs. Use Tachyons' `.hide-child .child` for child reveal.
+Accent and state colours expose seven utilities: `.color`, `.bg-color`, `.b--color`, `.on-color`, `.hover-color`, `.hover-bg-color`, and `.hover-b--color`. Text, surface, border, and subtle state surface ramps (`accent-subtle`, `danger-subtle`, `success-subtle`, `warning-subtle`, `info-subtle`) omit `on-*` and expose the other six utilities, for example `.bg-danger-subtle`, `.b--danger-subtle`, `.surface-1`, `.bg-surface-1`, `.b--surface-1`, `.hover-surface-1`, `.hover-bg-surface-1`, and `.hover-b--surface-1`. Focus helpers are `.focus-ring`, `.focus-ring-box`, and `.hover-border`; `.fade-y` adds token-timed y-axis entrance motion to popovers and open dialogs. Use Tachyons' `.hide-child .child` for child reveal.
 
 ---
 
 ## § 04 — Changelog
 
 Release notes, newest first.
+
+### Unreleased
+
+- Breaking v4 cleanup: remove legacy CSS table-layout (`.dit`, `.dt`, `.dtc`, `.dt-*`), float/clear (`.fl`, `.fr`, `.fn`, `.cl`, `.cr`, `.cb`, `.cn`, `.cf`), named font stacks (`.courier`, `.helvetica`, `.avenir`, `.athelas`, `.georgia`, `.times`, `.bodoni`, `.calisto`, `.garamond`, `.baskerville`), and `.random-image*` placeholder helpers, plus redundant reset selectors and obsolete vendor prefixes.
+- Move `.button-reset` into `@layer reset` so it actually resets border, background, color, and padding while letting utilities override cleanly; modernize `.clip` with `clip-path: inset(50%)`; add `.select-none`, `.pe-none`, `.pe-auto`, and `.not-allowed`.
+- Add `*-subtle` semantic surface tokens and utilities (`accent-subtle`, `danger-subtle`, `success-subtle`, `warning-subtle`, `info-subtle`) and minimalist reset-layer defaults for native form controls (`input`, `textarea`, `select`, `checkbox[switch]`, `checkbox`, `radio`, `range`, `file`, `color`, `button`) to `app.css`.
+- Add `llms.txt` as a compact AI/coding-agent reference (validated by `bin/check`) and fix dark-mode issues in the docs and demos.
 
 <!-- CHANGELOG:INSERT -->
 ### v3.0.0 — 2026-09-17

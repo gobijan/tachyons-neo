@@ -68,6 +68,7 @@ check.call(tokens.keys.to_set == documented.keys.to_set, "Token inventory differ
 documented.each { |name, value| check.call(tokens[name] && normalize(tokens[name]) == normalize(value), "Token value differs: #{name}") }
 readme = File.read("README.md")
 check.call(readme.include?("**#{tokens.size} tokens** across **#{groups.size} groups**"), "README token/group count is stale")
+check.call(File.file?("llms.txt") && File.read("llms.txt").include?("#{tokens.size} CSS custom property design tokens across #{groups.size} groups"), "llms.txt missing or token/group count is stale")
 
 YAML.load_file("_data/colors.yml").each do |group|
   group.fetch("colors").each do |color|
@@ -113,7 +114,7 @@ YAML.load_file("_data/app_utility_groups.yml").each do |group|
 end
 
 # Check runnable examples, including class attributes inside Markdown code fences.
-sources = ["README.md", "index.html", "_data/patches.yml"] + Dir["docs/*.md", "demos/*.html", "_layouts/*.html", "_includes/*.html"]
+sources = ["README.md", "llms.txt", "index.html", "_data/patches.yml"] + Dir["docs/*.md", "demos/*.html", "_layouts/*.html", "_includes/*.html"]
 sources.each do |path|
   source = File.read(path).gsub(/<!--.*?-->/m, "")
   available = known

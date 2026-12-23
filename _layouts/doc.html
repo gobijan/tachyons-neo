@@ -1,37 +1,133 @@
 ---
 layout: default
 ---
-<main>
-  <section class="bt b--near-black bw1 bw2-ns ph3 ph4-ns pv4 pv5-ns bg-purple white">
-    <div class="ttu tracked f6 fw7 mb4 flex items-baseline">
-      <span class="tnum nowrap w3">Docs</span>
-      <span>{{ page.section | default: "Reference" }}</span>
+{% assign flat_items = "" | split: "" %}
+{% for group in site.data.reference_nav %}
+  {% for item in group.items %}
+    {% assign flat_items = flat_items | push: item %}
+  {% endfor %}
+{% endfor %}
+{% assign prev_item = nil %}
+{% assign next_item = nil %}
+{% for item in flat_items %}
+  {% if item.url == page.url %}
+    {% assign prev_idx = forloop.index0 | minus: 1 %}
+    {% assign next_idx = forloop.index0 | plus: 1 %}
+    {% if prev_idx >= 0 %}
+      {% assign prev_item = flat_items[prev_idx] %}
+    {% endif %}
+    {% if next_idx < flat_items.size %}
+      {% assign next_item = flat_items[next_idx] %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+<div class="docs-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-mobile-head">
+      <span class="sidebar-mobile-title">Docs</span>
+      <button class="button-reset mode-btn focus-ring" type="button" id="menu-close" aria-label="Close navigation">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
     </div>
-    <div class="grid-l gtc3-l g4-l">
-      <div class="csp2-l">
-        <h1 class="lh-headline ttu fw9 ma0 f1 f-subheadline-m f-headline-l tracked-tight">{{ page.title }}</h1>
-        {% if page.summary %}
-          <p class="f4 f3-l lh-copy measure-wide mt4 mb0">{{ page.summary }}</p>
-        {% endif %}
+
+    <button class="button-reset search-pill focus-ring" type="button" id="search-open" aria-label="Search documentation">
+      <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="search-pill-label">Search</span>
+      <kbd>⌘K</kbd>
+    </button>
+
+    <nav class="side-nav" aria-label="Documentation sections">
+      {% for group in site.data.reference_nav %}
+        <div class="side-group">
+          <p class="side-heading">{{ group.title }}</p>
+          <ul>
+            {% for item in group.items %}
+              {% assign is_active = false %}
+              {% if page.url == item.url %}
+                {% assign is_active = true %}
+              {% endif %}
+              <li>
+                <a class="side-link link focus-ring{% if is_active %} is-active{% endif %}" href="{{ item.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+                {% if is_active %}
+                  <ul class="side-toc" id="toc-list"></ul>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </nav>
+  </aside>
+
+  <main class="docs-main" id="main-content" tabindex="-1">
+    <article class="article">
+      {% include version_notice.html %}
+      <h1>{{ page.title }}</h1>
+      {% if page.summary %}
+        <p class="lead">{{ page.summary }}</p>
+      {% endif %}
+
+      <div class="prose">
+        {{ content }}
       </div>
-    </div>
-  </section>
 
-  <div class="flex-l items-start">
-    <aside class="w-100 w-25-l ph3 ph4-ns pv4 sticky-l top-0-l self-start docs-sidebar">
-      <div class="ttu tracked f6 fw7 mb3">Docs</div>
-      <nav class="lh-copy">
-        {% for group in site.data.reference_nav %}
-          <div class="ttu tracked f7 fw7 silver mt3 mb1">{{ group.title }}</div>
-          {% for item in group.items %}
-            <a class="db link near-black hover-dark-blue pv2 bt b--black-10{% if page.url == item.url %} fw7 dark-blue{% endif %}" href="{{ item.url | relative_url }}">{{ item.label }}</a>
-          {% endfor %}
-        {% endfor %}
-      </nav>
-    </aside>
+      {% if prev_item or next_item %}
+        <nav class="pager" aria-label="Pagination">
+          {% if prev_item %}
+            <a class="pager-link link focus-ring" href="{{ prev_item.url | relative_url }}">
+              <span class="pager-dir">&larr; Previous</span>
+              <span class="pager-title">{{ prev_item.label }}</span>
+            </a>
+          {% else %}
+            <span></span>
+          {% endif %}
+          {% if next_item %}
+            <a class="pager-link pager-next link focus-ring" href="{{ next_item.url | relative_url }}">
+              <span class="pager-dir">Next &rarr;</span>
+              <span class="pager-title">{{ next_item.label }}</span>
+            </a>
+          {% endif %}
+        </nav>
+      {% endif %}
 
-    <article class="w-100 w-75-l ph3 ph4-ns pv4 pv5-ns docs-content">
-      {{ content }}
+      <footer class="article-foot">
+        <div class="foot-links">
+          <a href="{{ '/llms.txt' | relative_url }}" class="link">llms.txt</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="{{ site.github_url }}" class="link">GitHub</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="{{ '/demos/' | relative_url }}" class="link">Demos</a>
+        </div>
+        <span class="foot-ver">Tachyons Neo {% if site.cdn_ref == 'main' %}v4 dev{% else %}v{{ site.version }}{% endif %}</span>
+      </footer>
     </article>
+  </main>
+</div>
+
+<dialog class="search-dialog" id="search-dialog" aria-label="Search documentation">
+  <div>
+    <div class="search-input-row">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="search-input" type="search" placeholder="Search docs, modules, demos…" autocomplete="off" spellcheck="false" aria-label="Search documentation">
+      <kbd class="search-esc">Esc</kbd>
+    </div>
+    <ul class="search-results" id="search-results" role="listbox" aria-label="Search results"></ul>
   </div>
-</main>
+</dialog>
+
+<script type="application/json" id="docs-search-index">
+[
+  {"title":"Overview","section":"Start","url":"{{ '/docs/' | relative_url }}","summary":"Install, mental model, browser support, reduced motion, and v4 migration guide.","keywords":"install cdn migration v4 reduced motion browser support"},
+  {% for mod in site.data.modules %}
+  {"title":{{ mod.title | jsonify }},"section":"Module","url":"{{ mod.url | relative_url }}","summary":{{ mod.summary | jsonify }},"keywords":{{ mod.classes | jsonify }}},
+  {% endfor %}
+  {"title":"Demos","section":"Patterns","url":"{{ '/demos/' | relative_url }}","summary":"Self-contained HTML patterns built with Tachyons Neo.","keywords":"popover dialog modal form buttons card shell flash tooltip"},
+  {% for demo in site.data.demos %}
+  {"title":{{ demo.title | jsonify }},"section":"Demo","url":"{{ demo.url | relative_url }}","summary":{{ demo.features | jsonify }},"keywords":"demo pattern html"},
+  {% endfor %}
+  {"title":"llms.txt","section":"Agent Reference","url":"{{ '/llms.txt' | relative_url }}","summary":"Single-file AI and coding-agent cheat sheet with Tailwind-to-Neo map.","keywords":"llm ai agent tailwind cheat sheet reference"}
+]
+</script>
