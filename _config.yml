@@ -23,6 +23,14 @@ permalink: pretty
 
 defaults:
   - scope:
+      path: ""
+    values:
+      image:
+        path: /og.png
+        width: 1200
+        height: 630
+        alt: "Tachyons Neo — Functional CSS without a build step. Container queries, 118 design tokens, cascade layers, and app.css."
+  - scope:
       path: "docs"
       type: "pages"
     values:
