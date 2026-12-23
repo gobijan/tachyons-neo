@@ -1,7 +1,7 @@
 <!--
-  Application shell — app.css semantic token demo
-  Covers: bg-surface-*, text-*, b--border-*, accent/state/on-* utilities,
-  focus helpers, fade-y popover motion, root theme defaults, and scoped data-theme="dark" surfaces.
+  App Shell — refined workspace interface using app.css semantic tokens
+  Covers: bg-surface-*, text-*, b--border-*, subtle state surfaces, scoped data-theme="dark",
+  native form controls, CSS Anchor Positioning + Popover API with .fade-y motion.
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -13,6 +13,65 @@
   <link rel="stylesheet" href="../tachyons.css">
   <link rel="stylesheet" href="../app.css">
   <style>
+    .shell-header {
+      height: 3.25rem;
+    }
+
+    .shell-title {
+      letter-spacing: -0.025em;
+    }
+
+    .shell-metric {
+      letter-spacing: -0.03em;
+    }
+
+    .shell-dot {
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+    }
+
+    .shell-nav-btn {
+      transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+    }
+
+    .shell-nav-btn[aria-current="page"] {
+      background: var(--surface-2);
+      color: var(--text-1);
+      font-weight: 500;
+    }
+
+    .shell-seg {
+      display: inline-flex;
+      padding: 2px;
+      gap: 2px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-1);
+      background: var(--surface-1);
+    }
+
+    .shell-seg button {
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      padding: 0.2rem 0.65rem;
+      min-height: 1.55rem;
+      font-size: var(--font-size-7);
+      font-weight: 500;
+      border-radius: var(--radius-pill);
+    }
+
+    .shell-seg button:hover {
+      background: transparent;
+      color: var(--text-1);
+    }
+
+    .shell-seg button[aria-pressed="true"] {
+      background: var(--surface-base);
+      color: var(--text-1);
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
+    }
+
     .app-popover {
       position: absolute;
       position-anchor: var(--anchor);
@@ -21,151 +80,265 @@
       top: anchor(bottom);
       right: anchor(right);
       margin: var(--spacing-2) 0 0;
+      min-width: 11.5rem;
     }
   </style>
 </head>
-<body class="sans-serif lh-copy">
+<body class="sans-serif lh-copy bg-surface-base text-1 min-dvh-100 flex flex-column">
 
-  <header class="sticky top-0 z-999 bg-surface-base bb b--border-1">
-    <div class="ph3 ph4-ns pv3 flex items-center justify-between g3">
-      <div class="min-w-0">
-        <h1 class="f4 fw7 lh-title mt0 mb0 truncate">Neo Admin</h1>
-        <p class="f7 text-2 mt0 mb0 truncate">Application token layer</p>
-      </div>
+  <header class="shell-header sticky top-0 z-999 bg-surface-base bb b--border-1 ph3 ph4-ns flex items-center justify-between g3">
+    <div class="flex items-center g2 min-w-0">
+      <a href="./" class="link f7 text-3 hover-text-1 nowrap focus-ring br2">&larr; Demos</a>
+      <span class="text-3 f7" aria-hidden="true">/</span>
+      <span class="f6 fw6 text-1 truncate">Workspace</span>
+      <span class="dn dib-ns f7 code text-3 ph2 pv1 br-pill bg-surface-1 ba b--border-1 ml1">production</span>
+    </div>
 
-      <div class="flex items-center g2">
-        <a href="./" class="link f7 text-3 hover-text-1 mr2 dn dib-ns">&larr; Demos</a>
-        <button type="button">Preview</button>
-        <button type="button" class="bg-accent on-accent bn">Publish</button>
+    <div class="flex items-center g2">
+      <div class="shell-seg dn inline-flex-ns" role="group" aria-label="Shell appearance">
+        <button type="button" class="button-reset pointer focus-ring" data-shell-theme="auto" aria-pressed="true">Auto</button>
+        <button type="button" class="button-reset pointer focus-ring" data-shell-theme="light" aria-pressed="false">Light</button>
+        <button type="button" class="button-reset pointer focus-ring" data-shell-theme="dark" aria-pressed="false">Dark</button>
       </div>
+      <button type="button" class="f7 ph3 pv1">Preview</button>
+      <button type="button" class="bg-accent on-accent bn f7 ph3 pv1">Publish</button>
     </div>
   </header>
 
-  <main class="root flex flex-column flex-row-l min-dvh-100">
-    <aside class="w-100 w5-l flex-shrink-0 bg-surface-1 bb br-l b--border-1">
-      <nav class="pa3 flex flex-row flex-column-l g2 overflow-auto">
-        <a href="#" class="link text-1 hover-bg-surface-2 hover-border br3 ph3 pv2 nowrap">Dashboard</a>
-        <a href="#" class="link text-2 hover-text-1 hover-bg-surface-2 hover-border br3 ph3 pv2 nowrap">Orders</a>
-        <a href="#" class="link text-2 hover-text-1 hover-bg-surface-2 hover-border br3 ph3 pv2 nowrap">Customers</a>
-        <a href="#" class="link text-2 hover-text-1 hover-bg-surface-2 hover-border br3 ph3 pv2 nowrap">Reports</a>
-        <a href="#" class="link text-2 hover-text-1 hover-bg-surface-2 hover-border br3 ph3 pv2 nowrap">Settings</a>
+  <div class="root flex-auto flex flex-column flex-row-l">
+    <aside class="w-100 w5-l flex-shrink-0 bg-surface-1 bb br-l b--border-1 flex flex-column justify-between">
+      <nav class="pa3 flex flex-row flex-column-l g1 overflow-auto" aria-label="Workspace sections">
+        <span class="dn db-l f7 fw5 text-3 ph2 pb1 pt1">Workspace</span>
+        <button type="button" class="button-reset shell-nav-btn flex items-center justify-between g2 br2 ph2 pv2 f6 text-2 hover-text-1 hover-bg-surface-2 pointer nowrap focus-ring" data-shell-nav="overview" aria-current="page">
+          <span class="flex items-center g2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            Overview
+          </span>
+          <span class="dn di-l f7 code text-3">1</span>
+        </button>
+        <button type="button" class="button-reset shell-nav-btn flex items-center justify-between g2 br2 ph2 pv2 f6 text-2 hover-text-1 hover-bg-surface-2 pointer nowrap focus-ring" data-shell-nav="orders">
+          <span class="flex items-center g2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+            Orders
+          </span>
+          <span class="dn di-l f7 code text-3 tnum">12</span>
+        </button>
+        <button type="button" class="button-reset shell-nav-btn flex items-center justify-between g2 br2 ph2 pv2 f6 text-2 hover-text-1 hover-bg-surface-2 pointer nowrap focus-ring" data-shell-nav="campaigns">
+          <span class="flex items-center g2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            Campaigns
+          </span>
+          <span class="dn di-l f7 code text-3">3</span>
+        </button>
+        <button type="button" class="button-reset shell-nav-btn flex items-center justify-between g2 br2 ph2 pv2 f6 text-2 hover-text-1 hover-bg-surface-2 pointer nowrap focus-ring" data-shell-nav="settings">
+          <span class="flex items-center g2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings
+          </span>
+          <span class="dn di-l f7 code text-3">4</span>
+        </button>
       </nav>
+
+      <div class="dn db-l pa3 bt b--border-1">
+        <div class="flex items-center justify-between f7 text-3 code">
+          <span>app.css</span>
+          <span class="inline-flex items-center g1 text-2">
+            <span class="shell-dot db br-100 bg-success" aria-hidden="true"></span>
+            Synced
+          </span>
+        </div>
+      </div>
     </aside>
 
-    <section class="flex-auto min-w-0 pa3 pa4-ns">
-      <div class="flex flex-column flex-row-ns justify-between items-start g3 mb4">
-        <div>
-          <h2 class="f2 fw7 lh-title mt0 mb2">Dashboard</h2>
-          <p class="text-2 mt0 mb0 measure">Semantic utilities keep the markup portable across light, dark, and scoped application surfaces.</p>
+    <main class="flex-auto min-w-0 pa3 pa4-ns pa5-l">
+      <div class="mw8 center flex flex-column g4">
+
+        <div class="flex flex-column flex-row-ns justify-between items-start items-end-ns g3 pb3 bb b--border-1">
+          <div>
+            <h1 id="shell-view-title" class="shell-title f3 fw6 lh-title mt0 mb1">Overview</h1>
+            <p id="shell-view-desc" class="f6 text-2 mt0 mb0 measure">Semantic surfaces, hairline borders, and scoped theming composed without custom component CSS.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center g2">
+            <span class="inline-flex items-center g2 bg-surface-1 ba b--border-1 br-pill ph3 pv1 f7 fw5 text-2">
+              <span class="shell-dot db br-100 bg-success" aria-hidden="true"></span>
+              Operational
+            </span>
+            <span class="inline-flex items-center g2 bg-warning-subtle ba b--warning-subtle br-pill ph3 pv1 f7 fw5 text-1 tnum">
+              <span class="shell-dot db br-100 bg-warning" aria-hidden="true"></span>
+              11 queued
+            </span>
+          </div>
         </div>
 
-        <div class="flex items-center g2">
-          <span class="f7 fw7 ttu tracked bg-success on-success br-pill ph2 pv1">Healthy</span>
-          <span class="f7 fw7 ttu tracked bg-warning on-warning br-pill ph2 pv1">11 queued</span>
+        <div class="grid gtc1 gtc3-m g3">
+          <article class="pa3 pa4-ns bg-surface-1 ba b--border-1 br3">
+            <div class="flex items-center justify-between g2 mb2">
+              <span class="f7 fw5 text-2">Revenue</span>
+              <span class="f7 fw5 success tnum">+12.8%</span>
+            </div>
+            <div class="shell-metric f2 fw6 tnum lh-title text-1">$48.2k</div>
+            <p class="f7 text-3 mt2 mb0">Compared to last 7 days</p>
+          </article>
+
+          <article class="pa3 pa4-ns bg-surface-1 ba b--border-1 br3">
+            <div class="flex items-center justify-between g2 mb2">
+              <span class="f7 fw5 text-2">Orders</span>
+              <span class="f7 code text-3 tnum">7d</span>
+            </div>
+            <div class="shell-metric f2 fw6 tnum lh-title text-1">1,284</div>
+            <p class="f7 text-3 mt2 mb0">97 awaiting review</p>
+          </article>
+
+          <article class="pa3 pa4-ns bg-surface-1 ba b--border-1 br3">
+            <div class="flex items-center justify-between g2 mb2">
+              <span class="f7 fw5 text-2">Alerts</span>
+              <span class="inline-flex items-center g1 bg-danger-subtle danger ba b--danger-subtle br-pill ph2 f7 fw5">Needs review</span>
+            </div>
+            <div class="shell-metric f2 fw6 tnum lh-title text-1">3</div>
+            <p class="f7 text-3 mt2 mb0">Payment retries pending</p>
+          </article>
         </div>
-      </div>
 
-      <div class="grid gtc1 gtc3-m g3 mb4">
-        <article class="pa3 pa4-ns bg-surface-1 ba b--border-1 br3">
-          <p class="f7 ttu tracked text-2 mt0 mb2">Revenue</p>
-          <div class="f2 fw7 tnum lh-title">$48.2k</div>
-          <p class="f6 mt2 mb0"><span class="bg-success-subtle text-1 ba b--success-subtle br2 ph1">+12.8%</span> <span class="text-2">from last week</span></p>
-        </article>
-
-        <article class="pa3 pa4-ns bg-surface-1 ba b--border-1 br3">
-          <p class="f7 ttu tracked text-2 mt0 mb2">Orders</p>
-          <div class="f2 fw7 tnum lh-title">1,284</div>
-          <p class="f6 text-2 mt2 mb0">97 waiting for review</p>
-        </article>
-
-        <article class="pa3 pa4-ns bg-danger-subtle ba b--danger-subtle br3">
-          <p class="f7 ttu tracked text-2 mt0 mb2">Alerts</p>
-          <div class="f2 fw7 tnum lh-title danger">3</div>
-          <p class="f6 text-1 mt2 mb0">Payment retries need attention</p>
-        </article>
-      </div>
-
-      <div class="grid gtc1 gtc2-l g4">
-        <article class="bg-surface-1 ba b--border-1 br3 overflow-hidden">
-          <div class="pa3 pa4-ns bb b--border-1 bg-surface-2">
-            <div class="flex items-center justify-between g3">
+        <div class="grid gtc1 gtc2-l g4 items-start">
+          <article class="bg-surface-1 ba b--border-1 br3 overflow-hidden">
+            <div class="pa3 ph4-ns pv3 bb b--border-1 flex items-center justify-between g3">
               <div>
-                <h3 class="f4 fw7 lh-title mt0 mb1">Recent orders</h3>
-                <p class="f6 text-2 mt0 mb0">Synced 2 minutes ago</p>
+                <h2 class="f5 fw6 lh-title mt0 mb0">Recent orders</h2>
+                <p class="f7 text-3 mt1 mb0">Synced 2 minutes ago</p>
               </div>
-              <button type="button" popovertarget="order-export-menu" style="anchor-name: --order-export;">Export</button>
-              <div id="order-export-menu" popover class="app-popover fade-y bg-surface-base text-1 ba b--border-1 br3 shadow-3 pa2 f6 fw5" style="--anchor: --order-export;">
-                <a href="#" class="db link text-1 hover-bg-surface-2 br2 pa2">Download CSV</a>
-                <a href="#" class="db link text-1 hover-bg-surface-2 br2 pa2">Send to finance</a>
-                <button type="button" class="button-reset db w-100 tl pointer bg-transparent danger hover-bg-danger-subtle br2 pa2 f6">Archive batch</button>
+              <button type="button" popovertarget="order-export-menu" style="anchor-name: --order-export;" class="f7 ph3 pv1">Export</button>
+              <div id="order-export-menu" popover class="app-popover fade-y bg-surface-base text-1 ba b--border-1 br3 shadow-4 pa2 f6" style="--anchor: --order-export;">
+                <a href="#" class="db link text-1 hover-bg-surface-2 br2 ph2 pv2">Download CSV</a>
+                <a href="#" class="db link text-1 hover-bg-surface-2 br2 ph2 pv2">Send to finance</a>
+                <div class="bt b--border-1 mv1"></div>
+                <button type="button" class="button-reset db w-100 tl pointer bg-transparent danger hover-bg-danger-subtle br2 ph2 pv2 f6">Archive batch</button>
               </div>
             </div>
-          </div>
 
-          <div class="overflow-auto">
-            <table class="collapse w-100 f6">
-              <thead>
-                <tr class="tl text-2">
-                  <th class="fw6 pa3 bb b--border-1">Customer</th>
-                  <th class="fw6 pa3 bb b--border-1">Status</th>
-                  <th class="fw6 pa3 bb b--border-1 tr">Total</th>
-                  <th class="fw6 pa3 bb b--border-1 tr">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="hide-child hover-bg-surface-2 bg-animate">
-                  <td class="pa3 bb b--border-1"><a href="#" class="link text-1 focus-ring br2">Mira Patel</a></td>
-                  <td class="pa3 bb b--border-1"><span class="f7 fw7 ttu tracked bg-success on-success br-pill ph2 pv1">Paid</span></td>
-                  <td class="pa3 bb b--border-1 tr tnum">$480</td>
-                  <td class="pa3 bb b--border-1 tr"><a href="#" class="child link dib text-2 hover-text-1 focus-ring br2 ph2 pv1">Open</a></td>
-                </tr>
-                <tr class="hide-child hover-bg-surface-2 bg-animate">
-                  <td class="pa3 bb b--border-1"><a href="#" class="link text-1 focus-ring br2">Jonas Klein</a></td>
-                  <td class="pa3 bb b--border-1"><span class="f7 fw7 ttu tracked bg-info on-info br-pill ph2 pv1">Pending</span></td>
-                  <td class="pa3 bb b--border-1 tr tnum">$126</td>
-                  <td class="pa3 bb b--border-1 tr"><a href="#" class="child link dib text-2 hover-text-1 focus-ring br2 ph2 pv1">Open</a></td>
-                </tr>
-                <tr class="hide-child hover-bg-surface-2 bg-animate">
-                  <td class="pa3"><a href="#" class="link text-1 focus-ring br2">Aya Brooks</a></td>
-                  <td class="pa3"><span class="f7 fw7 ttu tracked bg-danger on-danger br-pill ph2 pv1">Failed</span></td>
-                  <td class="pa3 tr tnum">$76</td>
-                  <td class="pa3 tr"><a href="#" class="child link dib text-2 hover-text-1 focus-ring br2 ph2 pv1">Open</a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
+            <div class="overflow-auto">
+              <table class="collapse w-100 f6">
+                <thead>
+                  <tr class="tl text-3 f7">
+                    <th class="fw5 ph3 ph4-ns pv2 bb b--border-1">Customer</th>
+                    <th class="fw5 ph3 pv2 bb b--border-1">Status</th>
+                    <th class="fw5 ph3 pv2 bb b--border-1 tr">Total</th>
+                    <th class="fw5 ph3 ph4-ns pv2 bb b--border-1 tr"><span class="clip">Action</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="hide-child hover-bg-surface-2 bg-animate">
+                    <td class="ph3 ph4-ns pv3 bb b--border-1"><a href="#" class="link text-1 fw5 focus-ring br2">Mira Patel</a></td>
+                    <td class="ph3 pv3 bb b--border-1">
+                      <span class="inline-flex items-center g2 bg-success-subtle text-1 ba b--success-subtle br-pill ph2 pv1 f7 fw5">
+                        <span class="shell-dot db br-100 bg-success" aria-hidden="true"></span>
+                        Paid
+                      </span>
+                    </td>
+                    <td class="ph3 pv3 bb b--border-1 tr tnum text-2">$480</td>
+                    <td class="ph3 ph4-ns pv3 bb b--border-1 tr"><a href="#" class="child link dib f7 text-2 hover-text-1 focus-ring br2">Open</a></td>
+                  </tr>
+                  <tr class="hide-child hover-bg-surface-2 bg-animate">
+                    <td class="ph3 ph4-ns pv3 bb b--border-1"><a href="#" class="link text-1 fw5 focus-ring br2">Jonas Klein</a></td>
+                    <td class="ph3 pv3 bb b--border-1">
+                      <span class="inline-flex items-center g2 bg-info-subtle text-1 ba b--info-subtle br-pill ph2 pv1 f7 fw5">
+                        <span class="shell-dot db br-100 bg-info" aria-hidden="true"></span>
+                        Pending
+                      </span>
+                    </td>
+                    <td class="ph3 pv3 bb b--border-1 tr tnum text-2">$126</td>
+                    <td class="ph3 ph4-ns pv3 bb b--border-1 tr"><a href="#" class="child link dib f7 text-2 hover-text-1 focus-ring br2">Open</a></td>
+                  </tr>
+                  <tr class="hide-child hover-bg-surface-2 bg-animate">
+                    <td class="ph3 ph4-ns pv3"><a href="#" class="link text-1 fw5 focus-ring br2">Aya Brooks</a></td>
+                    <td class="ph3 pv3">
+                      <span class="inline-flex items-center g2 bg-danger-subtle text-1 ba b--danger-subtle br-pill ph2 pv1 f7 fw5">
+                        <span class="shell-dot db br-100 bg-danger" aria-hidden="true"></span>
+                        Failed
+                      </span>
+                    </td>
+                    <td class="ph3 pv3 tr tnum text-2">$76</td>
+                    <td class="ph3 ph4-ns pv3 tr"><a href="#" class="child link dib f7 text-2 hover-text-1 focus-ring br2">Open</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
 
-        <article data-theme="dark" class="bg-surface-base text-1 ba b--border-1 br3 overflow-hidden">
-          <div class="pa3 pa4-ns bb b--border-1 bg-surface-2">
-            <h3 class="f4 fw7 lh-title mt0 mb1">Scoped dark surface</h3>
-            <p class="f6 text-2 mt0 mb0">The nested theme changes tokens without changing markup.</p>
-          </div>
-
-          <form action="#" class="pa3 pa4-ns">
-            <label for="name" class="db f6 fw6 mb2">Campaign name</label>
-            <input id="name" name="name" type="text" value="Spring launch" class="w-100 mb3">
-
-            <label for="budget" class="db f6 fw6 mb2">Daily budget</label>
-            <div class="flex items-center g3 mb3">
-              <input id="budget" name="budget" type="range" min="0" max="100" value="68" class="w-100" oninput="this.nextElementSibling.value = '$' + (this.value * 10)">
-              <output for="budget" class="tnum text-2 w3 tr">$680</output>
+          <article data-theme="dark" class="bg-surface-base text-1 ba b--border-1 br3 overflow-hidden shadow-2">
+            <div class="pa3 ph4-ns pv3 bb b--border-1 flex items-center justify-between g2">
+              <div>
+                <h2 class="f5 fw6 lh-title mt0 mb0">Scoped dark surface</h2>
+                <p class="f7 text-3 mt1 mb0">Nested theme changes tokens without new markup.</p>
+              </div>
+              <span class="f7 code text-3 bg-surface-1 ba b--border-1 br2 ph2 pv1 nowrap">data-theme="dark"</span>
             </div>
 
-            <label class="flex items-center justify-between g2 pointer mb4 select-none">
-              <span class="f6">Notify team when the budget changes</span>
-              <input type="checkbox" switch checked>
-            </label>
+            <form action="#" class="pa3 pa4-ns flex flex-column g3" onsubmit="event.preventDefault()">
+              <div>
+                <label for="name" class="db f7 fw5 text-2 mb2">Campaign name</label>
+                <input id="name" name="name" type="text" value="Spring launch" class="w-100">
+              </div>
 
-            <div class="flex justify-end g2">
-              <button type="button">Cancel</button>
-              <button type="submit" class="bg-accent on-accent">Save</button>
-            </div>
-          </form>
-        </article>
+              <div>
+                <div class="flex items-center justify-between mb2">
+                  <label for="budget" class="f7 fw5 text-2">Daily budget</label>
+                  <output id="budget-out" for="budget" class="f7 code tnum text-1">$680</output>
+                </div>
+                <input id="budget" name="budget" type="range" min="0" max="100" value="68" class="w-100" oninput="document.getElementById('budget-out').textContent = '$' + (this.value * 10)">
+              </div>
+
+              <label class="flex items-center justify-between g2 pt2 bt b--border-1 pointer select-none">
+                <span class="f6 text-2">Notify team when budget changes</span>
+                <input type="checkbox" switch checked>
+              </label>
+
+              <div class="flex justify-end g2 pt2">
+                <button type="button" class="f7 ph3 pv1">Cancel</button>
+                <button type="submit" class="f7 ph3 pv1">Save</button>
+              </div>
+            </form>
+          </article>
+        </div>
+
       </div>
-    </section>
-  </main>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const views = {
+        overview: ["Overview", "Semantic surfaces, hairline borders, and scoped theming composed without custom component CSS."],
+        orders: ["Orders", "Recent billing activity with subtle status pills, tabular figures, and row hover actions."],
+        campaigns: ["Campaigns", "Native form controls and scoped dark surfaces updating live via app.css variables."],
+        settings: ["Settings", "Workspace defaults inherit light/dark mode automatically from prefers-color-scheme."]
+      };
+      const navBtns = document.querySelectorAll("[data-shell-nav]");
+      const titleEl = document.getElementById("shell-view-title");
+      const descEl = document.getElementById("shell-view-desc");
+      navBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          navBtns.forEach((b) => {
+            if (b === btn) b.setAttribute("aria-current", "page");
+            else b.removeAttribute("aria-current");
+          });
+          const [t, d] = views[btn.dataset.shellNav] || views.overview;
+          titleEl.textContent = t;
+          descEl.textContent = d;
+        });
+      });
+
+      const themeBtns = document.querySelectorAll("[data-shell-theme]");
+      themeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.shellTheme;
+          if (mode === "auto") document.documentElement.removeAttribute("data-theme");
+          else document.documentElement.setAttribute("data-theme", mode);
+          themeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>

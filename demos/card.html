@@ -1,5 +1,5 @@
 <!--
-  Card — editorial media card with self-contained media surface, elevation, radius, hover scale, and overflow clipping.
+  Card — editorial media card with architectural mesh surface, elevation, radius, hover scale, and overflow clipping.
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -13,9 +13,10 @@
   <style>
     .card-media {
       background:
-        radial-gradient(circle at 72% 28%, oklch(0.74 0.16 255 / .85) 0 16%, transparent 48%),
-        radial-gradient(circle at 24% 78%, oklch(0.62 0.14 152 / .45) 0 20%, transparent 55%),
-        linear-gradient(135deg, oklch(0.20 0.01 260) 0%, oklch(0.11 0.01 260) 100%);
+        radial-gradient(ellipse 80% 65% at 78% 18%, color-mix(in oklch, var(--accent) 42%, transparent), transparent 68%),
+        radial-gradient(ellipse 60% 55% at 18% 88%, color-mix(in oklch, var(--ink) 14%, transparent), transparent 70%),
+        repeating-linear-gradient(90deg, color-mix(in srgb, #fff 5%, transparent) 0 1px, transparent 1px 40px),
+        linear-gradient(155deg, oklch(0.18 0 none) 0%, oklch(0.11 0 none) 100%);
     }
   </style>
 </head>
@@ -35,8 +36,8 @@
         A small, composable CSS toolkit with container queries, cascade layers, and semantic light/dark tokens.
       </p>
       <div class="pt3 mt2 bt b--border-1 flex items-center justify-between g2">
-        <span class="bg-accent-subtle text-1 ba b--accent-subtle br-pill ph2 pv1 f7 code">18.3 KB gzip</span>
-        <a href="./" class="link f6 fw5 accent hover-text-1 focus-ring br2">&larr; All demos</a>
+        <span class="bg-surface-1 text-2 ba b--border-1 br-pill ph2 pv1 f7 code">18.3 KB gzip</span>
+        <a href="./" class="link f6 fw5 text-2 hover-text-1 focus-ring br2">&larr; All demos</a>
       </div>
     </div>
   </article>

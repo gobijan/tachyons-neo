@@ -34,12 +34,22 @@ async (page) => {
 
   await visit("/demos/app.html");
   const readTheme = () => page.evaluate(() => {
+    const probe = document.createElement("div");
+    probe.style.position = "fixed";
+    probe.style.pointerEvents = "none";
+    probe.innerHTML = ["accent", "danger", "success", "warning", "info"]
+      .map((name) => `<span class="bg-${name} on-${name}" data-probe="${name}">x</span>`)
+      .join("");
+    document.body.append(probe);
     const color = (selector) => getComputedStyle(document.querySelector(selector)).color;
-    return {
+    const result = {
       body: color("body"), scoped: color('[data-theme="dark"]'),
-      accent: color(".on-accent"), danger: color(".on-danger"),
-      success: color(".on-success"), warning: color(".on-warning"), info: color(".on-info")
+      accent: color('[data-probe="accent"]'), danger: color('[data-probe="danger"]'),
+      success: color('[data-probe="success"]'), warning: color('[data-probe="warning"]'),
+      info: color('[data-probe="info"]')
     };
+    probe.remove();
+    return result;
   });
   const themes = {};
   for (const scheme of ["light", "dark"]) {
@@ -311,14 +321,23 @@ async (page) => {
   // Focused input must keep its focus border color even while the pointer hovers inside it
   const titleInput = page.locator("#post_title");
   await titleInput.click();
-  const focusWhileHovered = await titleInput.evaluate((e) => getComputedStyle(e).borderTopColor);
+  const focusWhileHovered = await titleInput.evaluate((e) => {
+    e.getAnimations().forEach((a) => a.finish());
+    return getComputedStyle(e).borderTopColor;
+  });
   await page.mouse.move(0, 0);
-  const focusWhileUnhovered = await titleInput.evaluate((e) => getComputedStyle(e).borderTopColor);
+  const focusWhileUnhovered = await titleInput.evaluate((e) => {
+    e.getAnimations().forEach((a) => a.finish());
+    return getComputedStyle(e).borderTopColor;
+  });
   assert(focusWhileHovered === focusWhileUnhovered && focusWhileHovered !== invalidCheck.validBorder, `Focused input border must not change on hover: ${JSON.stringify({ focusWhileHovered, focusWhileUnhovered })}`);
 
   const slugInput = page.locator("#post_slug");
   await slugInput.hover();
-  const invalidWhileHovered = await slugInput.evaluate((e) => getComputedStyle(e).borderTopColor);
+  const invalidWhileHovered = await slugInput.evaluate((e) => {
+    e.getAnimations().forEach((a) => a.finish());
+    return getComputedStyle(e).borderTopColor;
+  });
   assert(invalidWhileHovered === invalidCheck.invalidBorder, `aria-invalid border must stay danger on hover: ${JSON.stringify({ invalidWhileHovered, expected: invalidCheck.invalidBorder })}`);
 
   // Verify --radius-control and --radius-button override form control roundness cleanly

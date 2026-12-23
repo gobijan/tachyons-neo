@@ -10,15 +10,48 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../tachyons.css">
   <link rel="stylesheet" href="../app.css">
+  <style>
+    .ms-dot {
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+    }
+
+    .ms-item {
+      transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+    }
+
+    .ms-item[aria-selected="true"] {
+      background: var(--surface-2);
+      border-color: var(--border-2);
+    }
+
+    .ms-nav[aria-current="page"] {
+      background: var(--surface-2);
+      color: var(--text-1);
+      font-weight: 500;
+    }
+  </style>
 </head>
 <body class="sans-serif flex text-1 bg-surface-1 f6 min-dvh-100">
   <nav class="dn flex-m flex-column justify-between w5 flex-shrink-0 pa3" aria-label="Workspace">
     <div class="flex flex-column g1">
-      <a href="./" class="link f7 text-3 hover-text-1 ph2 pb2">&larr; Demos</a>
-      <a href="#" class="link bg-surface-2 text-1 fw5 br2 ph2 pv2">Inbox</a>
-      <a href="#" class="link text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2">Projects</a>
-      <a href="#" class="link text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2">Activity</a>
-      <a href="#" class="link text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2">Settings</a>
+      <a href="./" class="link f7 text-3 hover-text-1 ph2 pb2 focus-ring br2">&larr; Demos</a>
+      <button type="button" class="button-reset ms-nav flex items-center justify-between text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2 pointer focus-ring" data-ms-nav="Inbox" aria-current="page">
+        <span>Inbox</span>
+        <span class="f7 code text-3 tnum">4</span>
+      </button>
+      <button type="button" class="button-reset ms-nav flex items-center justify-between text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2 pointer focus-ring" data-ms-nav="Projects">
+        <span>Projects</span>
+        <span class="f7 code text-3 tnum">2</span>
+      </button>
+      <button type="button" class="button-reset ms-nav flex items-center justify-between text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2 pointer focus-ring" data-ms-nav="Activity">
+        <span>Activity</span>
+        <span class="f7 code text-3 tnum">9</span>
+      </button>
+      <button type="button" class="button-reset ms-nav flex items-center justify-between text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2 pointer focus-ring" data-ms-nav="Settings">
+        <span>Settings</span>
+      </button>
     </div>
     <div class="f7 code text-3 ph2">shell.html</div>
   </nav>
@@ -26,31 +59,121 @@
   <div class="grid gtc1 gtc3-m w-100 br4-m br--left overflow-hidden bg-surface-base bl-m b--border-1 shadow-2">
     <main class="csp2-m br-m b--border-1 pa4 flex flex-column g3">
       <div class="flex items-center justify-between g2 pb3 bb b--border-1">
-        <h1 class="f4 fw6 lh-title ma0">Inbox</h1>
-        <span class="bg-accent-subtle text-1 ba b--accent-subtle br-pill ph2 pv1 f7 code">3 open</span>
+        <div class="flex items-center g2">
+          <h1 id="ms-heading" class="f4 fw6 lh-title ma0">Inbox</h1>
+          <span class="f7 code text-3 tnum">4 open</span>
+        </div>
+        <button type="button" class="f7 ph3 pv1">New note</button>
       </div>
-      <div class="flex flex-column g2">
-        <div class="pa3 br3 bg-surface-1 ba b--border-1">
-          <div class="fw5 text-1">Container queries for component roots</div>
-          <div class="f7 text-2 mt1">Updated 12 minutes ago</div>
-        </div>
-        <div class="pa3 br3 bg-surface-1 ba b--border-1">
-          <div class="fw5 text-1">Native switch styling in reset layer</div>
-          <div class="f7 text-2 mt1">Updated 1 hour ago</div>
-        </div>
+
+      <div class="flex flex-column g2" role="listbox" aria-label="Workspace items">
+        <button type="button" class="button-reset ms-item tl w-100 pa3 br3 bg-surface-1 hover-bg-surface-2 ba b--border-1 pointer focus-ring" role="option" aria-selected="true" data-ms-title="Container queries for component roots" data-ms-status="In review" data-ms-meta="Updated 12m ago · layout">
+          <div class="flex items-center justify-between g2">
+            <span class="fw5 text-1 truncate">Container queries for component roots</span>
+            <span class="f7 code text-3 nowrap tnum">12m</span>
+          </div>
+          <div class="flex items-center g2 mt1 f7 text-2">
+            <span class="ms-dot db br-100 bg-accent" aria-hidden="true"></span>
+            <span>In review · .root inline-size container</span>
+          </div>
+        </button>
+
+        <button type="button" class="button-reset ms-item tl w-100 pa3 br3 bg-surface-1 hover-bg-surface-2 ba b--border-1 pointer focus-ring" role="option" aria-selected="false" data-ms-title="Native switch styling in reset layer" data-ms-status="Ready" data-ms-meta="Updated 1h ago · app.css">
+          <div class="flex items-center justify-between g2">
+            <span class="fw5 text-1 truncate">Native switch styling in reset layer</span>
+            <span class="f7 code text-3 nowrap tnum">1h</span>
+          </div>
+          <div class="flex items-center g2 mt1 f7 text-2">
+            <span class="ms-dot db br-100 bg-success" aria-hidden="true"></span>
+            <span>Ready · input[type="checkbox"][switch]</span>
+          </div>
+        </button>
+
+        <button type="button" class="button-reset ms-item tl w-100 pa3 br3 bg-surface-1 hover-bg-surface-2 ba b--border-1 pointer focus-ring" role="option" aria-selected="false" data-ms-title="Control radius tokens" data-ms-status="Ready" data-ms-meta="Updated 3h ago · tokens">
+          <div class="flex items-center justify-between g2">
+            <span class="fw5 text-1 truncate">Control radius tokens</span>
+            <span class="f7 code text-3 nowrap tnum">3h</span>
+          </div>
+          <div class="flex items-center g2 mt1 f7 text-2">
+            <span class="ms-dot db br-100 bg-success" aria-hidden="true"></span>
+            <span>Ready · --radius-control &amp; --radius-button</span>
+          </div>
+        </button>
+
+        <button type="button" class="button-reset ms-item tl w-100 pa3 br3 bg-surface-1 hover-bg-surface-2 ba b--border-1 pointer focus-ring" role="option" aria-selected="false" data-ms-title="Powerless oklch hue for neutral seeds" data-ms-status="Merged" data-ms-meta="Updated 5h ago · color">
+          <div class="flex items-center justify-between g2">
+            <span class="fw5 text-1 truncate">Powerless oklch hue for neutral seeds</span>
+            <span class="f7 code text-3 nowrap tnum">5h</span>
+          </div>
+          <div class="flex items-center g2 mt1 f7 text-2">
+            <span class="ms-dot db br-100 bg-info" aria-hidden="true"></span>
+            <span>Merged · clean color-mix tints in dark mode</span>
+          </div>
+        </button>
       </div>
     </main>
 
-    <aside class="dn flex-m flex-column g3 pa4 bg-surface-1">
-      <div class="f7 fw6 ttu tracked text-3">Inspector</div>
-      <label class="flex items-center justify-between g2 pointer f6 select-none">
-        <span class="text-2">Auto-sync</span>
-        <input type="checkbox" switch checked>
-      </label>
-      <div class="pt3 bt b--border-1 f7 text-2 lh-copy">
-        Resize the window to watch the three-column grid collapse cleanly via container queries.
+    <aside class="dn flex-m flex-column justify-between g4 pa4 bg-surface-1">
+      <div class="flex flex-column g3">
+        <div class="flex items-center justify-between pb3 bb b--border-1">
+          <span class="f7 fw5 text-3">Inspector</span>
+          <span id="ms-status" class="f7 code text-2">In review</span>
+        </div>
+
+        <div>
+          <div id="ms-detail-title" class="f5 fw6 text-1 lh-title">Container queries for component roots</div>
+          <div id="ms-detail-meta" class="f7 text-3 mt1">Updated 12m ago · layout</div>
+        </div>
+
+        <div class="flex flex-column g3 pt2 bt b--border-1">
+          <label class="flex items-center justify-between g2 pointer f6 select-none">
+            <span class="text-2">Auto-sync</span>
+            <input type="checkbox" switch checked>
+          </label>
+
+          <div>
+            <label for="ms-priority" class="db f7 text-3 mb1">Priority</label>
+            <select id="ms-priority" class="w-100 f6">
+              <option>Normal</option>
+              <option selected>High</option>
+              <option>Low</option>
+            </select>
+          </div>
+        </div>
       </div>
+
+      <p class="pt3 bt b--border-1 f7 text-3 lh-copy ma0">
+        Resize the window to watch the three-column grid collapse cleanly via container queries.
+      </p>
     </aside>
   </div>
+
+  <script>
+    (() => {
+      const heading = document.getElementById("ms-heading");
+      const detailTitle = document.getElementById("ms-detail-title");
+      const detailMeta = document.getElementById("ms-detail-meta");
+      const detailStatus = document.getElementById("ms-status");
+
+      document.querySelectorAll("[data-ms-nav]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-ms-nav]").forEach((b) => {
+            if (b === btn) b.setAttribute("aria-current", "page");
+            else b.removeAttribute("aria-current");
+          });
+          heading.textContent = btn.dataset.msNav;
+        });
+      });
+
+      document.querySelectorAll(".ms-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          document.querySelectorAll(".ms-item").forEach((el) => el.setAttribute("aria-selected", String(el === item)));
+          detailTitle.textContent = item.dataset.msTitle;
+          detailMeta.textContent = item.dataset.msMeta;
+          detailStatus.textContent = item.dataset.msStatus;
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
