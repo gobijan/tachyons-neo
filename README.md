@@ -5,7 +5,7 @@ A small, composable CSS toolkit. Sharper defaults for modern viewports, finer-gr
 **Docs:** [tachyonsneo.com](https://tachyonsneo.com/) · **Upstream:** [tachyons.io](http://tachyons.io) v4.13.0 · **License:** MIT
 
 <!-- RELEASE:STATUS -->
-**Development documentation: main.** Preparing v4 on `main`; the latest published release is v3.0.0. Pin to a release tag in production.
+**Released documentation: v4.0.0.** The downloads below match this release.
 <!-- /RELEASE:STATUS -->
 
 ---
@@ -30,8 +30,8 @@ For application UI, load the optional semantic layer after the core utilities:
 Or load from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/app.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.0.0/tachyons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.0.0/app.css">
 ```
 
 For production, vendor both matching files or pin both URLs to the same published tag or full commit SHA. `@main` follows development; a floating major such as `@3` stays on that release line. Working with an AI coding assistant? Point it at [`llms.txt`](llms.txt) (also published at [tachyonsneo.com/llms.txt](https://tachyonsneo.com/llms.txt)) for a compact utility, token, and Tailwind-to-Neo reference.
@@ -154,14 +154,14 @@ Accent and state colours expose seven utilities: `.color`, `.bg-color`, `.b--col
 
 Release notes, newest first.
 
-### Unreleased
-
-- Breaking v4 cleanup: remove legacy CSS table-layout (`.dit`, `.dt`, `.dtc`, `.dt-*`), float/clear (`.fl`, `.fr`, `.fn`, `.cl`, `.cr`, `.cb`, `.cn`, `.cf`), named font stacks (`.courier`, `.helvetica`, `.avenir`, `.athelas`, `.georgia`, `.times`, `.bodoni`, `.calisto`, `.garamond`, `.baskerville`), and `.random-image*` placeholder helpers, plus redundant reset selectors and obsolete vendor prefixes.
-- Move `.button-reset` into `@layer reset` so it actually resets border, background, color, and padding while letting utilities override cleanly; modernize `.clip` with `clip-path: inset(50%)`; add `.select-none`, `.pe-none`, `.pe-auto`, and `.not-allowed`.
-- Add `*-subtle` semantic surface tokens and utilities (`accent-subtle`, `danger-subtle`, `success-subtle`, `warning-subtle`, `info-subtle`) and minimalist reset-layer defaults for native form controls (`input`, `textarea`, `select`, `checkbox[switch]`, `checkbox`, `radio`, `range`, `file`, `color`, `button`) to `app.css`.
-- Add `llms.txt` as a compact AI/coding-agent reference (validated by `bin/check`) and fix dark-mode issues in the docs and demos.
-
 <!-- CHANGELOG:INSERT -->
+### v4.0.0 — 2026-12-23
+
+- Breaking core cleanup: remove legacy CSS table-layout (.dit, .dt, .dtc, .dt-*), float/clear (.fl, .fr, .fn, .cl, .cr, .cb, .cn, .cf), legacy named font stacks (.helvetica, .avenir, .georgia, .times, .courier, etc.), and .random-image* helpers, along with obsolete vendor prefixes and redundant reset rules. Follow https://tachyonsneo.com/docs/#migrating-to-v4 when upgrading from v3.
+- Move .button-reset into @layer reset so utilities cleanly override its cleared appearance, border, background, and padding; modernize .clip with clip-path: inset(50%); add .select-none, .pe-none, .pe-auto, and .not-allowed.
+- Refresh app.css with calibrated oklch theme seeds, subtle state surface ramps (accent-subtle, danger-subtle, success-subtle, warning-subtle, info-subtle), --radius-control and --radius-button tokens, and minimalist @layer reset defaults for native form controls including input[type="checkbox"][switch].
+- Redesign the homepage, documentation, and demos with System/Light/Dark mode, inline TOC, Cmd+K search, an interactive container-query workspace specimen, and publish /llms.txt for coding assistants.
+
 ### v3.0.0 — 2026-09-17
 
 - Breaking app API: replace action utilities and seeds with accent, remove the built-in brand API, and derive text, surface, border, and focus colors from shared theme seeds. Follow the migration guide at https://tachyonsneo.com/docs/app-css/#migrating-from-v201 when upgrading from v2.0.1.

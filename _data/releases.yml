@@ -1,3 +1,14 @@
+- version: "v4.0.0"
+  date: "2026-12-23"
+  notes:
+    - >-
+      Breaking core cleanup: remove legacy CSS table-layout (.dit, .dt, .dtc, .dt-*), float/clear (.fl, .fr, .fn, .cl, .cr, .cb, .cn, .cf), legacy named font stacks (.helvetica, .avenir, .georgia, .times, .courier, etc.), and .random-image* helpers, along with obsolete vendor prefixes and redundant reset rules. Follow https://tachyonsneo.com/docs/#migrating-to-v4 when upgrading from v3.
+    - >-
+      Move .button-reset into @layer reset so utilities cleanly override its cleared appearance, border, background, and padding; modernize .clip with clip-path: inset(50%); add .select-none, .pe-none, .pe-auto, and .not-allowed.
+    - >-
+      Refresh app.css with calibrated oklch theme seeds, subtle state surface ramps (accent-subtle, danger-subtle, success-subtle, warning-subtle, info-subtle), --radius-control and --radius-button tokens, and minimalist @layer reset defaults for native form controls including input[type="checkbox"][switch].
+    - >-
+      Redesign the homepage, documentation, and demos with System/Light/Dark mode, inline TOC, Cmd+K search, an interactive container-query workspace specimen, and publish /llms.txt for coding assistants.
 - version: "v3.0.0"
   date: "2026-09-17"
   notes:
