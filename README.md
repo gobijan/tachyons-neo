@@ -5,7 +5,7 @@ A small, composable CSS toolkit. Sharper defaults for modern viewports, finer-gr
 **Docs:** [tachyonsneo.com](https://tachyonsneo.com/) · **Upstream:** [tachyons.io](http://tachyons.io) v4.13.0 · **License:** MIT
 
 <!-- RELEASE:STATUS -->
-**Development documentation: main.** Preparing v4.1 on `main`; the latest published release is v4.0.0. Pin to a release tag in production.
+**Released documentation: v4.1.0.** The downloads below match this release.
 <!-- /RELEASE:STATUS -->
 
 ---
@@ -30,8 +30,8 @@ For application UI, load the optional semantic layer after the core utilities:
 Or load from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/app.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.1.0/tachyons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.1.0/app.css">
 ```
 
 For production, vendor both matching files or pin both URLs to the same published tag or full commit SHA. `@main` follows development; a floating major such as `@4` stays on that release line. Working with an AI coding assistant? Point it at [`llms.txt`](llms.txt) (also published at [tachyonsneo.com/llms.txt](https://tachyonsneo.com/llms.txt)) for a compact utility, token, and Tailwind-to-Neo reference.
@@ -39,8 +39,8 @@ For production, vendor both matching files or pin both URLs to the same publishe
 Or vendor it:
 
 ```sh
-curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.css
-curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/app.css
+curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.1.0/tachyons.css
+curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.1.0/app.css
 ```
 
 Run the documentation site locally:
@@ -154,14 +154,14 @@ Accent and state colours expose seven utilities: `.color`, `.bg-color`, `.b--col
 
 Release notes, newest first.
 
-### Unreleased
-
-- Add `.current-*` utilities for `aria-current`, `aria-selected`, and `aria-pressed`, `.anchor-bottom-start` / `.anchor-bottom-end` popover placement, and a fading `dialog.fade-y` backdrop with a `--backdrop` token to `app.css`.
-- Raise `--text-3` from 38% to 58% ink and `--text-2` from 58% to 70%, so both meet 4.5:1 on the base, first, and second surfaces.
-- Keep focus indicators, checkboxes, radios, and switches visible in forced-colors mode.
-- Add table and current-state demos, live examples for the new utilities, and v4.1 upgrade notes; make the vendoring commands follow the documented version.
-
 <!-- CHANGELOG:INSERT -->
+### v4.1.0 — 2026-12-24
+
+- Add .current-* utilities for aria-current, aria-selected, and aria-pressed, .anchor-bottom-start / .anchor-bottom-end popover placement, and a dimmed dialog.fade-y backdrop with a --backdrop token to app.css.
+- Raise --text-3 from 38% to 58% ink and --text-2 from 58% to 70%, so both meet 4.5:1 on the base, first, and second surfaces. This visibly changes muted text and placeholders; see https://tachyonsneo.com/docs/#upgrading-to-v41.
+- Keep focus indicators, checkboxes, radios, and switches visible in forced-colors mode.
+- Add table and current-state demos, live examples for the new utilities, and v4.1 upgrade notes; vendoring commands now use the pinned release.
+
 ### v4.0.0 — 2026-12-23
 
 - Breaking core cleanup: remove legacy CSS table-layout (.dit, .dt, .dtc, .dt-*), float/clear (.fl, .fr, .fn, .cl, .cr, .cb, .cn, .cf), legacy named font stacks (.helvetica, .avenir, .georgia, .times, .courier, etc.), and .random-image* helpers, along with obsolete vendor prefixes and redundant reset rules. Follow https://tachyonsneo.com/docs/#migrating-to-v4 when upgrading from v3.

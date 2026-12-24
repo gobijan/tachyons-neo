@@ -1,3 +1,14 @@
+- version: "v4.1.0"
+  date: "2026-12-24"
+  notes:
+    - >-
+      Add .current-* utilities for aria-current, aria-selected, and aria-pressed, .anchor-bottom-start / .anchor-bottom-end popover placement, and a dimmed dialog.fade-y backdrop with a --backdrop token to app.css.
+    - >-
+      Raise --text-3 from 38% to 58% ink and --text-2 from 58% to 70%, so both meet 4.5:1 on the base, first, and second surfaces. This visibly changes muted text and placeholders; see https://tachyonsneo.com/docs/#upgrading-to-v41.
+    - >-
+      Keep focus indicators, checkboxes, radios, and switches visible in forced-colors mode.
+    - >-
+      Add table and current-state demos, live examples for the new utilities, and v4.1 upgrade notes; vendoring commands now use the pinned release.
 - version: "v4.0.0"
   date: "2026-12-23"
   notes:
