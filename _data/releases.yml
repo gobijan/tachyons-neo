@@ -1,3 +1,12 @@
+- version: "v4.2.0"
+  date: "2026-12-24"
+  notes:
+    - >-
+      Modernize responsive container queries in tachyons.css to open-ended rem ranges (@container (width >= 30rem / 48rem / 64rem / 80rem)) so local font sizes on .root containers no longer shift breakpoints; see https://tachyonsneo.com/docs/#upgrading-to-v42.
+    - >-
+      Add -xl responsive variants (80rem / 1280px) across all 446 responsive utilities for wide pages and app shells.
+    - >-
+      Update docs, llms.txt, payload figures (20.5 KB core gzipped), rem-aware specimen badge, and consistency/browser checks across 390-1440px widths.
 - version: "v4.1.0"
   date: "2026-12-24"
   notes:

@@ -5,7 +5,7 @@ A small, composable CSS toolkit. Sharper defaults for modern viewports, finer-gr
 **Docs:** [tachyonsneo.com](https://tachyonsneo.com/) · **Upstream:** [tachyons.io](http://tachyons.io) v4.13.0 · **License:** MIT
 
 <!-- RELEASE:STATUS -->
-**Development documentation: main.** Preparing next release on `main`; the latest published release is v4.1.0. Pin to a release tag in production.
+**Released documentation: v4.2.0.** The downloads below match this release.
 <!-- /RELEASE:STATUS -->
 
 ---
@@ -30,8 +30,8 @@ For application UI, load the optional semantic layer after the core utilities:
 Or load from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/app.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.2.0/tachyons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.2.0/app.css">
 ```
 
 For production, vendor both matching files or pin both URLs to the same published tag or full commit SHA. `@main` follows development; a floating major such as `@4` stays on that release line. Working with an AI coding assistant? Point it at [`llms.txt`](llms.txt) (also published at [tachyonsneo.com/llms.txt](https://tachyonsneo.com/llms.txt)) for a compact utility, token, and Tailwind-to-Neo reference.
@@ -39,8 +39,8 @@ For production, vendor both matching files or pin both URLs to the same publishe
 Or vendor it:
 
 ```sh
-curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.css
-curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/app.css
+curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.2.0/tachyons.css
+curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.2.0/app.css
 ```
 
 Run the documentation site locally:
@@ -154,12 +154,13 @@ Accent and state colours expose seven utilities: `.color`, `.bg-color`, `.b--col
 
 Release notes, newest first.
 
-### Unreleased
-
-- Modernize responsive container queries in `tachyons.css` to open-ended range syntax with `rem` units (`@container (width >= 30rem / 48rem / 64rem)`) so local font sizes on `.root` components no longer shift breakpoints.
-- Add an `-xl` responsive breakpoint (`@container (width >= 80rem)`, 1280px) across all responsive utility families.
-
 <!-- CHANGELOG:INSERT -->
+### v4.2.0 — 2026-12-24
+
+- Modernize responsive container queries in tachyons.css to open-ended rem ranges (@container (width >= 30rem / 48rem / 64rem / 80rem)) so local font sizes on .root containers no longer shift breakpoints; see https://tachyonsneo.com/docs/#upgrading-to-v42.
+- Add -xl responsive variants (80rem / 1280px) across all 446 responsive utilities for wide pages and app shells.
+- Update docs, llms.txt, payload figures (20.5 KB core gzipped), rem-aware specimen badge, and consistency/browser checks across 390-1440px widths.
+
 ### v4.1.0 — 2026-12-24
 
 - Add .current-* utilities for aria-current, aria-selected, and aria-pressed, .anchor-bottom-start / .anchor-bottom-end popover placement, and a dimmed dialog.fade-y backdrop with a --backdrop token to app.css.
