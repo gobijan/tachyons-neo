@@ -8,6 +8,8 @@ async (page) => {
   const visit = async (path) => {
     const response = await page.goto(origin + path, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => Array.from(document.querySelectorAll('link[rel="stylesheet"]')).every(link => link.sheet));
+    // Styles read before the sheets arrive can start transitions from UA defaults.
+    await page.evaluate(() => document.getAnimations().filter(a => a instanceof CSSTransition).forEach(a => a.finish()));
     return response;
   };
   const paths = [
@@ -16,7 +18,7 @@ async (page) => {
     "/demos/", "/demos/app.html", "/demos/card.html", "/demos/buttons.html",
     "/demos/inputs.html", "/demos/form-field.html", "/demos/dropdown.html",
     "/demos/modal.html", "/demos/tooltip.html", "/demos/flash.html",
-    "/demos/shell.html", "/demos/ui-wip.html"
+    "/demos/shell.html", "/demos/table.html", "/demos/current-state.html", "/demos/ui-wip.html"
   ];
 
   for (const width of [390, 1280]) {
@@ -88,11 +90,31 @@ async (page) => {
         const background = luminance(getComputedStyle(probe).backgroundColor);
         subtleText[token] = (Math.max(textLum, background) + 0.05) / (Math.min(textLum, background) + 0.05);
       }
+      // Muted text is translucent, so composite it over each surface first.
+      const mutedText = {};
+      const over = (color, background) => {
+        context.fillStyle = background;
+        context.fillRect(0, 0, 1, 1);
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+        return `rgb(${r} ${g} ${b})`;
+      };
+      for (const text of ["text-2", "text-3"]) for (const surface of ["base", "1", "2"]) {
+        probe.style.color = `var(--${text})`;
+        probe.style.backgroundColor = `var(--surface-${surface})`;
+        const style = getComputedStyle(probe);
+        const values = [luminance(over(style.color, style.backgroundColor)), luminance(style.backgroundColor)];
+        mutedText[`${text} on surface-${surface}`] = (Math.max(...values) + 0.05) / (Math.min(...values) + 0.05);
+      }
       probe.remove();
-      return { ratios, subtleText };
+      return { ratios, subtleText, mutedText };
     });
     for (const [surface, ratio] of Object.entries(ratios.ratios)) {
       assert(ratio >= 3, `Focus contrast on ${scheme} surface-${surface}: ${ratio.toFixed(2)}:1`);
+    }
+    for (const [pair, ratio] of Object.entries(ratios.mutedText)) {
+      assert(ratio >= 4.5, `${pair} contrast in ${scheme}: ${ratio.toFixed(2)}:1`);
     }
     for (const [token, ratio] of Object.entries(ratios.subtleText)) {
       assert(ratio >= 4.5, `text-1 contrast on ${scheme} ${token}-subtle: ${ratio.toFixed(2)}:1`);
@@ -176,6 +198,12 @@ async (page) => {
 
   await page.getByRole("button", { name: "Export", exact: true }).click();
   await page.locator("#order-export-menu").waitFor({ state: "visible" });
+  const placement = async (trigger, menu) => {
+    await page.locator(menu).evaluate(e => Promise.all(e.getAnimations().map(a => a.finished)));
+    return { trigger: await page.locator(trigger).boundingBox(), menu: await page.locator(menu).boundingBox() };
+  };
+  const end = await placement('[popovertarget="order-export-menu"]', "#order-export-menu");
+  assert(Math.abs(end.menu.y - end.trigger.y - end.trigger.height - 8) <= 1 && Math.abs(end.menu.x + end.menu.width - end.trigger.x - end.trigger.width) <= 1, `anchor-bottom-end misplaced: ${JSON.stringify(end)}`);
   await page.keyboard.press("Escape");
   assert(await page.locator("#order-export-menu").evaluate(e => !e.matches(":popover-open")), "Escape must close popovers");
 
@@ -370,9 +398,65 @@ async (page) => {
   assert(submitHover.bg === submitRest.bg && submitHover.color !== submitHover.bg, `Submit button hover lost contrast: ${JSON.stringify({ submitRest, submitHover })}`);
   await page.emulateMedia({ colorScheme: "light" });
 
+  // Current-state utilities follow ARIA attributes and outrank hover utilities.
+  const current = await page.evaluate(() => {
+    const probe = document.createElement("a");
+    probe.className = "text-2 bg-surface-1 current-text-1 current-bg-surface-2";
+    document.body.append(probe);
+    const read = () => { const s = getComputedStyle(probe); return s.color + s.backgroundColor; };
+    const rest = read();
+    const result = {};
+    for (const [name, value, active] of [["aria-current", "page", true], ["aria-current", "false", false], ["aria-current", "", false], ["aria-selected", "true", true], ["aria-selected", "false", false], ["aria-pressed", "true", true], ["aria-pressed", "false", false]]) {
+      probe.setAttribute(name, value);
+      result[`${name}=${value}`] = (read() !== rest) === active;
+      probe.removeAttribute(name);
+    }
+    probe.remove();
+    return result;
+  });
+  assert(Object.values(current).every(Boolean), `current-* state mismatch: ${JSON.stringify(current)}`);
+
+  await visit("/demos/dropdown.html");
+  await page.getByRole("button", { name: "Actions" }).click();
+  const start = await placement('[popovertarget="dropdown-1"]', "#dropdown-1");
+  assert(Math.abs(start.menu.y - start.trigger.y - start.trigger.height - 8) <= 1 && Math.abs(start.menu.x - start.trigger.x) <= 1, `anchor-bottom-start misplaced: ${JSON.stringify(start)}`);
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({ width: 1280, height: 280 });
+  await page.getByRole("button", { name: "Account" }).click();
+  const flipped = await placement('[popovertarget="dropdown-2"]', "#dropdown-2");
+  assert(flipped.menu.y + flipped.menu.height <= flipped.trigger.y, `Popover must flip above without room below: ${JSON.stringify(flipped)}`);
+  await page.setViewportSize({ width: 1280, height: 900 });
+
+  await visit("/demos/current-state.html");
+  await page.getByRole("tab", { name: "Details" }).focus();
+  await page.keyboard.press("ArrowRight");
+  assert(await page.getByRole("tab", { name: "Activity" }).getAttribute("aria-selected") === "true" && await page.locator("#panel-activity").isVisible(), "Arrow keys must move tab selection");
+  await page.getByRole("button", { name: "Month" }).click();
+  assert(await page.getByRole("button", { name: "Week" }).getAttribute("aria-pressed") === "false", "Segmented control must keep one pressed button");
+
+  await visit("/demos/table.html");
+  const table = await page.locator(".table-scroll").evaluate(async e => {
+    e.scrollTop = 120;
+    await new Promise(requestAnimationFrame);
+    return { scrolled: e.scrollTop, offset: e.querySelector("thead th").getBoundingClientRect().top - e.getBoundingClientRect().top };
+  });
+  assert(table.scrolled > 0 && table.offset >= 0 && table.offset <= 2, `Table header must stick: ${JSON.stringify(table)}`);
+
+  await page.emulateMedia({ forcedColors: "active" });
+  await visit("/demos/inputs.html");
+  await page.locator("#title").focus();
+  const forced = await page.evaluate(() => ({
+    outline: getComputedStyle(document.getElementById("title")).outlineStyle,
+    checkbox: getComputedStyle(document.querySelector('input[type="checkbox"]')).appearance
+  }));
+  assert(forced.outline === "solid" && forced.checkbox === "auto", `Forced colors must keep focus and checked states: ${JSON.stringify(forced)}`);
+  await page.emulateMedia({ forcedColors: "none" });
+
   await visit("/demos/modal.html");
   await page.getByRole("button", { name: "Delete post", exact: true }).click();
   assert(await page.locator("dialog").evaluate(e => e.open), "Modal must open");
+  await page.waitForFunction(() => getComputedStyle(document.querySelector("dialog"), "::backdrop").opacity === "1");
+  assert(await page.locator("dialog").evaluate(e => getComputedStyle(e, "::backdrop").backgroundColor) === "rgba(0, 0, 0, 0.45)", "Modal backdrop must use --backdrop");
   await page.getByRole("button", { name: "Cancel", exact: true }).click();
   assert(await page.locator("dialog").evaluate(e => !e.open), "Modal must close");
   await visit("/demos/tooltip.html");

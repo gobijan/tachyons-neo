@@ -1,0 +1,170 @@
+<!--
+  Table — native <table> · position: sticky header · tabular numerals · one scroll container for both axes
+  Zero-JS. Rails-ready: render the rows with a collection partial.
+  The header sticks to the scroll container, so the container needs a max-height.
+  Keep border-spacing: 0 instead of .collapse: collapsed borders scroll away from sticky cells.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — tachyons-neo demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tachyons.css">
+  <link rel="stylesheet" href="../app.css">
+  <style>
+    .table-scroll {
+      max-height: 22rem;
+      /* Keep focused row links clear of the sticky header. */
+      scroll-padding-top: 2.5rem;
+    }
+
+    .table-scroll table {
+      border-spacing: 0;
+    }
+
+    .table-scroll tbody tr:last-child > * {
+      border-bottom: 0;
+    }
+  </style>
+</head>
+<body class="pa4 pa5-ns sans-serif bg-surface-base text-1">
+
+  <main class="mw8 center flex flex-column g4">
+    <header class="flex flex-column g1 pb3 bb b--border-1">
+      <a href="./" class="link f7 text-3 hover-text-1 mb2">&larr; Demos</a>
+      <h1 id="orders-title" class="f3 fw6 lh-title ma0">Orders</h1>
+      <p class="f6 text-2 ma0">Native table with a sticky header, tabular numerals, and visible row actions.</p>
+    </header>
+
+    <div class="table-scroll overflow-auto ba b--border-1 focus-ring" role="region" aria-labelledby="orders-title" tabindex="0">
+      <table class="w-100 f6 nowrap">
+        <thead class="f7 text-2">
+          <tr>
+              <th scope="col" class="tl fw5 ph3 pv2 bb b--border-2 sticky top-0 z-1 bg-surface-1">Customer</th>
+              <th scope="col" class="tl fw5 ph3 pv2 bb b--border-2 sticky top-0 z-1 bg-surface-1">Order</th>
+              <th scope="col" class="tl fw5 ph3 pv2 bb b--border-2 sticky top-0 z-1 bg-surface-1">Status</th>
+              <th scope="col" class="tl fw5 ph3 pv2 bb b--border-2 sticky top-0 z-1 bg-surface-1">Date</th>
+              <th scope="col" class="tr fw5 ph3 pv2 bb b--border-2 sticky top-0 z-1 bg-surface-1">Total (EUR)</th>
+              <th scope="col" class="tr fw5 ph3 pv2 bb b--border-2 sticky top-0 z-1 bg-surface-1"><span class="clip">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr class="hover-bg-surface-2 bg-animate">
+              <th scope="row" class="tl fw5 ph3 pv2 bb b--border-1">Mira Patel</th>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">#1048</td>
+              <td class="ph3 pv2 bb b--border-1"><span class="dib bg-success-subtle text-1 br-pill ph2 f7 fw5">Paid</span></td>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">24 Dec</td>
+              <td class="ph3 pv2 bb b--border-1 tr tnum">480.00</td>
+              <td class="ph3 pv2 bb b--border-1 tr">
+                <a href="#" class="link text-2 hover-text-1 focus-ring br2" aria-label="Edit order #1048">Edit</a>
+                <a href="#" class="link danger underline-hover focus-ring br2 ml2" aria-label="Delete order #1048">Delete</a>
+              </td>
+            </tr>
+            <tr class="hover-bg-surface-2 bg-animate">
+              <th scope="row" class="tl fw5 ph3 pv2 bb b--border-1">Jonas Klein</th>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">#1047</td>
+              <td class="ph3 pv2 bb b--border-1"><span class="dib bg-info-subtle text-1 br-pill ph2 f7 fw5">Pending</span></td>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">23 Dec</td>
+              <td class="ph3 pv2 bb b--border-1 tr tnum">126.50</td>
+              <td class="ph3 pv2 bb b--border-1 tr">
+                <a href="#" class="link text-2 hover-text-1 focus-ring br2" aria-label="Edit order #1047">Edit</a>
+                <a href="#" class="link danger underline-hover focus-ring br2 ml2" aria-label="Delete order #1047">Delete</a>
+              </td>
+            </tr>
+            <tr class="hover-bg-surface-2 bg-animate">
+              <th scope="row" class="tl fw5 ph3 pv2 bb b--border-1">Aya Brooks</th>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">#1046</td>
+              <td class="ph3 pv2 bb b--border-1"><span class="dib bg-danger-subtle text-1 br-pill ph2 f7 fw5">Failed</span></td>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">23 Dec</td>
+              <td class="ph3 pv2 bb b--border-1 tr tnum">76.00</td>
+              <td class="ph3 pv2 bb b--border-1 tr">
+                <a href="#" class="link text-2 hover-text-1 focus-ring br2" aria-label="Edit order #1046">Edit</a>
+                <a href="#" class="link danger underline-hover focus-ring br2 ml2" aria-label="Delete order #1046">Delete</a>
+              </td>
+            </tr>
+            <tr class="hover-bg-surface-2 bg-animate">
+              <th scope="row" class="tl fw5 ph3 pv2 bb b--border-1">Lena Vogt</th>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">#1045</td>
+              <td class="ph3 pv2 bb b--border-1"><span class="dib bg-success-subtle text-1 br-pill ph2 f7 fw5">Paid</span></td>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">22 Dec</td>
+              <td class="ph3 pv2 bb b--border-1 tr tnum">1,310.00</td>
+              <td class="ph3 pv2 bb b--border-1 tr">
+                <a href="#" class="link text-2 hover-text-1 focus-ring br2" aria-label="Edit order #1045">Edit</a>
+                <a href="#" class="link danger underline-hover focus-ring br2 ml2" aria-label="Delete order #1045">Delete</a>
+              </td>
+            </tr>
+            <tr class="hover-bg-surface-2 bg-animate">
+              <th scope="row" class="tl fw5 ph3 pv2 bb b--border-1">Tomás Rey</th>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">#1044</td>
+              <td class="ph3 pv2 bb b--border-1"><span class="dib bg-success-subtle text-1 br-pill ph2 f7 fw5">Paid</span></td>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">22 Dec</td>
+              <td class="ph3 pv2 bb b--border-1 tr tnum">54.90</td>
+              <td class="ph3 pv2 bb b--border-1 tr">
+                <a href="#" class="link text-2 hover-text-1 focus-ring br2" aria-label="Edit order #1044">Edit</a>
+                <a href="#" class="link danger underline-hover focus-ring br2 ml2" aria-label="Delete order #1044">Delete</a>
+              </td>
+            </tr>
+            <tr class="hover-bg-surface-2 bg-animate">
+              <th scope="row" class="tl fw5 ph3 pv2 bb b--border-1">Ines Duarte</th>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">#1043</td>
+              <td class="ph3 pv2 bb b--border-1"><span class="dib bg-warning-subtle text-1 br-pill ph2 f7 fw5">Refunded</span></td>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">21 Dec</td>
+              <td class="ph3 pv2 bb b--border-1 tr tnum">219.00</td>
+              <td class="ph3 pv2 bb b--border-1 tr">
+                <a href="#" class="link text-2 hover-text-1 focus-ring br2" aria-label="Edit order #1043">Edit</a>
+                <a href="#" class="link danger underline-hover focus-ring br2 ml2" aria-label="Delete order #1043">Delete</a>
+              </td>
+            </tr>
+            <tr class="hover-bg-surface-2 bg-animate">
+              <th scope="row" class="tl fw5 ph3 pv2 bb b--border-1">Noah Lind</th>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">#1042</td>
+              <td class="ph3 pv2 bb b--border-1"><span class="dib bg-success-subtle text-1 br-pill ph2 f7 fw5">Paid</span></td>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">20 Dec</td>
+              <td class="ph3 pv2 bb b--border-1 tr tnum">98.40</td>
+              <td class="ph3 pv2 bb b--border-1 tr">
+                <a href="#" class="link text-2 hover-text-1 focus-ring br2" aria-label="Edit order #1042">Edit</a>
+                <a href="#" class="link danger underline-hover focus-ring br2 ml2" aria-label="Delete order #1042">Delete</a>
+              </td>
+            </tr>
+            <tr class="hover-bg-surface-2 bg-animate">
+              <th scope="row" class="tl fw5 ph3 pv2 bb b--border-1">Sara Holm</th>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">#1041</td>
+              <td class="ph3 pv2 bb b--border-1"><span class="dib bg-info-subtle text-1 br-pill ph2 f7 fw5">Pending</span></td>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">19 Dec</td>
+              <td class="ph3 pv2 bb b--border-1 tr tnum">640.00</td>
+              <td class="ph3 pv2 bb b--border-1 tr">
+                <a href="#" class="link text-2 hover-text-1 focus-ring br2" aria-label="Edit order #1041">Edit</a>
+                <a href="#" class="link danger underline-hover focus-ring br2 ml2" aria-label="Delete order #1041">Delete</a>
+              </td>
+            </tr>
+            <tr class="hover-bg-surface-2 bg-animate">
+              <th scope="row" class="tl fw5 ph3 pv2 bb b--border-1">Emil Roth</th>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">#1040</td>
+              <td class="ph3 pv2 bb b--border-1"><span class="dib bg-success-subtle text-1 br-pill ph2 f7 fw5">Paid</span></td>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">19 Dec</td>
+              <td class="ph3 pv2 bb b--border-1 tr tnum">37.20</td>
+              <td class="ph3 pv2 bb b--border-1 tr">
+                <a href="#" class="link text-2 hover-text-1 focus-ring br2" aria-label="Edit order #1040">Edit</a>
+                <a href="#" class="link danger underline-hover focus-ring br2 ml2" aria-label="Delete order #1040">Delete</a>
+              </td>
+            </tr>
+            <tr class="hover-bg-surface-2 bg-animate">
+              <th scope="row" class="tl fw5 ph3 pv2 bb b--border-1">Yuki Mori</th>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">#1039</td>
+              <td class="ph3 pv2 bb b--border-1"><span class="dib bg-success-subtle text-1 br-pill ph2 f7 fw5">Paid</span></td>
+              <td class="ph3 pv2 bb b--border-1 text-2 tnum">18 Dec</td>
+              <td class="ph3 pv2 bb b--border-1 tr tnum">2,045.00</td>
+              <td class="ph3 pv2 bb b--border-1 tr">
+                <a href="#" class="link text-2 hover-text-1 focus-ring br2" aria-label="Edit order #1039">Edit</a>
+                <a href="#" class="link danger underline-hover focus-ring br2 ml2" aria-label="Delete order #1039">Delete</a>
+              </td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!--
-  Dropdown — Popover API · CSS Anchor Positioning · app.css .fade-y · allow-discrete
+  Dropdown — Popover API · CSS Anchor Positioning (.anchor-bottom-start, .anchor-bottom-end) · app.css .fade-y · allow-discrete
   Zero-JS. Rails-ready markup. Works across light and dark themes.
 -->
 <!DOCTYPE html>
@@ -11,18 +11,6 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../tachyons.css">
   <link rel="stylesheet" href="../app.css">
-  <style>
-    .dropdown-menu {
-      position: absolute;
-      position-anchor: var(--anchor);
-      position-try-fallbacks: flip-block, flip-inline;
-      inset: auto;
-      top: anchor(bottom);
-      left: anchor(left);
-      margin: var(--spacing-2) 0 0;
-      min-width: 11.5rem;
-    }
-  </style>
 </head>
 <body class="pa4 pa5-ns sans-serif bg-surface-base text-1">
 
@@ -33,29 +21,31 @@
       <p class="f6 text-2 ma0">Zero-JS Popover API anchored in CSS with token-timed entrance motion.</p>
     </header>
 
-    <div>
-      <button
-        type="button"
-        popovertarget="dropdown-1"
-        style="anchor-name: --anchor-1;"
-        aria-controls="dropdown-1"
-      >
+    <!-- The invoking button is the implicit anchor, so no anchor-name is needed. -->
+    <div class="flex justify-between g3">
+      <button type="button" popovertarget="dropdown-1">
         <span>Actions</span>
         <span class="text-3 f7" aria-hidden="true">&#9662;</span>
       </button>
-
-      <div
-        id="dropdown-1"
-        popover
-        class="dropdown-menu fade-y pa2 bg-surface-base text-1 ba b--border-1 shadow-4 br3 f6"
-        style="--anchor: --anchor-1;"
-      >
+      <div id="dropdown-1" popover class="anchor-bottom-start fade-y pa2 bg-surface-base text-1 ba b--border-1 shadow-4 br3 f6" style="min-width: 11.5rem;">
         <a href="#" class="db pa2 link text-1 hover-bg-surface-2 focus-ring bg-animate br2">Edit</a>
         <a href="#" class="db pa2 link text-1 hover-bg-surface-2 focus-ring bg-animate br2">Duplicate</a>
         <div class="bt b--border-1 mv1"></div>
         <a href="#" class="db pa2 link danger hover-bg-danger-subtle focus-ring bg-animate br2">Delete</a>
       </div>
+
+      <button type="button" popovertarget="dropdown-2">
+        <span>Account</span>
+        <span class="text-3 f7" aria-hidden="true">&#9662;</span>
+      </button>
+      <div id="dropdown-2" popover class="anchor-bottom-end fade-y pa2 bg-surface-base text-1 ba b--border-1 shadow-4 br3 f6" style="min-width: 11.5rem;">
+        <a href="#" class="db pa2 link text-1 hover-bg-surface-2 focus-ring bg-animate br2">Profile</a>
+        <a href="#" class="db pa2 link text-1 hover-bg-surface-2 focus-ring bg-animate br2">Billing</a>
+        <a href="#" class="db pa2 link text-1 hover-bg-surface-2 focus-ring bg-animate br2">Sign out</a>
+      </div>
     </div>
+
+    <p class="f6 text-2 lh-copy ma0">Actions aligns to the start edge, Account to the end edge. Both flip above the button when there is no room below.</p>
   </main>
 
 </body>

@@ -59,6 +59,29 @@ Neo adds equal-fraction, shrink-safe grid tracks and simple column spans.
 </div>
 ```
 
+## Tables
+
+| Class | Output |
+| --- | --- |
+| `collapse` | `border-collapse: collapse; border-spacing: 0` |
+
+Use a native `<table>`. For a sticky header, put `sticky top-0 z-1` and an opaque background on each `th`, and give the scroll container a `max-height`: `overflow-auto` makes it the box the header sticks to. Add a `scroll-padding-top` of at least the header height so focused links do not scroll behind it. Set `border-spacing: 0` in project CSS instead of using `collapse`, because collapsed borders scroll away from sticky cells.
+
+```html
+<div class="overflow-auto focus-ring" style="max-height: 22rem; scroll-padding-top: 2.5rem" role="region" aria-label="Orders" tabindex="0">
+  <table class="w-100 nowrap" style="border-spacing: 0">
+    <thead>
+      <tr><th scope="col" class="sticky top-0 z-1 bg-near-white tl pa2 bb b--black-10">Total</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="tnum pa2 bb b--black-10">1,310.00</td></tr>
+    </tbody>
+  </table>
+</div>
+```
+
+See the [table demo]({{ '/demos/table.html' | relative_url }}).
+
 ## Aspect Ratio and Media
 
 | Group | Classes |
@@ -97,12 +120,6 @@ Use percentages for layout, spacing-based fixed sizes for controls, and dynamic 
 | Y axis | `overflow-y-visible`, `overflow-y-hidden`, `overflow-y-scroll`, `overflow-y-auto` |
 | Position | `static`, `relative`, `absolute`, `fixed`, `sticky` |
 | Fill | `absolute--fill` |
-
-## Tables
-
-| Class | Output |
-| --- | --- |
-| `collapse` | `border-collapse: collapse; border-spacing: 0` |
 
 ## Border, Radius, and Shadow
 

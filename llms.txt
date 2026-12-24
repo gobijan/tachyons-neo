@@ -18,7 +18,7 @@ Tachyons Neo ships as four explicit cascade layers (low to high priority):
 - Unlayered project CSS always wins over any utility or app helper without `!important`.
 - Put project-level element resets inside `@layer reset { ... }` so utilities can still override them.
 - All 118 design tokens live on `:root` inside `@layer tachyons`; redefining any token in unlayered `:root` overrides it everywhere.
-- Never invent Tailwind classes (`p-4`, `gap-3`, `text-sm`, `rounded-lg`, `md:flex`). Use only the classes below, and write normal project CSS using `var(--...)` tokens for complex selectors, states (`:disabled`, `[aria-selected="true"]`), or custom layouts.
+- Never invent Tailwind classes (`p-4`, `gap-3`, `text-sm`, `rounded-lg`, `md:flex`). Use only the classes below, and write normal project CSS using `var(--...)` tokens for complex selectors, states (`:disabled`, `[data-state="open"]`), or custom layouts.
 
 ## Responsive Container Queries
 
@@ -88,8 +88,10 @@ Prefer `app.css` utilities over static palette colors for product UI so light, d
   - `accent-subtle`, `danger-subtle`, `success-subtle`, `warning-subtle`, `info-subtle`
 - **Borders** (6 utilities each):
   - `border-1`, `border-2`, `border-3`
+- **Current State** (active only with `aria-current` other than empty or `false`, `aria-selected="true"`, or `aria-pressed="true"`; wins over `hover-*`): `current-accent`, `current-text-1`, `current-bg-surface-base`, `current-bg-surface-2`, `current-bg-accent-subtle`, `current-b--border-2`, `current-b--accent`, `current-fw5`. Toggle the ARIA attribute, not classes. No other `current-*` names exist.
+- **Popover Placement:** `anchor-bottom-start`, `anchor-bottom-end` (anchor is the invoking button; override with `--anchor: --name`, distance with `--anchor-gap`).
 - **Focus, Motion & Native Controls:**
-  - `focus-ring` (2px outline on `:focus-visible`), `focus-ring-box` (border + box-shadow for inputs), `hover-border` (inset 1px border on hover/focus), `fade-y` (y-axis entrance motion for `:popover-open` and `dialog[open]`, respects reduced motion).
+  - `focus-ring` (2px outline on `:focus-visible`), `focus-ring-box` (border + box-shadow for inputs), `hover-border` (inset 1px border on hover/focus), `fade-y` (y-axis entrance motion for `:popover-open` and `dialog[open]`, dims and fades the dialog `::backdrop` via `--backdrop`, respects reduced motion).
   - Native form controls (`input`, `textarea`, `select`, `checkbox`, `checkbox[switch]`, `radio`, `range`, `file`, `color`, `[aria-invalid="true"]`, and `button:not(.button-reset)`) ship with clean, minimalist defaults inside `@layer reset` when `app.css` is loaded—write plain HTML first and layer utilities (`w-100`, `bg-accent on-accent`, `br-pill`) only when customizing. Override `--radius-control` (default `var(--radius-3)`) and `--radius-button` (default `var(--radius-pill)`) on `:root` to change global form roundness.
 
 ## Design Tokens (`:root`)

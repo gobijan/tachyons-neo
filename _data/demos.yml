@@ -12,7 +12,7 @@
   features: "Complete native control showcase: switch, checkbox, radio, range, select, date, file, and color"
 - title: Dropdown
   url: /demos/dropdown.html
-  features: "Zero-JS Popover API, CSS Anchor Positioning, fade-y entrance motion, and destructive action"
+  features: "Zero-JS Popover API, start and end anchor placement, fade-y entrance motion, and destructive action"
 - title: Modal Dialog
   url: /demos/modal.html
   features: "Native dialog, showModal(), frosted backdrop, fade-y motion, and form method=dialog"
@@ -22,6 +22,12 @@
 - title: Tooltip
   url: /demos/tooltip.html
   features: "Zero-JS hide-child/child reveal, focus-within accessibility, and inverted surface"
+- title: Current State
+  url: /demos/current-state.html
+  features: "ARIA-driven navigation, segmented control, and keyboard-operable tabs with current-* utilities"
+- title: Table
+  url: /demos/table.html
+  features: "Sticky header, tabular numerals, row actions, and a keyboard-scrollable container"
 - title: Card
   url: /demos/card.html
   features: "Editorial media card, clipped radius, subtle hover scale, and hairline metadata"

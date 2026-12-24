@@ -20,36 +20,25 @@
     .ms-item {
       transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
     }
-
-    .ms-item[aria-selected="true"] {
-      background: var(--surface-2);
-      border-color: var(--border-2);
-    }
-
-    .ms-nav[aria-current="page"] {
-      background: var(--surface-2);
-      color: var(--text-1);
-      font-weight: 500;
-    }
   </style>
 </head>
 <body class="sans-serif flex text-1 bg-surface-1 f6 min-dvh-100">
   <nav class="dn flex-m flex-column justify-between w5 flex-shrink-0 pa3" aria-label="Workspace">
     <div class="flex flex-column g1">
       <a href="./" class="link f7 text-3 hover-text-1 ph2 pb2 focus-ring br2">&larr; Demos</a>
-      <button type="button" class="button-reset ms-nav flex items-center justify-between text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2 pointer focus-ring" data-ms-nav="Inbox" aria-current="page">
+      <button type="button" class="button-reset flex items-center justify-between text-2 hover-text-1 hover-bg-surface-2 current-text-1 current-bg-surface-2 current-fw5 br2 ph2 pv2 pointer focus-ring" data-ms-nav="Inbox" aria-current="page">
         <span>Inbox</span>
         <span class="f7 code text-3 tnum">4</span>
       </button>
-      <button type="button" class="button-reset ms-nav flex items-center justify-between text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2 pointer focus-ring" data-ms-nav="Projects">
+      <button type="button" class="button-reset flex items-center justify-between text-2 hover-text-1 hover-bg-surface-2 current-text-1 current-bg-surface-2 current-fw5 br2 ph2 pv2 pointer focus-ring" data-ms-nav="Projects">
         <span>Projects</span>
         <span class="f7 code text-3 tnum">2</span>
       </button>
-      <button type="button" class="button-reset ms-nav flex items-center justify-between text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2 pointer focus-ring" data-ms-nav="Activity">
+      <button type="button" class="button-reset flex items-center justify-between text-2 hover-text-1 hover-bg-surface-2 current-text-1 current-bg-surface-2 current-fw5 br2 ph2 pv2 pointer focus-ring" data-ms-nav="Activity">
         <span>Activity</span>
         <span class="f7 code text-3 tnum">9</span>
       </button>
-      <button type="button" class="button-reset ms-nav flex items-center justify-between text-2 hover-text-1 hover-bg-surface-2 br2 ph2 pv2 pointer focus-ring" data-ms-nav="Settings">
+      <button type="button" class="button-reset flex items-center justify-between text-2 hover-text-1 hover-bg-surface-2 current-text-1 current-bg-surface-2 current-fw5 br2 ph2 pv2 pointer focus-ring" data-ms-nav="Settings">
         <span>Settings</span>
       </button>
     </div>
@@ -67,7 +56,7 @@
       </div>
 
       <div class="flex flex-column g2" role="listbox" aria-label="Workspace items">
-        <button type="button" class="button-reset ms-item tl w-100 pa3 br3 bg-surface-1 hover-bg-surface-2 ba b--border-1 pointer focus-ring" role="option" aria-selected="true" data-ms-title="Container queries for component roots" data-ms-status="In review" data-ms-meta="Updated 12m ago · layout">
+        <button type="button" class="button-reset ms-item tl w-100 pa3 br3 bg-surface-1 hover-bg-surface-2 ba b--border-1 current-bg-surface-2 current-b--border-2 pointer focus-ring" role="option" aria-selected="true" data-ms-title="Container queries for component roots" data-ms-status="In review" data-ms-meta="Updated 12m ago · layout">
           <div class="flex items-center justify-between g2">
             <span class="fw5 text-1 truncate">Container queries for component roots</span>
             <span class="f7 code text-3 nowrap tnum">12m</span>
@@ -78,7 +67,7 @@
           </div>
         </button>
 
-        <button type="button" class="button-reset ms-item tl w-100 pa3 br3 bg-surface-1 hover-bg-surface-2 ba b--border-1 pointer focus-ring" role="option" aria-selected="false" data-ms-title="Native switch styling in reset layer" data-ms-status="Ready" data-ms-meta="Updated 1h ago · app.css">
+        <button type="button" class="button-reset ms-item tl w-100 pa3 br3 bg-surface-1 hover-bg-surface-2 ba b--border-1 current-bg-surface-2 current-b--border-2 pointer focus-ring" role="option" aria-selected="false" data-ms-title="Native switch styling in reset layer" data-ms-status="Ready" data-ms-meta="Updated 1h ago · app.css">
           <div class="flex items-center justify-between g2">
             <span class="fw5 text-1 truncate">Native switch styling in reset layer</span>
             <span class="f7 code text-3 nowrap tnum">1h</span>
@@ -89,7 +78,7 @@
           </div>
         </button>
 
-        <button type="button" class="button-reset ms-item tl w-100 pa3 br3 bg-surface-1 hover-bg-surface-2 ba b--border-1 pointer focus-ring" role="option" aria-selected="false" data-ms-title="Control radius tokens" data-ms-status="Ready" data-ms-meta="Updated 3h ago · tokens">
+        <button type="button" class="button-reset ms-item tl w-100 pa3 br3 bg-surface-1 hover-bg-surface-2 ba b--border-1 current-bg-surface-2 current-b--border-2 pointer focus-ring" role="option" aria-selected="false" data-ms-title="Control radius tokens" data-ms-status="Ready" data-ms-meta="Updated 3h ago · tokens">
           <div class="flex items-center justify-between g2">
             <span class="fw5 text-1 truncate">Control radius tokens</span>
             <span class="f7 code text-3 nowrap tnum">3h</span>
@@ -100,7 +89,7 @@
           </div>
         </button>
 
-        <button type="button" class="button-reset ms-item tl w-100 pa3 br3 bg-surface-1 hover-bg-surface-2 ba b--border-1 pointer focus-ring" role="option" aria-selected="false" data-ms-title="Powerless oklch hue for neutral seeds" data-ms-status="Merged" data-ms-meta="Updated 5h ago · color">
+        <button type="button" class="button-reset ms-item tl w-100 pa3 br3 bg-surface-1 hover-bg-surface-2 ba b--border-1 current-bg-surface-2 current-b--border-2 pointer focus-ring" role="option" aria-selected="false" data-ms-title="Powerless oklch hue for neutral seeds" data-ms-status="Merged" data-ms-meta="Updated 5h ago · color">
           <div class="flex items-center justify-between g2">
             <span class="fw5 text-1 truncate">Powerless oklch hue for neutral seeds</span>
             <span class="f7 code text-3 nowrap tnum">5h</span>

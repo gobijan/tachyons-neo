@@ -35,12 +35,6 @@
       transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
     }
 
-    .shell-nav-btn[aria-current="page"] {
-      background: var(--surface-2);
-      color: var(--text-1);
-      font-weight: 500;
-    }
-
     .shell-seg {
       display: inline-flex;
       padding: 2px;
@@ -51,36 +45,12 @@
     }
 
     .shell-seg button {
-      border: 0;
-      background: transparent;
-      color: var(--text-2);
       padding: 0.2rem 0.65rem;
       min-height: 1.55rem;
-      font-size: var(--font-size-7);
-      font-weight: 500;
-      border-radius: var(--radius-pill);
-    }
-
-    .shell-seg button:hover {
-      background: transparent;
-      color: var(--text-1);
     }
 
     .shell-seg button[aria-pressed="true"] {
-      background: var(--surface-base);
-      color: var(--text-1);
       box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
-    }
-
-    .app-popover {
-      position: absolute;
-      position-anchor: var(--anchor);
-      position-try-fallbacks: flip-block, flip-inline;
-      inset: auto;
-      top: anchor(bottom);
-      right: anchor(right);
-      margin: var(--spacing-2) 0 0;
-      min-width: 11.5rem;
     }
   </style>
 </head>
@@ -96,9 +66,9 @@
 
     <div class="flex items-center g2">
       <div class="shell-seg dn inline-flex-ns" role="group" aria-label="Shell appearance">
-        <button type="button" class="button-reset pointer focus-ring" data-shell-theme="auto" aria-pressed="true">Auto</button>
-        <button type="button" class="button-reset pointer focus-ring" data-shell-theme="light" aria-pressed="false">Light</button>
-        <button type="button" class="button-reset pointer focus-ring" data-shell-theme="dark" aria-pressed="false">Dark</button>
+        <button type="button" class="button-reset br-pill f7 fw5 text-2 hover-text-1 current-text-1 current-bg-surface-base pointer focus-ring" data-shell-theme="auto" aria-pressed="true">Auto</button>
+        <button type="button" class="button-reset br-pill f7 fw5 text-2 hover-text-1 current-text-1 current-bg-surface-base pointer focus-ring" data-shell-theme="light" aria-pressed="false">Light</button>
+        <button type="button" class="button-reset br-pill f7 fw5 text-2 hover-text-1 current-text-1 current-bg-surface-base pointer focus-ring" data-shell-theme="dark" aria-pressed="false">Dark</button>
       </div>
       <button type="button" class="f7 ph3 pv1">Preview</button>
       <button type="button" class="bg-accent on-accent bn f7 ph3 pv1">Publish</button>
@@ -109,28 +79,28 @@
     <aside class="w-100 w5-l flex-shrink-0 bg-surface-1 bb br-l b--border-1 flex flex-column justify-between">
       <nav class="pa3 flex flex-row flex-column-l g1 overflow-auto" aria-label="Workspace sections">
         <span class="dn db-l f7 fw5 text-3 ph2 pb1 pt1">Workspace</span>
-        <button type="button" class="button-reset shell-nav-btn flex items-center justify-between g2 br2 ph2 pv2 f6 text-2 hover-text-1 hover-bg-surface-2 pointer nowrap focus-ring" data-shell-nav="overview" aria-current="page">
+        <button type="button" class="button-reset shell-nav-btn flex items-center justify-between g2 br2 ph2 pv2 f6 text-2 hover-text-1 hover-bg-surface-2 current-text-1 current-bg-surface-2 current-fw5 pointer nowrap focus-ring" data-shell-nav="overview" aria-current="page">
           <span class="flex items-center g2">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
             Overview
           </span>
           <span class="dn di-l f7 code text-3">1</span>
         </button>
-        <button type="button" class="button-reset shell-nav-btn flex items-center justify-between g2 br2 ph2 pv2 f6 text-2 hover-text-1 hover-bg-surface-2 pointer nowrap focus-ring" data-shell-nav="orders">
+        <button type="button" class="button-reset shell-nav-btn flex items-center justify-between g2 br2 ph2 pv2 f6 text-2 hover-text-1 hover-bg-surface-2 current-text-1 current-bg-surface-2 current-fw5 pointer nowrap focus-ring" data-shell-nav="orders">
           <span class="flex items-center g2">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
             Orders
           </span>
           <span class="dn di-l f7 code text-3 tnum">12</span>
         </button>
-        <button type="button" class="button-reset shell-nav-btn flex items-center justify-between g2 br2 ph2 pv2 f6 text-2 hover-text-1 hover-bg-surface-2 pointer nowrap focus-ring" data-shell-nav="campaigns">
+        <button type="button" class="button-reset shell-nav-btn flex items-center justify-between g2 br2 ph2 pv2 f6 text-2 hover-text-1 hover-bg-surface-2 current-text-1 current-bg-surface-2 current-fw5 pointer nowrap focus-ring" data-shell-nav="campaigns">
           <span class="flex items-center g2">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
             Campaigns
           </span>
           <span class="dn di-l f7 code text-3">3</span>
         </button>
-        <button type="button" class="button-reset shell-nav-btn flex items-center justify-between g2 br2 ph2 pv2 f6 text-2 hover-text-1 hover-bg-surface-2 pointer nowrap focus-ring" data-shell-nav="settings">
+        <button type="button" class="button-reset shell-nav-btn flex items-center justify-between g2 br2 ph2 pv2 f6 text-2 hover-text-1 hover-bg-surface-2 current-text-1 current-bg-surface-2 current-fw5 pointer nowrap focus-ring" data-shell-nav="settings">
           <span class="flex items-center g2">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             Settings
@@ -208,7 +178,7 @@
                 <p class="f7 text-3 mt1 mb0">Synced 2 minutes ago</p>
               </div>
               <button type="button" popovertarget="order-export-menu" style="anchor-name: --order-export;" class="f7 ph3 pv1">Export</button>
-              <div id="order-export-menu" popover class="app-popover fade-y bg-surface-base text-1 ba b--border-1 br3 shadow-4 pa2 f6" style="--anchor: --order-export;">
+              <div id="order-export-menu" popover class="anchor-bottom-end fade-y bg-surface-base text-1 ba b--border-1 br3 shadow-4 pa2 f6" style="--anchor: --order-export; min-width: 11.5rem;">
                 <a href="#" class="db link text-1 hover-bg-surface-2 br2 ph2 pv2">Download CSV</a>
                 <a href="#" class="db link text-1 hover-bg-surface-2 br2 ph2 pv2">Send to finance</a>
                 <div class="bt b--border-1 mv1"></div>

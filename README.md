@@ -5,7 +5,7 @@ A small, composable CSS toolkit. Sharper defaults for modern viewports, finer-gr
 **Docs:** [tachyonsneo.com](https://tachyonsneo.com/) · **Upstream:** [tachyons.io](http://tachyons.io) v4.13.0 · **License:** MIT
 
 <!-- RELEASE:STATUS -->
-**Released documentation: v4.0.0.** The downloads below match this release.
+**Development documentation: main.** Preparing v4.1 on `main`; the latest published release is v4.0.0. Pin to a release tag in production.
 <!-- /RELEASE:STATUS -->
 
 ---
@@ -30,17 +30,17 @@ For application UI, load the optional semantic layer after the core utilities:
 Or load from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.0.0/tachyons.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.0.0/app.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/app.css">
 ```
 
-For production, vendor both matching files or pin both URLs to the same published tag or full commit SHA. `@main` follows development; a floating major such as `@3` stays on that release line. Working with an AI coding assistant? Point it at [`llms.txt`](llms.txt) (also published at [tachyonsneo.com/llms.txt](https://tachyonsneo.com/llms.txt)) for a compact utility, token, and Tailwind-to-Neo reference.
+For production, vendor both matching files or pin both URLs to the same published tag or full commit SHA. `@main` follows development; a floating major such as `@4` stays on that release line. Working with an AI coding assistant? Point it at [`llms.txt`](llms.txt) (also published at [tachyonsneo.com/llms.txt](https://tachyonsneo.com/llms.txt)) for a compact utility, token, and Tailwind-to-Neo reference.
 
 Or vendor it:
 
 ```sh
-curl -O https://raw.githubusercontent.com/gobijan/tachyons-neo/main/tachyons.css
-curl -O https://raw.githubusercontent.com/gobijan/tachyons-neo/main/app.css
+curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.css
+curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/app.css
 ```
 
 Run the documentation site locally:
@@ -146,13 +146,20 @@ Use `data-theme="light"` or `data-theme="dark"` on `html` or any subtree to forc
 </aside>
 ```
 
-Accent and state colours expose seven utilities: `.color`, `.bg-color`, `.b--color`, `.on-color`, `.hover-color`, `.hover-bg-color`, and `.hover-b--color`. Text, surface, border, and subtle state surface ramps (`accent-subtle`, `danger-subtle`, `success-subtle`, `warning-subtle`, `info-subtle`) omit `on-*` and expose the other six utilities, for example `.bg-danger-subtle`, `.b--danger-subtle`, `.surface-1`, `.bg-surface-1`, `.b--surface-1`, `.hover-surface-1`, `.hover-bg-surface-1`, and `.hover-b--surface-1`. Focus helpers are `.focus-ring`, `.focus-ring-box`, and `.hover-border`; `.fade-y` adds token-timed y-axis entrance motion to popovers and open dialogs. Use Tachyons' `.hide-child .child` for child reveal.
+Accent and state colours expose seven utilities: `.color`, `.bg-color`, `.b--color`, `.on-color`, `.hover-color`, `.hover-bg-color`, and `.hover-b--color`. Text, surface, border, and subtle state surface ramps (`accent-subtle`, `danger-subtle`, `success-subtle`, `warning-subtle`, `info-subtle`) omit `on-*` and expose the other six utilities, for example `.bg-danger-subtle`, `.b--danger-subtle`, `.surface-1`, `.bg-surface-1`, `.b--surface-1`, `.hover-surface-1`, `.hover-bg-surface-1`, and `.hover-b--surface-1`. Focus helpers are `.focus-ring`, `.focus-ring-box`, and `.hover-border`; `.fade-y` adds token-timed y-axis entrance motion to popovers and open dialogs, including the dialog backdrop. `.current-*` utilities style `aria-current`, `aria-selected`, and `aria-pressed` elements; `.anchor-bottom-start` and `.anchor-bottom-end` place popovers. Use Tachyons' `.hide-child .child` for child reveal.
 
 ---
 
 ## § 04 — Changelog
 
 Release notes, newest first.
+
+### Unreleased
+
+- Add `.current-*` utilities for `aria-current`, `aria-selected`, and `aria-pressed`, `.anchor-bottom-start` / `.anchor-bottom-end` popover placement, and a fading `dialog.fade-y` backdrop with a `--backdrop` token to `app.css`.
+- Raise `--text-3` from 38% to 58% ink and `--text-2` from 58% to 70%, so both meet 4.5:1 on the base, first, and second surfaces.
+- Keep focus indicators, checkboxes, radios, and switches visible in forced-colors mode.
+- Add table and current-state demos, live examples for the new utilities, and v4.1 upgrade notes; make the vendoring commands follow the documented version.
 
 <!-- CHANGELOG:INSERT -->
 ### v4.0.0 — 2026-12-23

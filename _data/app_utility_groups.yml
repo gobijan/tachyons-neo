@@ -16,6 +16,12 @@
 - name: Subtle surfaces
   tokens: ["--accent-subtle", "--danger-subtle", "--success-subtle", "--warning-subtle", "--info-subtle"]
   utilities: ["*-subtle", "bg-*-subtle", "b--*-subtle", "hover-*-subtle", "hover-bg-*-subtle", "hover-b--*-subtle"]
+- name: Current state
+  tokens: []
+  utilities: ["current-accent", "current-text-1", "current-bg-surface-base", "current-bg-surface-2", "current-bg-accent-subtle", "current-b--border-2", "current-b--accent", "current-fw5"]
+- name: Popover placement
+  tokens: ["--anchor-gap"]
+  utilities: ["anchor-bottom-start", "anchor-bottom-end"]
 - name: Focus and motion
-  tokens: ["--focus", "--focus-offset", "--focus-ring"]
+  tokens: ["--focus", "--focus-offset", "--focus-ring", "--backdrop"]
   utilities: ["focus-ring", "focus-ring-box", "hover-border", "fade-y"]

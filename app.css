@@ -34,8 +34,8 @@
 
   /* Derived text, surfaces, borders, and contrast */
   --text-1: color-mix(in srgb, var(--ink) 92%, transparent);
-  --text-2: color-mix(in srgb, var(--ink) 58%, transparent);
-  --text-3: color-mix(in srgb, var(--ink) 38%, transparent);
+  --text-2: color-mix(in srgb, var(--ink) 70%, transparent);
+  --text-3: color-mix(in srgb, var(--ink) 58%, transparent);
   --text-inverted: light-dark(var(--white), var(--black));
   --surface-1: color-mix(in oklch, var(--surface-base), var(--ink) 2.5%);
   --surface-2: color-mix(in oklch, var(--surface-base), var(--ink) 5%);
@@ -58,6 +58,8 @@
   --focus: var(--accent);
   --focus-offset: 2px;
   --focus-ring: 0 0 0 2px color-mix(in oklch, var(--focus) 28%, transparent);
+  --backdrop: light-dark(rgb(0 0 0 / .45), rgb(0 0 0 / .65));
+  --anchor-gap: var(--spacing-2);
   --radius-control: var(--radius-3);
   --radius-button: var(--radius-pill);
 }
@@ -311,13 +313,25 @@
 .hover-b--info-subtle:hover,
 .hover-b--info-subtle:focus-visible { border-color: var(--info-subtle); }
 
+/* Current state: applies while the element is aria-current, aria-selected, or
+   aria-pressed. The attribute selectors outrank the hover utilities. */
+.current-accent:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { color: var(--accent); }
+.current-text-1:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { color: var(--text-1); }
+.current-bg-surface-base:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { background-color: var(--surface-base); }
+.current-bg-surface-2:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { background-color: var(--surface-2); }
+.current-bg-accent-subtle:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { background-color: var(--accent-subtle); }
+.current-b--border-2:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { border-color: var(--border-2); }
+.current-b--accent:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { border-color: var(--accent); }
+.current-fw5:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { font-weight: 500; }
+
 .focus-ring:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: var(--focus-offset);
 }
 
+/* Forced colors drop box-shadow but paint the transparent outline. */
 .focus-ring-box:focus-visible {
-  outline: 0;
+  outline: 2px solid transparent;
   border-color: var(--focus);
   box-shadow: var(--focus-ring);
 }
@@ -326,6 +340,20 @@
 .hover-border:focus-visible {
   box-shadow: inset 0 0 0 1px currentColor;
 }
+
+/* Popover placement. Uses the invoking button as the anchor; set --anchor to
+   an anchor-name to position against another element. */
+.anchor-bottom-start,
+.anchor-bottom-end {
+  position: fixed;
+  position-anchor: var(--anchor, auto);
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  inset: auto;
+  margin: 0;
+  margin-block-start: var(--anchor-gap);
+}
+.anchor-bottom-start { position-area: block-end span-inline-end; }
+.anchor-bottom-end { position-area: block-end span-inline-start; }
 
 .fade-y {
   opacity: 0;
@@ -354,11 +382,28 @@
   }
 }
 
+dialog.fade-y::backdrop {
+  background-color: var(--backdrop);
+  opacity: 0;
+  transition:
+    opacity var(--duration-fast) ease-out,
+    display var(--duration-fast) allow-discrete,
+    overlay var(--duration-fast) allow-discrete;
+}
+
+dialog.fade-y[open]::backdrop { opacity: 1; }
+
+@starting-style {
+  dialog.fade-y[open]::backdrop { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fade-y {
     transform: none;
     transition: none;
   }
+
+  dialog.fade-y::backdrop { transition: none; }
 }
 
 } /* end @layer app */
@@ -431,7 +476,7 @@ textarea::placeholder {
 }
 
 :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="hidden"], [type="image"]), textarea, select):focus-visible {
-  outline: 0;
+  outline: 2px solid transparent;
   border-color: var(--focus);
   box-shadow: var(--focus-ring);
 }
@@ -773,6 +818,26 @@ input[type="range"]:hover:not(:disabled)::-moz-range-thumb {
   input[type="range"]:hover::-webkit-slider-thumb,
   input[type="range"]:hover::-moz-range-thumb {
     transform: none;
+  }
+}
+
+/* Forced colors erase the painted check, dot, and thumb: use native controls. */
+@media (forced-colors: active) {
+  input[type="checkbox"],
+  input[type="radio"] {
+    appearance: auto;
+    -webkit-appearance: auto;
+  }
+
+  input[type="checkbox"][switch] {
+    width: 1.0625rem;
+    height: 1.0625rem;
+    padding: 0;
+  }
+
+  input[type="checkbox"]::before,
+  input[type="radio"]::before {
+    display: none;
   }
 }
 

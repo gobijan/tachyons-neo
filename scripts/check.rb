@@ -104,7 +104,7 @@ YAML.load_file("_data/app_utility_groups.yml").each do |group|
   group.fetch("utilities").each do |pattern|
     check.call(app_classes.any? { |name| File.fnmatch?(pattern, name) }, "App docs reference missing utility: #{pattern}")
   end
-  next if group.fetch("name") == "Focus and motion"
+  next if ["Popover placement", "Focus and motion"].include?(group.fetch("name"))
   group.fetch("tokens").reject { |token| token.start_with?("--on-") }.each do |token|
     name = token.delete_prefix("--")
     prefixes = ["", "bg-", "b--", "hover-", "hover-bg-", "hover-b--"]
@@ -151,7 +151,7 @@ check.call(["main", "v#{version}"].include?(ref), "cdn_ref must be main or v#{ve
 banner = "v#{version}#{ref == 'main' ? '+dev' : ''}"
 check.call(core.lines.first.include?("TACHYONS NEO #{banner} |"), "CSS version banner must be #{banner}")
 check.call(YAML.load_file("_data/releases.yml").first.fetch("version") == "v#{version}", "Site version differs from latest changelog entry")
-check.call(readme.scan(%r{tachyons-neo@([^/]+)/(?:tachyons|app)\.css}).flatten == [ref, ref], "README downloads must match cdn_ref #{ref}")
+check.call(readme.scan(%r{tachyons-neo@([^/]+)/(?:tachyons|app)\.css}).flatten == [ref] * 4, "README downloads must match cdn_ref #{ref}")
 status = readme[/<!-- RELEASE:STATUS -->(.*?)<!-- \/RELEASE:STATUS -->/m, 1].to_s
 check.call(ref == "main" ? status.include?("Development documentation: main") : status.include?("Released documentation: v#{version}"), "README release status differs from site")
 %w[index.html docs/index.md].each do |path|

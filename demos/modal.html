@@ -1,5 +1,5 @@
 <!--
-  Modal — <dialog> · showModal() · ::backdrop · @starting-style · allow-discrete · form method="dialog"
+  Modal — <dialog> · showModal() · app.css .fade-y with ::backdrop · form method="dialog"
   One line of JS per trigger (showModal). Close buttons use form method="dialog" — no JS needed.
   Rails-ready: drop the <dialog> anywhere in the page; render the trigger via a button_to helper.
 -->
@@ -18,25 +18,9 @@
       width: calc(100% - 2rem);
     }
 
+    /* .fade-y dims and fades the backdrop; the blur is this demo's own. */
     dialog::backdrop {
-      background: rgba(0, 0, 0, .45);
       backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      opacity: 0;
-      transition:
-        opacity var(--duration-fast) ease,
-        display var(--duration-fast) allow-discrete,
-        overlay var(--duration-fast) allow-discrete;
-    }
-
-    dialog[open]::backdrop {
-      opacity: 1;
-    }
-
-    @starting-style {
-      dialog[open]::backdrop {
-        opacity: 0;
-      }
     }
   </style>
 </head>

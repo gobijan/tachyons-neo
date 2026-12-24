@@ -32,12 +32,91 @@ By default, the root follows `prefers-color-scheme`. Force a theme on `html` or 
 
 | Tokens | Utilities |
 | --- | --- |
-| {% for token in group.tokens %}`{{ token }}`{% unless forloop.last %}, {% endunless %}{% endfor %} | {% for utility in group.utilities %}`{{ utility }}`{% unless forloop.last %}, {% endunless %}{% endfor %} |
+| {% for token in group.tokens %}`{{ token }}`{% unless forloop.last %}, {% endunless %}{% else %}—{% endfor %} | {% for utility in group.utilities %}`{{ utility }}`{% unless forloop.last %}, {% endunless %}{% endfor %} |
 {% endfor %}
 
 Every semantic color token has foreground (`token`), background (`bg-token`), border (`b--token`), hover foreground (`hover-token`), hover background (`hover-bg-token`), and hover border (`hover-b--token`) forms. Accent and state colors also include `on-*` contrast helpers.
 
 Subtle state surfaces (`accent-subtle`, `danger-subtle`, `success-subtle`, `warning-subtle`, `info-subtle`) mix 10% (12% for warning) of each seed into `--surface-base` in `oklch`. Pair them with `text-1` or the matching state color for alerts, callouts, and soft badges across light and dark themes.
+
+## Current State
+
+`current-*` utilities apply only while an element is `aria-current` (any value except empty or `false`), `aria-selected="true"`, or `aria-pressed="true"`. They win over base and `hover-*` utilities, so the ARIA attribute is the only thing to toggle.
+
+<div class="ba b--border-1 bg-surface-1 br3 pa3 mb4 ">
+<div class="inline-flex g1 pa1 br-pill bg-surface-3" role="group" aria-label="Example period">
+  <button type="button" aria-pressed="false" class="button-reset ph3 pv1 br-pill f6 text-2 hover-text-1 current-text-1 current-bg-surface-base current-fw5 pointer focus-ring" onclick="for (const b of this.parentElement.children) b.setAttribute('aria-pressed', b === this)">Day</button>
+  <button type="button" aria-pressed="true" class="button-reset ph3 pv1 br-pill f6 text-2 hover-text-1 current-text-1 current-bg-surface-base current-fw5 pointer focus-ring" onclick="for (const b of this.parentElement.children) b.setAttribute('aria-pressed', b === this)">Week</button>
+  <button type="button" aria-pressed="false" class="button-reset ph3 pv1 br-pill f6 text-2 hover-text-1 current-text-1 current-bg-surface-base current-fw5 pointer focus-ring" onclick="for (const b of this.parentElement.children) b.setAttribute('aria-pressed', b === this)">Month</button>
+</div>
+</div>
+
+```html
+<a href="/orders" aria-current="page" class="link text-2 hover-text-1 current-text-1 current-bg-surface-2">Orders</a>
+```
+
+In Rails, set the attribute and leave the classes alone:
+
+```erb
+<%= link_to "Orders", orders_path, aria: { current: ("page" if current_page?(orders_path)) },
+      class: "link text-2 hover-text-1 current-text-1 current-bg-surface-2" %>
+```
+
+| Property | Utilities |
+| --- | --- |
+| Text | `current-text-1`, `current-accent` |
+| Background | `current-bg-surface-base`, `current-bg-surface-2`, `current-bg-accent-subtle` |
+| Border color | `current-b--border-2`, `current-b--accent` |
+| Weight | `current-fw5` |
+
+The set is deliberately small. Write project CSS for other state styles. The [current state demo]({{ '/demos/current-state.html' | relative_url }}) shows navigation, a segmented control, and tabs.
+
+## Popover Placement
+
+`anchor-bottom-start` and `anchor-bottom-end` place a popover below its anchor, aligned to the start or end edge, and flip when space runs out. The anchor is the button that invoked the popover. Set `--anchor` to an `anchor-name` to choose another element, and `--anchor-gap` to change the distance.
+
+<div class="ba b--border-1 bg-surface-1 br3 pa3 mb4 flex justify-between g3">
+  <button type="button" popovertarget="docs-menu-start">Start</button>
+  <div id="docs-menu-start" popover class="anchor-bottom-start fade-y pa3 bg-surface-base text-1 ba b--border-1 br3 shadow-4 f6">Aligned to the start edge</div>
+  <button type="button" popovertarget="docs-menu-end">End</button>
+  <div id="docs-menu-end" popover class="anchor-bottom-end fade-y pa3 bg-surface-base text-1 ba b--border-1 br3 shadow-4 f6">Aligned to the end edge</div>
+</div>
+
+```html
+<button type="button" popovertarget="menu">Actions</button>
+<div id="menu" popover class="anchor-bottom-start fade-y pa2 bg-surface-base ba b--border-1 br3 shadow-4">…</div>
+```
+
+These classes sit in `@layer app`, so margin utilities do not move the popover. Use `--anchor-gap`:
+
+```html
+<div id="menu" popover class="anchor-bottom-end fade-y" style="--anchor-gap: var(--spacing-1)">…</div>
+```
+
+See the [dropdown demo]({{ '/demos/dropdown.html' | relative_url }}).
+
+## Dialog Backdrop
+
+A `dialog` with `fade-y` gets a dimmed backdrop that fades in. It also fades out where the browser supports transitioning `overlay`, and disappears immediately elsewhere. Set `--backdrop` to change the color. Dialogs without `fade-y` keep the browser default.
+
+<div class="ba b--border-1 bg-surface-1 br3 pa3 mb4 ">
+  <button type="button" onclick="document.getElementById('docs-dialog').showModal()">Open dialog</button>
+  <dialog id="docs-dialog" class="fade-y center pa4 mw5 bg-surface-base text-1 ba b--border-1 br3 shadow-5" aria-label="Example dialog">
+    <form method="dialog" class="flex flex-column g3">
+      <span class="f6">The page behind is dimmed.</span>
+      <button autofocus>Close</button>
+    </form>
+  </dialog>
+</div>
+
+```html
+<button type="button" onclick="document.getElementById('confirm').showModal()">Delete</button>
+<dialog id="confirm" class="fade-y pa4 bg-surface-base text-1 ba b--border-1 br3 shadow-5">
+  <form method="dialog"><button>Cancel</button></form>
+</dialog>
+```
+
+See the [modal demo]({{ '/demos/modal.html' | relative_url }}).
 
 ## Theme Seeds
 
@@ -103,7 +182,7 @@ When changing a seed, also provide its matching `--on-*` foreground for browsers
 }
 ```
 
-Check text and focus contrast on the actual surface. A state color or muted text token alone is not a guarantee of readable body text.
+Check text and focus contrast on the actual surface. `text-2` and `text-3` meet 4.5:1 on `surface-base`, `surface-1`, and `surface-2` with the default seeds. A state color or muted text token alone is not a guarantee of readable body text.
 
 The default focus color tracks `--accent` directly, calibrated in `oklch` to maintain at least [3:1 non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) against every default surface in both themes (verified automatically by the browser check). Override `--focus` directly when a custom palette needs a different focus color.
 
@@ -149,6 +228,10 @@ Two radius tokens control form roundness globally without altering Tachyons' `.b
 ## Motion
 
 `fade-y` reveals open popovers and dialogs. With reduced motion enabled, it changes visibility immediately without translation or transition. Core duration tokens also become `0s`, so token-based project animations follow the same preference.
+
+## Forced Colors
+
+In forced-colors mode, such as Windows contrast themes, text controls and `focus-ring-box` keep a visible focus outline. Checkboxes, radios, and switches fall back to native rendering so their checked state stays visible.
 
 ## Migrating From v2.0.1
 

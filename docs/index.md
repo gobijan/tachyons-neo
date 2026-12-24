@@ -58,6 +58,14 @@ When `prefers-reduced-motion: reduce` is active, Neo sets its three duration tok
 
 Load [`/llms.txt`]({{ '/llms.txt' | relative_url }}) into your coding agent or project rules for a compact single-file reference of utilities, design tokens, `app.css` semantics, and common Tailwind-to-Tachyons Neo translations.
 
+## Upgrading to v4.1
+
+v4.1 adds utilities and removes none. Check these `app.css` changes when upgrading:
+
+- `text-2` and `text-3` have more contrast (70% and 58% ink, previously 58% and 38%), including placeholders. Set `--text-2` or `--text-3` in your own `:root` to keep the old values.
+- A `dialog` with `fade-y` now gets a dimmed, fading backdrop. Your own unlayered `::backdrop` rules still win.
+- New: [current state]({{ '/docs/app-css/#current-state' | relative_url }}) and [popover placement]({{ '/docs/app-css/#popover-placement' | relative_url }}) utilities.
+
 ## Migrating to v4
 
 v4 trims legacy Tachyons layout and prototyping helpers that modern CSS has replaced, while keeping the core utility model intact:
