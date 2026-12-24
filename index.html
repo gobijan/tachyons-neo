@@ -335,7 +335,7 @@ description: Functional CSS without a build step. One stylesheet with container 
         </div>
         <div class="home-spec-row">
           <dt class="fw6 text-1">Responsive</dt>
-          <dd class="ma0 text-2"><a href="{{ '/docs/responsive/' | relative_url }}" class="home-spec-link">Container queries</a> (<code class="code f7">-ns</code>, <code class="code f7">-m</code>, <code class="code f7">-l</code>) + <code class="code f7">.root</code></dd>
+          <dd class="ma0 text-2"><a href="{{ '/docs/responsive/' | relative_url }}" class="home-spec-link">Container queries</a> (<code class="code f7">-ns</code>, <code class="code f7">-m</code>, <code class="code f7">-l</code>, <code class="code f7">-xl</code>) + <code class="code f7">.root</code></dd>
         </div>
         <div class="home-spec-row">
           <dt class="fw6 text-1">Tokens</dt>
@@ -359,7 +359,7 @@ description: Functional CSS without a build step. One stylesheet with container 
         </div>
         <div class="home-spec-row">
           <dt class="fw6 text-1">Payload</dt>
-          <dd class="ma0 text-2 tnum">18.3 KB core + 4.9 KB app gzipped · MIT</dd>
+          <dd class="ma0 text-2 tnum">20.5 KB core + 4.9 KB app gzipped · MIT</dd>
         </div>
       </dl>
     </div>
@@ -623,8 +623,10 @@ description: Functional CSS without a build step. One stylesheet with container 
     });
 
     const updateQuery = () => {
-      const w = Math.round(specimen.getBoundingClientRect().width);
-      const step = w >= 1024 ? "-l" : w >= 768 ? "-m" : w >= 480 ? "-ns" : "base";
+      const w = specimen.clientWidth;
+      const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const rem = w / rootPx;
+      const step = rem >= 80 ? "-xl" : rem >= 64 ? "-l" : rem >= 48 ? "-m" : rem >= 30 ? "-ns" : "base";
       queryBadge.textContent = `${step} · ${w}px`;
     };
     new ResizeObserver(updateQuery).observe(specimen);

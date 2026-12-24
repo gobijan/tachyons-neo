@@ -31,7 +31,7 @@ The spacing scale is exposed as CSS custom properties and reused by padding, mar
 | `ph0` through `ph7` | horizontal |
 | `pv0` through `pv7` | vertical |
 
-All padding utilities have `-ns`, `-m`, and `-l` variants.
+All padding utilities have `-ns`, `-m`, `-l`, and `-xl` variants.
 
 ```html
 <section class="ph3 ph4-ns pv4 pv5-l">
@@ -52,7 +52,7 @@ All padding utilities have `-ns`, `-m`, and `-l` variants.
 | `mv0` through `mv7` | vertical |
 | `ml-auto`, `mr-auto`, `mt-auto`, `mb-auto` | auto margins |
 
-All scale-based margin utilities have `-ns`, `-m`, and `-l` variants. Auto-margin helpers also have responsive variants.
+All scale-based margin utilities have `-ns`, `-m`, `-l`, and `-xl` variants. Auto-margin helpers also have responsive variants.
 
 ## Negative Margin
 
@@ -66,7 +66,7 @@ Negative margin mirrors the scale from 1 through 7.
 | `nt1` through `nt7` | top |
 | `nb1` through `nb7` | bottom |
 
-Negative margin utilities have `-ns`, `-m`, and `-l` variants.
+Negative margin utilities have `-ns`, `-m`, `-l`, and `-xl` variants.
 
 ## Gap
 

@@ -25,15 +25,16 @@ Tachyons Neo ships as four explicit cascade layers (low to high priority):
 Responsive utilities use `@container` queries, not viewport media queries:
 
 - Base (no suffix): always
-- `-ns`: `@container (min-width: 30em)` (480px)
-- `-m`: `@container (min-width: 48em)` (768px, open-ended — continues at large unless overridden by `-l`)
-- `-l`: `@container (min-width: 64em)` (1024px)
+- `-ns`: `@container (width >= 30rem)` (480px)
+- `-m`: `@container (width >= 48rem)` (768px, open-ended — continues at `-l` / `-xl` unless overridden)
+- `-l`: `@container (width >= 64rem)` (1024px)
+- `-xl`: `@container (width >= 80rem)` (1280px)
 
-`html` is an `inline-size` container by default (page-level responsive behavior works out of the box). Add `root` to any component so its descendants respond to that component's own width.
+`html` is an `inline-size` container by default (page-level responsive behavior works out of the box). Add `root` to any component so its descendants respond to that component's own width. Queries use `rem`, so local `font-size` changes on `.root` do not shift breakpoints.
 
-**Responsive-enabled families:** spacing (`pa*`, `ma*`, `na*`, `g*`, `*-auto`), display (`dn`, `di`, `db`, `dib`, `flex`, `inline-flex`, `grid`, `grid-lanes`), flex & alignment, grid (`gtc1`–`gtc4`, `csp1`–`csp3`, `csp-full`), width/height/dvh/vh (`w-*`, `mw*`, `h*`, `min-w-0`, `min-h-0`, `dvh-*`, `min-dvh-100`), position & offsets (`static`..`sticky`, `top-*`..`left-*`, `absolute--fill`), overflow, aspect-ratio, object-fit, background position/size, borders/widths/styles/radii, typography (`f*`, `lh-*`, `measure*`, `tl`/`tr`/`tc`/`tj`, `fw*`, `i`, `ttu`..`ttn`, `tracked*`, `tnum`, `truncate`, `nowrap`, `pre`, `clip`), rotate, writing-mode.
+**Responsive-enabled families:** spacing (`pa*`, `ma*`, `na*`, `g*`, `*-auto`), display (`dn`, `di`, `db`, `dib`, `flex`, `inline-flex`, `grid`, `grid-lanes`), flex & alignment, grid (`gtc1`–`gtc4`, `csp1`–`csp3`, `csp-full`), width/height/dvh/vh (`w-*`, `mw*`, `h*`, `min-w-0`, `min-h-0`, `dvh-*`, `min-dvh-100`), position & offsets (`static`..`sticky`, `top-*`..`left-*`, `absolute--fill`), overflow, aspect-ratio, object-fit, background position/size, outlines (`outline*`), borders/widths/styles/radii, shadows (`shadow-1`–`shadow-5`), typography (`f*`, `lh-*`, `measure*`, `tl`/`tr`/`tc`/`tj`, `fw*`, `i`, `ttu`..`ttn`, `tracked*`, `tnum`, `truncate`, `nowrap`, `pre`, `clip`), rotate, writing-mode.
 
-**Base-only (NO `-ns`/`-m`/`-l` variants):** all colors, hover/focus utilities, shadows, opacity, z-index, interaction helpers, debug helpers, and all `app.css` utilities.
+**Base-only (NO `-ns`/`-m`/`-l`/`-xl` variants):** all colors, hover/focus utilities, opacity, z-index, interaction helpers, debug helpers, and all `app.css` utilities.
 
 ## Core Utilities (`tachyons.css`)
 
@@ -110,7 +111,7 @@ Reuse in custom CSS: `--spacing-0`..`--spacing-7`, `--font-size-headline`, `--fo
 | `rounded` / `rounded-lg` / `rounded-full` | `br2` / `br3` / `br-pill` (or `br-100`) |
 | `border` / `border-b` / `border-none` | `ba` / `bb` / `bn` |
 | `grid-cols-3` / `col-span-2` / `col-span-full` | `gtc3` / `csp2` / `csp-full` |
-| `sm:` / `md:` / `lg:` prefix | `-ns` / `-m` / `-l` suffix (container query) |
+| `sm:` / `md:` / `lg:` / `xl:` prefix | `-ns` / `-m` / `-l` / `-xl` suffix (container query) |
 | `flex-col` / `w-full` / `h-screen` | `flex-column` / `w-100` / `dvh-100` |
 | `sr-only` | `clip` |
 | `cursor-pointer` / `cursor-not-allowed` | `pointer` / `not-allowed` |

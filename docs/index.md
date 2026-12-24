@@ -58,6 +58,13 @@ When `prefers-reduced-motion: reduce` is active, Neo sets its three duration tok
 
 Load [`/llms.txt`]({{ '/llms.txt' | relative_url }}) into your coding agent or project rules for a compact single-file reference of utilities, design tokens, `app.css` semantics, and common Tailwind-to-Tachyons Neo translations.
 
+## Upgrading to v4.2
+
+v4.2 adds the `-xl` responsive breakpoint (`80rem`) and removes nothing. Check this container-query change when upgrading:
+
+- Responsive queries now use open-ended `rem` ranges (`@container (width >= 30rem / 48rem / 64rem / 80rem)`) instead of `em`. If a `.root` container sets or inherits a non-root font size (such as `root f6`), its breakpoints now follow the root `<html>` font size rather than the container's local font size.
+- New: `-xl` variants across all responsive utility families for wide pages and app shells. See [Responsive]({{ '/docs/responsive/' | relative_url }}).
+
 ## Upgrading to v4.1
 
 v4.1 adds utilities and removes none. Check these `app.css` changes when upgrading:

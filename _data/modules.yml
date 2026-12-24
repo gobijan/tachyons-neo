@@ -21,7 +21,7 @@
 - title: Responsive
   url: /docs/responsive/
   summary: Container-query responsive suffixes with page-level defaults and component-local roots.
-  classes: -ns, -m, -l, root
+  classes: -ns, -m, -l, -xl, root
 - title: App CSS
   url: /docs/app-css/
   summary: Optional semantic product UI tokens for themes, surfaces, text, borders, focus, and states.

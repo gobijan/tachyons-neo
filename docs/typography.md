@@ -67,9 +67,9 @@ Override `--font-sans-serif`, `--font-serif`, or `--font-code` in `:root` when a
 | Whitespace | `ws-normal`, `nowrap`, `pre` |
 | Vertical align | `v-base`, `v-mid`, `v-top`, `v-btm` |
 | Overflow copy | `truncate`, `overflow-container` |
-| Screen-reader only | `clip` (`-ns`, `-m`, `-l`) via `clip-path: inset(50%)` |
+| Screen-reader only | `clip` (`-ns`, `-m`, `-l`, `-xl`) via `clip-path: inset(50%)` |
 
-`pre` preserves whitespace and enables scrolling. Its `-ns`, `-m`, and `-l` variants apply both behaviors at the matching container width.
+`pre` preserves whitespace and enables scrolling. Its `-ns`, `-m`, `-l`, and `-xl` variants apply both behaviors at the matching container width.
 
 ## Lists, Links, and Nested Copy
 

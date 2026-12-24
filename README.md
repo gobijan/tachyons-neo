@@ -5,7 +5,7 @@ A small, composable CSS toolkit. Sharper defaults for modern viewports, finer-gr
 **Docs:** [tachyonsneo.com](https://tachyonsneo.com/) · **Upstream:** [tachyons.io](http://tachyons.io) v4.13.0 · **License:** MIT
 
 <!-- RELEASE:STATUS -->
-**Released documentation: v4.1.0.** The downloads below match this release.
+**Development documentation: main.** Preparing next release on `main`; the latest published release is v4.1.0. Pin to a release tag in production.
 <!-- /RELEASE:STATUS -->
 
 ---
@@ -18,7 +18,7 @@ Drop the core stylesheet in and go. There is no build step.
 <link rel="stylesheet" href="tachyons.css">
 ```
 
-Responsive `-ns`, `-m`, and `-l` utilities query the page width by default. The reset keeps `body` at `min-height: 100dvh` for a full-height page canvas. Put `.root` on any component that should respond to its own width instead.
+Responsive `-ns`, `-m`, `-l`, and `-xl` utilities query the page width by default. The reset keeps `body` at `min-height: 100dvh` for a full-height page canvas. Put `.root` on any component that should respond to its own width instead.
 
 For application UI, load the optional semantic layer after the core utilities:
 
@@ -30,8 +30,8 @@ For application UI, load the optional semantic layer after the core utilities:
 Or load from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.1.0/tachyons.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.1.0/app.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/app.css">
 ```
 
 For production, vendor both matching files or pin both URLs to the same published tag or full commit SHA. `@main` follows development; a floating major such as `@4` stays on that release line. Working with an AI coding assistant? Point it at [`llms.txt`](llms.txt) (also published at [tachyonsneo.com/llms.txt](https://tachyonsneo.com/llms.txt)) for a compact utility, token, and Tailwind-to-Neo reference.
@@ -39,8 +39,8 @@ For production, vendor both matching files or pin both URLs to the same publishe
 Or vendor it:
 
 ```sh
-curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.1.0/tachyons.css
-curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.1.0/app.css
+curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.css
+curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/app.css
 ```
 
 Run the documentation site locally:
@@ -84,7 +84,7 @@ Fourteen additions on top of Tachyons v4.13.0.
 | 11 | Object-fit                 | `.object-cover` / `.object-contain` (+ responsive) — the `<img>` counterpart to `.cover`/`.contain`; pair with `.aspect-ratio--*` to crop without distortion. |
 | 12 | Cascade layers             | Ships as `@layer reset, tachyons, app, debug` — optional `app.css` sits above utilities, debug stays above app, and your own unlayered CSS beats any layered rule. Put your own element resets in `@layer reset` so utilities still win. |
 | 13 | Min-width/-height 0        | `.min-w-0` / `.min-h-0` (+ responsive) let a flex or grid item shrink below its content — fixes blown-out `1fr` columns and lets a child `.truncate`. |
-| 14 | Container queries           | Responsive `-ns`/`-m`/`-l` variants query the page by default; use `.root` for component-local behavior. |
+| 14 | Container queries           | Responsive `-ns`/`-m`/`-l`/`-xl` variants use `rem` range queries (`30`/`48`/`64`/`80rem`); `.root` scopes them to a component. |
 
 Also: `.lh-headline` (tight leading for display type), `.tnum` (tabular figures), and variable-driven `.debug*` / `.debug-grid*` helpers.
 
@@ -153,6 +153,11 @@ Accent and state colours expose seven utilities: `.color`, `.bg-color`, `.b--col
 ## § 04 — Changelog
 
 Release notes, newest first.
+
+### Unreleased
+
+- Modernize responsive container queries in `tachyons.css` to open-ended range syntax with `rem` units (`@container (width >= 30rem / 48rem / 64rem)`) so local font sizes on `.root` components no longer shift breakpoints.
+- Add an `-xl` responsive breakpoint (`@container (width >= 80rem)`, 1280px) across all responsive utility families.
 
 <!-- CHANGELOG:INSERT -->
 ### v4.1.0 — 2026-12-24

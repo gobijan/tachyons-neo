@@ -82,17 +82,29 @@ end
 
 # Every existing responsive utility must agree with its base and other query steps.
 base = Hash.new { |h, k| h[k] = [] }
-variants = %w[ns m l].to_h { |suffix| [suffix, Hash.new { |h, k| h[k] = [] }] }
-queries = { "ns" => "@container (min-width: 30em)", "m" => "@container (min-width: 48em)", "l" => "@container (min-width: 64em)" }
+variants = %w[ns m l xl].to_h { |suffix| [suffix, Hash.new { |h, k| h[k] = [] }] }
+queries = {
+  "ns" => "@container (width >= 30rem)",
+  "m" => "@container (width >= 48rem)",
+  "l" => "@container (width >= 64rem)",
+  "xl" => "@container (width >= 80rem)"
+}
+container_order = []
 core_rules.each do |selector, declarations, context|
   next unless selector.match?(/\A\.[\w-]+\z/)
   if (query = context.find { |a| a.start_with?("@container ") })
-    suffix = selector[/-(ns|m|l)\z/, 1]
+    container_order << query unless container_order.last == query
+    suffix = selector[/-(ns|m|l|xl)\z/, 1]
     check.call(suffix && query == queries[suffix], "Wrong responsive query: #{selector}")
-    variants[suffix][selector.sub(/-(ns|m|l)\z/, "")].concat(declarations) if suffix
+    variants[suffix][selector.sub(/-(ns|m|l|xl)\z/, "")].concat(declarations) if suffix
   elsif context.all? { |a| a.start_with?("@layer ") }
     base[selector].concat(declarations)
   end
+end
+check.call(container_order == queries.values, "Responsive query blocks out of order: #{container_order.inspect}")
+%w[docs/responsive.md llms.txt].each do |path|
+  text = File.read(path)
+  queries.each_value { |q| check.call(text.include?(q), "#{path}: missing responsive query #{q}") }
 end
 variants.each do |suffix, utilities|
   check.call(utilities.keys.to_set == variants.fetch("ns").keys.to_set, "Responsive inventory differs: -#{suffix}")
@@ -137,7 +149,9 @@ sources.each do |path|
     end
   end
   # Tables can promise classes even when there is no runnable HTML example.
-  source.scan(/`\.?([a-zA-Z][\w-]*-(?:ns|m|l))`/).flatten.each do |name|
+  # Ignore the Tailwind source column in llms.txt's comparison table.
+  scan_source = path == "llms.txt" ? source.sub(/^## Tailwind.*?(?=^## |\z)/m) { |section| section.gsub(/^\|[^|]+\|/, "| |") } : source
+  scan_source.scan(/`\.?([a-zA-Z][\w-]*-(?:ns|m|l|xl))`/).flatten.each do |name|
     check.call(known.include?(name), "#{path}: unknown responsive class #{name}")
   end
 end

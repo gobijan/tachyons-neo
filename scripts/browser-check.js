@@ -21,7 +21,8 @@ async (page) => {
     "/demos/shell.html", "/demos/table.html", "/demos/current-state.html", "/demos/ui-wip.html"
   ];
 
-  for (const width of [390, 1280]) {
+  const viewportWidths = [390, 1100, 1280, 1440];
+  for (const width of viewportWidths) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of paths) {
       const response = await visit(path);
@@ -170,27 +171,53 @@ async (page) => {
   const layout = await page.evaluate(() => {
     const fixture = document.createElement("div");
     fixture.className = "root";
-    fixture.innerHTML = '<div class="pa1 pa3-ns pa4-m pa5-l"></div><div class="grid-lanes gtc2"></div>';
+    fixture.innerHTML = '<div class="pa1 pa3-ns pa4-m pa5-l pa6-xl"></div><div class="grid-lanes gtc2"></div>';
     document.body.append(fixture);
+    const widths = [479, 480, 767, 768, 1023, 1024, 1279, 1280];
     const padding = {};
-    for (const width of [479, 480, 767, 768, 1023, 1024]) {
+    for (const width of widths) {
       fixture.style.width = width + "px";
       padding[width] = getComputedStyle(fixture.firstElementChild).padding;
     }
+    // rem queries stay anchored to root font-size even when .root carries a local size class.
+    fixture.className = "root f6";
+    const scaledPadding = {};
+    for (const width of widths) {
+      fixture.style.width = width + "px";
+      scaledPadding[width] = getComputedStyle(fixture.firstElementChild).padding;
+    }
+    fixture.className = "root";
     const grid = getComputedStyle(fixture.lastElementChild).display;
     const lanesSupported = CSS.supports("display", "grid-lanes");
     const pre = {};
-    for (const name of ["pre", "pre-ns", "pre-m", "pre-l"]) {
+    for (const name of ["pre", "pre-ns", "pre-m", "pre-l", "pre-xl"]) {
       fixture.firstElementChild.className = name;
       const style = getComputedStyle(fixture.firstElementChild);
       pre[name] = [style.whiteSpace, style.overflowX, style.overflowY];
     }
     fixture.remove();
-    return { padding, grid, lanesSupported, pre };
+    return { padding, scaledPadding, grid, lanesSupported, pre };
   });
-  for (const [width, expected] of Object.entries({479:"4px",480:"16px",767:"16px",768:"32px",1023:"32px",1024:"64px"})) {
+  const expectedPadding = {479:"4px",480:"16px",767:"16px",768:"32px",1023:"32px",1024:"64px",1279:"64px",1280:"128px"};
+  for (const [width, expected] of Object.entries(expectedPadding)) {
     assert(layout.padding[width] === expected, `Container padding at ${width}px: ${layout.padding[width]}`);
+    assert(layout.scaledPadding[width] === expected, `Scaled .root f6 padding at ${width}px: ${layout.scaledPadding[width]}`);
   }
+  // Verify html acts as the default page-level query container at -l (1100px) and -xl (1440px).
+  const pageContainer = {};
+  for (const width of [1100, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    pageContainer[width] = await page.evaluate(() => {
+      const probe = document.createElement("div");
+      probe.className = "pa1 pa5-l pa6-xl";
+      document.body.append(probe);
+      const pad = getComputedStyle(probe).padding;
+      probe.remove();
+      return pad;
+    });
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  assert(pageContainer[1100] === "64px" && pageContainer[1440] === "128px", `Page-level html container mismatch: ${JSON.stringify(pageContainer)}`);
   assert(layout.grid === (layout.lanesSupported ? "grid-lanes" : "grid"), "Grid lanes must have a regular-grid fallback");
   for (const [name, values] of Object.entries(layout.pre)) {
     assert(JSON.stringify(values) === JSON.stringify(["pre", "scroll", "scroll"]), `${name}: inconsistent whitespace/overflow`);
@@ -481,5 +508,5 @@ async (page) => {
     await page.unroute("**/app.css");
     await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
   }
-  return { pages: paths.length, widths: [390, 1280], themes: "passed", containers: "passed", motion: "passed", interactions: "passed", contrastFallback: "passed", focusContrast: "passed" };
+  return { pages: paths.length, widths: viewportWidths, themes: "passed", containers: "passed", motion: "passed", interactions: "passed", contrastFallback: "passed", focusContrast: "passed" };
 }
