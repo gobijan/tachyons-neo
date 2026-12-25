@@ -3,7 +3,7 @@
 :root {
   color-scheme: light dark;
 
-  /* Theme seeds (override on :root or a [data-theme] subtree) */
+  /* Theme seeds (override *-light/*-dark on :root, or override --accent/--ink/etc. on :root or a [data-theme] subtree) */
   --accent-light: oklch(0.54 0.21 258);
   --accent-dark: oklch(0.66 0.19 258);
   --surface-base-light: #fff;

@@ -36,7 +36,6 @@ fi
 
 latest="$(git tag -l 'v*' | ruby -e 'puts STDIN.each_line.map(&:strip).grep(/\Av\d+\.\d+\.\d+\z/).max_by { |v| v.delete_prefix("v").split(".").map(&:to_i) }')"
 latest="${latest:-v0.0.0}"
-version_pattern='v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?'
 
 if [[ "$arg" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
   new="$arg"
@@ -200,14 +199,11 @@ npm run build
 
 # Update the pinned CDN examples in README.md. Leaves floating-major and
 # unpinned forms alone. Development @main refs become release pins as well.
-sed -i.bak -E \
-  -e "s~tachyons-neo@(${version_pattern}|main)/neo(\.min)?\.css~tachyons-neo@${new}/neo\2.css~g" \
-  README.md
-rm -f README.md.bak
-
 ruby - "$new" <<'RUBY'
 path = "README.md"
 text = File.read(path)
+text.gsub!(%r{tachyons-neo@(?:v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?|main)/neo(\.min)?\.css},
+  "tachyons-neo@#{ARGV.fetch(0)}/neo\\1.css")
 text.sub!(/<!-- RELEASE:STATUS -->.*?<!-- \/RELEASE:STATUS -->/m,
   "<!-- RELEASE:STATUS -->\n**Released documentation: #{ARGV.fetch(0)}.** The downloads below match this release.\n<!-- /RELEASE:STATUS -->")
 text.sub!(/### Unreleased\n.*?(?=<!-- CHANGELOG:INSERT -->)/m, "")

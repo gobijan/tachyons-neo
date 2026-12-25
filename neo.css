@@ -3664,12 +3664,12 @@
     display: block;
   }
 
-  .nested-links a {
+  :where(.nested-links a) {
     color: var(--link, var(--accent, var(--blue-5)));
     transition: color var(--duration-fast, .15s) var(--ease-in-out, ease);
   }
 
-  .nested-links a:hover, .nested-links a:focus-visible {
+  :where(.nested-links a:is(:hover, :focus-visible)) {
     color: var(--link-hover, oklch(from var(--link, var(--accent, var(--blue-5))) calc(l * .85) c h));
   }
 

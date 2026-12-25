@@ -16,7 +16,7 @@ Tachyons Neo v5 ships as four explicit cascade layers (low to high priority):
 
 - Unlayered project CSS always wins over any utility or reset rule without `!important`.
 - Put project-level element resets inside `@layer reset { ... }` so utilities can still override them.
-- All design tokens (13 scale groups + 26 native OKLCH color families + tints/shades + light/dark semantic theme tokens) live on `:root` inside `@layer tokens`; redefining any token in unlayered `:root` overrides it everywhere.
+- All design tokens (13 scale groups + 26 native OKLCH color families + tints/shades + light/dark semantic theme tokens) live inside `@layer tokens`; redefining any scale, palette, or theme seed token in unlayered `:root` overrides it everywhere. Derived semantic tokens (`--text-*`, `--surface-1..4`, `--border-*`, `--on-*`, `--*-subtle`) re-evaluate on `[data-theme]` subtrees so scoped seeds propagate; target `:root, [data-theme]` to override a derived token globally.
 - Semantic UI utilities and OKLCH palette utilities share `@layer utilities`, so they compose freely (`bg-surface-1 hover-bg-gray-10` and `bg-blue-10 hover-bg-surface-2` both work).
 - Never invent Tailwind classes (`p-4`, `gap-3`, `text-sm`, `rounded-lg`, `md:flex`). Use only the classes below, and write normal project CSS using `var(--...)` tokens for complex selectors, states, or custom layouts.
 

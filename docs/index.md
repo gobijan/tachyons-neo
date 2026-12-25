@@ -74,6 +74,8 @@ v5 is a clean major harmonization combining modular `@responsive` generation, na
 
 **Watch for colliding names:** Several v4 classes still exist in v5 with different values (`pt3`, `mb4`, `g3`, `f6`, `w4`, `br2`, `bw1`). Update them in a single pass rather than sequential search-and-replace.
 
+**Coming from v4 core-only (`tachyons.css` without `app.css`):** Because semantic theming and native form defaults are now built into `neo.min.css`, pages follow `prefers-color-scheme` automatically (dark body canvas + light text in dark OS mode) and native form elements receive minimalist `@layer reset` defaults. Add `data-theme="light"` on `<html>` to lock a light canvas, and override form borders or padding with utilities (`bn p0`, `button-reset`) or unlayered project CSS.
+
 ## Previous Release Notes
 
 ### Upgrading to v4.2

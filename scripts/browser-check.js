@@ -254,7 +254,8 @@ async (page) => {
   assert(contracts.shadow && contracts.shadow !== "none" && !contracts.shadow.includes("0, 0, 0"), `OKLCH --shadow-color failed: ${JSON.stringify(contracts)}`);
   assert(contracts.scopedSubtle !== contracts.rootSubtle, `Scoped [data-theme] --accent-subtle did not derive: ${JSON.stringify(contracts)}`);
 
-  // Verify semantic and palette utilities share @layer utilities and compose on hover in both directions.
+  // Verify semantic and palette utilities share @layer utilities and compose on hover in both directions,
+  // and that .nested-links does not override utility color classes like .on-accent at rest or on hover.
   await page.evaluate(() => {
     const box = document.createElement("div");
     box.id = "c-hover-probe";
@@ -262,18 +263,30 @@ async (page) => {
     box.innerHTML = `
       <button type="button" id="c-h1" class="button-reset bg-surface-1 hover-bg-gray-10 p3">A</button>
       <button type="button" id="c-h2" class="button-reset bg-blue-10 hover-bg-surface-2 p3">B</button>
+      <div class="nested-links"><a id="c-nested-btn" href="#" class="bg-accent on-accent p3">C</a></div>
     `;
     document.body.append(box);
   });
   try {
     const h1Rest = await page.locator("#c-h1").evaluate((e) => getComputedStyle(e).backgroundColor);
     const h2Rest = await page.locator("#c-h2").evaluate((e) => getComputedStyle(e).backgroundColor);
+    const nestedRest = await page.locator("#c-nested-btn").evaluate((e) => {
+      const s = getComputedStyle(e);
+      return { color: s.color, bg: s.backgroundColor };
+    });
     await page.locator("#c-h1").hover();
     const h1Hover = await page.locator("#c-h1").evaluate((e) => getComputedStyle(e).backgroundColor);
     await page.locator("#c-h2").hover();
     const h2Hover = await page.locator("#c-h2").evaluate((e) => getComputedStyle(e).backgroundColor);
+    await page.locator("#c-nested-btn").hover();
+    const nestedHover = await page.locator("#c-nested-btn").evaluate((e) => {
+      e.getAnimations().forEach((a) => a.finish());
+      const s = getComputedStyle(e);
+      return { color: s.color, bg: s.backgroundColor };
+    });
     assert(h1Hover !== h1Rest, `Semantic base + palette hover failed: ${JSON.stringify({ h1Rest, h1Hover })}`);
     assert(h2Hover !== h2Rest, `Palette base + semantic hover failed: ${JSON.stringify({ h2Rest, h2Hover })}`);
+    assert(nestedRest.color !== nestedRest.bg && nestedHover.color === nestedRest.color, `.nested-links must not override .on-accent: ${JSON.stringify({ nestedRest, nestedHover })}`);
   } finally {
     await page.evaluate(() => document.getElementById("c-hover-probe")?.remove());
   }

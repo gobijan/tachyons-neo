@@ -86,7 +86,7 @@ The set is deliberately small. Write project CSS for other state styles. The [cu
 <div id="menu" popover class="anchor-bottom-start fade-y p3 bg-surface-base ba b--border-1 br3 shadow-4">…</div>
 ```
 
-These classes sit after base spacing utilities in `@layer utilities`, so margin utilities like `m0` or `mt4` do not move the popover. Use `--anchor-gap`:
+These classes sit after base spacing utilities in `@layer utilities`, so base margin utilities like `m0` or `mt4` do not move the popover (responsive margin utilities like `mt4-m` come later in `@layer utilities`). Use `--anchor-gap`:
 
 ```html
 <div id="menu" popover class="anchor-bottom-end fade-y" style="--anchor-gap: var(--spacing-2)">…</div>
@@ -167,7 +167,7 @@ Or split the seed by theme:
 
 Where supported, [`contrast-color()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color) derives black or white foregrounds from the selected seed. Older browsers keep explicit foreground defaults for the shipped palette. The layer still requires `light-dark()` and `color-mix()`.
 
-When changing a seed, also provide its matching `--on-*` foreground for browsers without `contrast-color()`:
+When changing a seed, also provide its matching `--on-*` foreground for browsers without `contrast-color()`. Because derived semantic tokens (`--text-*`, `--surface-1..4`, `--border-*`, `--on-*`, `--*-subtle`) re-evaluate on `[data-theme]` subtrees so scoped seeds propagate, target `:root, [data-theme]` when overriding a derived token globally:
 
 ```css
 :root {
@@ -175,7 +175,8 @@ When changing a seed, also provide its matching `--on-*` foreground for browsers
 }
 
 @supports not (color: contrast-color(white)) {
-  :root {
+  :root,
+  [data-theme] {
     --on-accent: white;
   }
 }

@@ -102,6 +102,8 @@ test('shipped bundle preserves cross-module cascade contracts and OKLCH shadows'
   assert.ok(pos('.ba') >= 0 && pos('.ba') < pos('.bw2'), '.bw* must override .ba')
   assert.match(shadowBorder1, /^inset 0 0 0 var\(--shadow-border-width\) oklch\(from var\(--shadow-color\)/)
   assert.match(shadow1, /oklch\(from var\(--shadow-color\)/)
+  assert.match(css, /:where\(\.nested-links a\)/, '.nested-links a must have zero specificity so color utilities like .on-accent win')
+  assert.doesNotMatch(css, /(^|[,\s}])\.nested-links\s+a\b/, 'unwrapped .nested-links a must not beat single-class utilities')
 })
 
 test('invalid responsive definitions and missing imports fail the build', t => {

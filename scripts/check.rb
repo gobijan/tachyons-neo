@@ -192,7 +192,8 @@ banner = "v#{version}#{ref == 'main' ? '+dev' : ''}"
 check.call(core.lines.first.include?("TACHYONS NEO #{banner} |"), "CSS version banner must be #{banner}")
 check.call(File.read("neo.min.css").lines.first.include?("TACHYONS NEO #{banner} |"), "Minified CSS version banner must be #{banner}")
 check.call(YAML.load_file("_data/releases.yml").first.fetch("version") == "v#{version}", "Site version differs from latest changelog entry")
-check.call(readme.scan(%r{tachyons-neo@([^/]+)/neo(?:\.min)?\.css}).flatten.uniq == [ref], "README downloads must match cdn_ref #{ref}")
+readme_downloads = readme.scan(%r{tachyons-neo@([^/]+)/(neo(?:\.min)?\.css)})
+check.call(readme_downloads.any? && readme_downloads.map(&:first).uniq == [ref] && readme_downloads.map(&:last).uniq == ["neo.min.css"], "README downloads must point to neo.min.css at #{ref}")
 status = readme[/<!-- RELEASE:STATUS -->(.*?)<!-- \/RELEASE:STATUS -->/m, 1].to_s
 check.call(ref == "main" ? status.include?("Development documentation: main") : status.include?("Released documentation: v#{version}"), "README release status differs from site")
 %w[index.html docs/index.md].each do |path|
