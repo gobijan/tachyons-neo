@@ -5,7 +5,7 @@ A small, composable CSS toolkit. Container-query-first responsive layout, 26 nat
 **Docs:** [tachyonsneo.com](https://tachyonsneo.com/) · **Upstream:** [tachyons.io](http://tachyons.io) · **License:** MIT
 
 <!-- RELEASE:STATUS -->
-**Development documentation: main.** Preparing v5 on `main`; the latest published release is v4.2.0. Pin to a release tag in production.
+**Development documentation: main.** Preparing v5 (prerelease / next major); the latest published v4 release is v4.2.0. Pin to a release tag in production.
 <!-- /RELEASE:STATUS -->
 
 ---
@@ -45,7 +45,7 @@ curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/app.css
 
 ### Contributors & Custom Builds
 
-Core bundles (`tachyons.css` and `tachyons.min.css`, ~28.5 KB gzip / ~12.1 KB brotli) are built from modular `src/` files and `src/palette.json` using Culori, Lightning CSS, and a tiny `@responsive` PostCSS pass (Node 22+):
+Core bundles (`tachyons.css` and `tachyons.min.css`, ~28.6 KB gzip / ~12.1 KB brotli) are built from modular `src/` files and `src/palette.json` using Culori, Lightning CSS, and a tiny `@responsive` PostCSS pass (Node 22+):
 
 ```sh
 npm ci
@@ -75,7 +75,7 @@ npx --yes --package @playwright/cli@0.1.20 playwright-cli -s=neo-check close
 | 04 | 10-step `rem` spacing | `p`/`px`/`py`, `m`/`mx`/`my`, negative margins with `0`-resets, and `g`/`gc`/`gr` gaps all mapped to `--spacing-0`..`--spacing-9`. |
 | 05 | Ascending `rem` type | `f1` (`0.75rem`) → `f12` (`16rem`), zero-webfont system stacks, `45`/`66`/`80ch` measures, `lh-headline`, `tnum`, `stroke`, and `sideways-lr`. |
 | 06 | OKLCH/P3 palette | **26 native OKLCH color families** (WCAG 4.5:1 tested in sRGB & P3) in `@layer tokens`, 12 curated utility families in core, plus `tint-*`/`shade-*` alphas. |
-| 07 | Local token hooks | `--shadow-color`, `--shadow-opacity`, `--border-color`, `--border-width`, `--border-radius`, and `--size` resolve locally on the element. |
+| 07 | OKLCH shadows & hooks | `--shadow-color` accepts any CSS color via OKLCH relative color syntax; `--shadow-opacity`, `--border-color`, `--border-width`, `--border-radius`, and `--size` support both inherited and local overrides. |
 | 08 | Modern resets & a11y | `.button-reset` / `.input-reset` in `@layer reset`, `clip-path` `.clip`, `min-w-0`/`min-h-0`, `dvh-*`, `object-cover`/`object-contain`, reduced-motion duration tokens. |
 | 09 | Semantic `app.css` | Optional light/dark product UI layer with `light-dark()`, `color-mix()`, `contrast-color()`, `current-*` ARIA states, anchored popovers, fading dialogs, and minimalist native form controls. |
 
@@ -130,10 +130,10 @@ Release notes, newest first.
 
 ### Unreleased
 
-- v5 architecture overhaul: move core CSS to modular `src/` sources compiled with Culori, Lightning CSS, and a single-source `@responsive` pass, shipping both `tachyons.css` and `tachyons.min.css` (28.5 KB gzip / 12.1 KB brotli) with zero build step for consumers.
-- Adopt modern `rem` scales: ascending type (`f1`–`f12`), 10-step spacing (`p`/`px`/`py`, `m`/`mx`/`my`, negative margins with `0`-resets, `g`/`gc`/`gr`), 12-column CSS Grid with `cols-min-*` and `subgrid`, `-s`/`-m`/`-l`/`-xl` open-ended `rem` container queries, and local shadow/border token hooks.
+- v5 architecture overhaul: move core CSS to modular `src/` sources compiled with Culori, Lightning CSS, and a single-source `@responsive` pass, shipping both `tachyons.css` and `tachyons.min.css` (28.6 KB gzip / 12.1 KB brotli) with zero build step for consumers.
+- Adopt modern `rem` scales: ascending type (`f1`–`f12`), 10-step spacing (`p`/`px`/`py`, `m`/`mx`/`my`, negative margins with `0`-resets, `g`/`gc`/`gr`, fixed `all → axis → side` cascade), 12-column CSS Grid with `cols-min-*` and `subgrid`, `-s`/`-m`/`-l`/`-xl` open-ended `rem` container queries, and OKLCH relative-color shadows (`--shadow-color` accepts any CSS color).
 - Replace the 2016 hex palette with 26 native OKLCH/P3 color families (WCAG 4.5:1 verified in sRGB and P3) in `@layer tokens`, with 12 curated utility families and combined `:hover`/`:focus-visible` states in core.
-- Harmonize `app.css` with `@layer reset, tokens, utilities, app, debug;` and v5 tokens, and migrate all docs, demos, tests, and `llms.txt`.
+- Harmonize `app.css` with `@layer reset, tokens, utilities, app, debug;`, calibrated 4.5:1+ state/accent contrasts, `:where()` reset specificity so form typography defaults apply cleanly, scoped `[data-theme]` token derivation, and fixed reduced-motion specificity.
 
 <!-- CHANGELOG:INSERT -->
 ### v4.2.0 — 2026-12-24

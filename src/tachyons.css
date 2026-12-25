@@ -42,6 +42,8 @@
 @import './_font-style.css' layer(utilities);
 @import './_line-height.css' layer(utilities);
 @import './_letter-spacing.css' layer(utilities);
+@import './_lists.css' layer(utilities);
+@import './_links.css' layer(utilities);
 @import './_text-align.css' layer(utilities);
 @import './_text-transform.css' layer(utilities);
 @import './_text-decoration.css' layer(utilities);
@@ -49,8 +51,6 @@
 @import './_white-space.css' layer(utilities);
 @import './_word-break.css' layer(utilities);
 @import './_vertical-align.css' layer(utilities);
-@import './_lists.css' layer(utilities);
-@import './_links.css' layer(utilities);
 @import './_tables.css' layer(utilities);
 @import './_nested.css' layer(utilities);
 

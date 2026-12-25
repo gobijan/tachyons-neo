@@ -13,7 +13,7 @@ Load `app.css` after `tachyons.min.css` (or `tachyons.css`).
 <link rel="stylesheet" href="/app.css">
 ```
 
-It sits in `@layer app`, above core utilities and below debug helpers.
+It places tokens in `@layer tokens` and utilities in `@layer app`, above core utilities and below debug helpers. Because `@layer app` outranks `@layer utilities`, pair semantic app surfaces (`bg-surface-1`) with app hover helpers (`hover-bg-surface-2`) rather than core palette hover helpers (`hover-bg-gray-10`).
 
 ## Themes
 
@@ -122,12 +122,12 @@ See the [modal demo]({{ '/demos/modal.html' | relative_url }}).
 
 | Seed | Light default | Dark default |
 | --- | --- | --- |
-| `--accent-*` | `oklch(0.54 0.21 258)` | `oklch(0.56 0.21 258)` |
+| `--accent-*` | `oklch(0.54 0.21 258)` | `oklch(0.66 0.19 258)` |
 | `--surface-base-*` | `#fff` | `oklch(0.14 0 none)` |
 | `--ink-*` | `oklch(0.16 0 none)` | `oklch(0.96 0 none)` |
 | `--danger-*` | `oklch(0.55 0.21 25)` | `oklch(0.68 0.18 23)` |
-| `--success-*` | `oklch(0.52 0.15 152)` | `oklch(0.72 0.15 154)` |
-| `--warning-*` | `oklch(0.68 0.16 70)` | `oklch(0.79 0.15 80)` |
+| `--success-*` | `oklch(0.50 0.15 152)` | `oklch(0.72 0.15 154)` |
+| `--warning-*` | `oklch(0.53 0.145 62)` | `oklch(0.79 0.15 80)` |
 | `--info-*` | `oklch(0.54 0.19 256)` | `oklch(0.68 0.17 252)` |
 
 ## Accent Overrides
@@ -188,7 +188,7 @@ Check text and focus contrast on the actual surface. `text-2` and `text-3` meet 
 
 `app.css` styles native form controls directly inside `@layer reset`: text inputs, `textarea`, `select` (with a crisp custom chevron), `checkbox`, `checkbox[switch]`, `radio`, `range`, `file`, `color`, `[aria-invalid="true"]`, `[readonly]`, `:disabled`, and buttons (`button:not(.button-reset)`, with monochrome primary styling on `type="submit"`).
 
-Because these defaults live in `@layer reset`, plain semantic HTML looks polished immediately — and any utility (`w-100`, `bg-accent on-accent`, `br-pill`, `p4`, `bn`) or `.button-reset` overrides them cleanly without specificity hacks.
+Because these defaults live in `@layer reset`, plain semantic HTML looks polished immediately — and any utility (`w-100`, `bg-accent on-accent`, `br-pill`, `p4`, `bn`) or `.button-reset` overrides them cleanly without specificity hacks. When overriding horizontal padding on a `<select>`, keep right room for the chevron (e.g. `px4 pr6`).
 
 Two radius tokens control form roundness globally without altering `.br*`:
 
@@ -230,3 +230,7 @@ Two radius tokens control form roundness globally without altering `.br*`:
 ## Forced Colors
 
 In forced-colors mode, such as Windows contrast themes, text controls and `focus-ring-box` keep a visible focus outline. Checkboxes, radios, and switches fall back to native rendering so their checked state stays visible.
+
+## Migrating From v2.0.1
+
+After v2.0.1, `action` utilities and `--action-*` seeds were renamed to `accent` / `--accent-*`, built-in `brand` helpers were removed, and surface/text/border ramps were derived from shared `--surface-base`, `--ink`, and `--accent` seeds.

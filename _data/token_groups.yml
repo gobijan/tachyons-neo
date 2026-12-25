@@ -92,8 +92,7 @@
     - ["--border-width-5", "16px"]
 - name: Shadow primitives
   tokens:
-    - ["--shadow-color", "0 0 0"]
-    - ["--shadow-color-light", "255 255 255"]
+    - ["--shadow-color", "var(--black)"]
     - ["--shadow-opacity", "0.25"]
     - ["--shadow-border-width", "1px"]
 - name: Opacity

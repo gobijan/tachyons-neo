@@ -129,10 +129,10 @@ Use percentages for fluid layout, `--size-*` steps for fixed elements (`w6` = `1
 | Border width | `bw`, `bw0` through `bw5` (`0`, `1px`, `2px`, `4px`, `8px`, `16px`), `bt-0`, `br-0`, `bb-0`, `bl-0` |
 | Border style | `b--solid`, `b--dotted`, `b--dashed`, `b--none` |
 | Outlines | `outline`, `outline-transparent`, `outline-0` |
-| Radius | `br0` through `br11` (`0`..`4rem`, `9999px`), `br-pill`, `br-100`, `br-primary`, `br--top`, `br--right`, `br--bottom`, `br--left` |
+| Radius | `br0` through `br10` (`0`..`4rem`), `br-pill`, `br-100`, `br-primary`, `br--top`, `br--right`, `br--bottom`, `br--left` |
 | Shadow | `shadow`, `shadow-1` through `shadow-8`, `shadow-hover`, `shadow-border-1` through `shadow-border-3` |
 
-Shadows resolve `--shadow-color` (RGB triplet) and `--shadow-opacity` locally on the element, so subtree overrides work without redefining the full shadow.
+Shadows use OKLCH relative color syntax (`oklch(from var(--shadow-color) l c h / ...)`), so `--shadow-color` accepts any CSS color (such as `var(--blue-5)` or `oklch(...)`) on `:root`, a subtree, or an individual element.
 
 ## Transforms, Opacity, and Z-Index
 

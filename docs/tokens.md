@@ -37,7 +37,7 @@ Tokens live in `@layer tokens`, and custom properties resolve everywhere. Redefi
 }
 ```
 
-Optional hook aliases (`--border-width`, `--border-radius`, `--border-color`, `--size`, `--shadow-1`..`--shadow-8`) resolve locally where utilities apply, so scoped overrides work cleanly without redeclaring dependent utilities.
+Optional hook aliases (`--border-width`, `--border-radius`, `--border-color`, `--size`, `--shadow-1`..`--shadow-8`) and shadow primitives (`--shadow-color`, `--shadow-opacity`) resolve on the element where the utility applies, so inherited subtree overrides and single-element overrides both work without redeclaring dependent utilities. `--shadow-color` accepts any CSS color (e.g. `var(--blue-5)`) via OKLCH relative color syntax.
 
 ## Cascade Layers
 

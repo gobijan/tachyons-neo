@@ -4,6 +4,8 @@ require "yaml"
 require "json"
 require "set"
 require "open3"
+require "zlib"
+require "stringio"
 
 Dir.chdir(File.expand_path("..", __dir__))
 errors = []
@@ -91,6 +93,18 @@ check.call(File.file?("tachyons.min.css"), "Missing minified bundle tachyons.min
 check.call(readme.include?("**#{palette_data.fetch('families').size} native OKLCH color families**"), "README OKLCH family count is stale")
 check.call(llms.include?("#{palette_data.fetch('families').size} native OKLCH color families"), "llms.txt OKLCH family count is stale")
 
+gzip_kb = ->(path) {
+  io = StringIO.new
+  Zlib::GzipWriter.wrap(io) { |w| w.write(File.read(path)) }
+  format("%.1f KB", io.string.bytesize / 1000.0)
+}
+core_kb = gzip_kb.call("tachyons.min.css")
+app_kb = gzip_kb.call("app.css")
+{ "README.md" => [core_kb, app_kb], "llms.txt" => [core_kb, app_kb], "index.html" => [core_kb, app_kb], "demos/card.html" => [core_kb] }.each do |path, sizes|
+  text = File.read(path)
+  sizes.each { |kb| check.call(text.include?(kb), "#{path}: payload figure missing or stale (expected #{kb})") }
+end
+
 # Every existing responsive utility must agree with its base and other query steps.
 base = Hash.new { |h, k| h[k] = [] }
 variants = %w[s m l xl].to_h { |suffix| [suffix, Hash.new { |h, k| h[k] = [] }] }
@@ -174,7 +188,8 @@ config = YAML.load_file("_config.yml")
 version = config.fetch("version")
 ref = config.fetch("cdn_ref")
 release = ARGV[1] if ARGV[0] == "--release"
-check.call(ARGV.empty? || (ARGV.length == 2 && release&.match?(/\Av\d+\.\d+\.\d+\z/)), "Usage: scripts/check.rb [--release vX.Y.Z]")
+semver_tag = /\Av\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?\z/
+check.call(ARGV.empty? || (ARGV.length == 2 && release&.match?(semver_tag)), "Usage: scripts/check.rb [--release vX.Y.Z[-prerelease]]")
 check.call(["main", "v#{version}"].include?(ref), "cdn_ref must be main or v#{version}")
 banner = "v#{version}#{ref == 'main' ? '+dev' : ''}"
 check.call(core.lines.first.include?("TACHYONS NEO #{banner} |"), "CSS version banner must be #{banner}")
@@ -187,13 +202,13 @@ check.call(ref == "main" ? status.include?("Development documentation: main") : 
   check.call(File.read(path).scan("@{{ site.cdn_ref }}").size >= 2, "#{path}: CDN links must use site.cdn_ref")
 end
 
-if release&.match?(/\Av\d+\.\d+\.\d+\z/)
+if release&.match?(semver_tag)
   tags, tag_status = Open3.capture2("git", "tag", "--list", "v*")
   latest = tags.lines.map(&:strip).grep(/\Av\d+\.\d+\.\d+\z/).max_by { |tag| tag.delete_prefix("v").split(".").map(&:to_i) }
   check.call(tag_status.success? && latest, "Release check needs fetched version tags")
   if latest
     previous = latest.delete_prefix("v").split(".").map(&:to_i)
-    proposed = release.delete_prefix("v").split(".").map(&:to_i)
+    proposed = release.delete_prefix("v").split("-", 2).first.split(".").map(&:to_i)
     check.call((proposed <=> previous) == 1, "Release #{release} must be newer than #{latest}")
     old_css = %w[tachyons.css app.css].map do |path|
       text, result = Open3.capture2("git", "show", "#{latest}:#{path}")

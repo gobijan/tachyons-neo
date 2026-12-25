@@ -275,7 +275,7 @@ description: Functional CSS without a build step. One stylesheet with container 
                 <div class="bt b--border-1 py4">
                   <pre id="home-tokens-code" class="m0 p4 br3 bg-surface-1 ba b--border-1 code f1 lh-copy overflow-x-auto text-1"><code>:root {
   --accent-light: oklch(0.54 0.21 258);
-  --accent-dark: oklch(0.56 0.21 258);
+  --accent-dark: oklch(0.66 0.19 258);
   --spacing-4: 1rem;
 }</code></pre>
                 </div>
@@ -359,7 +359,7 @@ description: Functional CSS without a build step. One stylesheet with container 
         </div>
         <div class="home-spec-row">
           <dt class="fw6 text-1">Payload</dt>
-          <dd class="m0 text-2 tnum">28.5 KB core (12.1 KB brotli) + 4.9 KB app · MIT</dd>
+          <dd class="m0 text-2 tnum">28.6 KB core (12.1 KB brotli) + 4.9 KB app · MIT</dd>
         </div>
       </dl>
     </div>
@@ -400,18 +400,18 @@ description: Functional CSS without a build step. One stylesheet with container 
     const applyBtn = document.getElementById("home-specimen-apply");
 
     const accents = {
-      default: ["oklch(0.54 0.21 258)", "oklch(0.56 0.21 258)", "#fff", "#fff"],
+      default: ["oklch(0.54 0.21 258)", "oklch(0.66 0.19 258)", "#fff", "#000"],
       ink: ["oklch(0.16 0 none)", "oklch(0.96 0 none)", "#fff", "#000"],
-      emerald: ["oklch(0.52 0.15 152)", "oklch(0.72 0.15 154)", "#fff", "#000"],
-      vermilion: ["oklch(0.57 0.21 28)", "oklch(0.70 0.18 26)", "#fff", "#000"],
+      emerald: ["oklch(0.50 0.15 152)", "oklch(0.72 0.15 154)", "#fff", "#000"],
+      vermilion: ["oklch(0.55 0.21 25)", "oklch(0.68 0.18 23)", "#fff", "#000"],
       violet: ["oklch(0.52 0.21 288)", "oklch(0.70 0.17 288)", "#fff", "#000"]
     };
     const spacingSteps = {
-      "2": { px: "4px", rem: "0.25rem", width: 8 },
-      "3": { px: "8px", rem: "0.5rem", width: 16 },
-      "4": { px: "16px", rem: "1rem", width: 32 },
-      "5": { px: "32px", rem: "2rem", width: 56 },
-      "6": { px: "64px", rem: "4rem", width: 88 }
+      "2": { px: "4px", rem: "0.25rem" },
+      "3": { px: "8px", rem: "0.5rem" },
+      "4": { px: "16px", rem: "1rem" },
+      "5": { px: "32px", rem: "2rem" },
+      "6": { px: "64px", rem: "4rem" }
     };
 
     const radiusPresets = {
@@ -548,7 +548,7 @@ description: Functional CSS without a build step. One stylesheet with container 
       range.value = val;
       rangeOut.textContent = spec.px;
       spacingToken.textContent = `--spacing-${val}`;
-      spacingBar.style.width = `${spec.width}px`;
+      spacingBar.style.width = `var(--spacing-${val})`;
       updateTokensCode();
     };
 

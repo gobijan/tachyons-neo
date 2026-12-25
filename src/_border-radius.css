@@ -11,7 +11,7 @@
   .br8 { border-radius: var(--border-radius-8); }
   .br9 { border-radius: var(--border-radius-9); }
   .br10 { border-radius: var(--border-radius-10); }
-  .br11, .br-pill { border-radius: var(--border-radius-pill); }
+  .br-pill { border-radius: var(--border-radius-pill); }
   .br-100 { border-radius: var(--border-radius-100); }
   .br--bottom { border-top-left-radius: 0; border-top-right-radius: 0; }
   .br--top { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }

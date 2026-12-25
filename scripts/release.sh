@@ -38,12 +38,12 @@ latest="$(git tag -l 'v*' | ruby -e 'puts STDIN.each_line.map(&:strip).grep(/\Av
 latest="${latest:-v0.0.0}"
 version_pattern='v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?'
 
-if [[ "$arg" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+if [[ "$arg" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
   new="$arg"
 else
   case "$arg" in
     patch|minor|major) ;;
-    *) echo "usage: $0 [patch|minor|major|vX.Y.Z]" >&2; exit 1 ;;
+    *) echo "usage: $0 [patch|minor|major|vX.Y.Z[-prerelease]]" >&2; exit 1 ;;
   esac
 
   IFS='.' read -r major minor patch <<< "${latest#v}"
@@ -67,11 +67,10 @@ bin/check --release "$new"
 
 date_iso="$(date +%Y-%m-%d)"
 
-# Diff of real changes since the previous tag, stripping version-banner noise.
+# Diff of real changes since the previous tag, using src/ rather than built bundles.
 diff_text=""
 if [[ "$latest" != "v0.0.0" ]]; then
-  diff_text="$(git diff "${latest}..HEAD" -- tachyons.css app.css index.html README.md _config.yml _data docs \
-    | grep -Ev "^[-+].*TACHYONS NEO ${version_pattern}" \
+  diff_text="$(git diff "${latest}..HEAD" -- src app.css index.html README.md _config.yml _data docs \
     | grep -Ev "^[-+]version: \"[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?\"" \
     || true)"
 fi
@@ -139,7 +138,7 @@ cleanup() {
   if (( rc != 0 )); then
     if [[ "$release_committed" == false ]]; then
       echo "error: release aborted before commit; reverting release metadata" >&2
-      git checkout -- tachyons.css tachyons.min.css _config.yml _data/releases.yml README.md 2>/dev/null || true
+      git checkout -- tachyons.css tachyons.min.css package.json package-lock.json _config.yml _data/releases.yml README.md 2>/dev/null || true
     else
       echo "error: release interrupted after commit; inspect the local tag and remote before retrying" >&2
     fi
@@ -196,6 +195,7 @@ rm -f _config.yml.bak
 sed -i.bak -E "s|^cdn_ref: .*|cdn_ref: \"${new}\"|" _config.yml
 rm -f _config.yml.bak
 
+npm version "$new_without_v" --no-git-tag-version --allow-same-version >/dev/null
 npm run build
 
 # Update the pinned CDN examples in README.md. Leaves floating-major and
@@ -219,10 +219,10 @@ RUBY
 bin/check --release "$new"
 git diff --check
 
-if git diff --quiet tachyons.css tachyons.min.css _config.yml _data/releases.yml README.md; then
+if git diff --quiet tachyons.css tachyons.min.css package.json package-lock.json _config.yml _data/releases.yml README.md; then
   echo "note: no file changes, skipping commit"
 else
-  git add tachyons.css tachyons.min.css _config.yml _data/releases.yml README.md
+  git add tachyons.css tachyons.min.css package.json package-lock.json _config.yml _data/releases.yml README.md
   git commit -m "Release ${new}"
   release_committed=true
 fi

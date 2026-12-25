@@ -77,6 +77,30 @@ test('shipped bundle preserves layer order reset < tokens < utilities < app < de
   assert.deepEqual(seen, ['reset', 'tokens', 'utilities', 'app', 'debug'])
 })
 
+test('shipped bundle preserves cross-module cascade contracts and OKLCH shadows', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'tachyons.css'), 'utf8')
+  const root = postcss.parse(css)
+  const order = []
+  let shadowBorder1 = ''
+  let shadow1 = ''
+  root.walkRules(rule => {
+    if (rule.parent?.name === 'container') return
+    for (const sel of rule.selectors) {
+      order.push(sel)
+      if (sel === '.shadow-border-1') rule.walkDecls('box-shadow', d => { shadowBorder1 = d.value })
+      if (sel === '.shadow-1') rule.walkDecls('box-shadow', d => { shadow1 = d.value })
+    }
+  })
+  const pos = sel => order.indexOf(sel)
+  assert.ok(pos('.p4') >= 0 && pos('.p4') < pos('.px4') && pos('.px4') < pos('.pl2'), 'padding cascade must be p -> px/py -> pt/pr/pb/pl')
+  assert.ok(pos('.m4') >= 0 && pos('.m4') < pos('.mx4') && pos('.mx4') < pos('.ml2'), 'margin cascade must be m -> mx/my -> mt/mr/mb/ml')
+  assert.ok(pos('.na4') >= 0 && pos('.na4') < pos('.nx4') && pos('.nx4') < pos('.nl2'), 'negative margin cascade must be na -> nx/ny -> nt/nr/nb/nl')
+  assert.ok(pos('.link') >= 0 && pos('.link') < pos('.underline'), '.underline must override .link')
+  assert.ok(pos('.ba') >= 0 && pos('.ba') < pos('.bw2'), '.bw* must override .ba')
+  assert.match(shadowBorder1, /^inset 0 0 0 var\(--shadow-border-width\) oklch\(from var\(--shadow-color\)/)
+  assert.match(shadow1, /oklch\(from var\(--shadow-color\)/)
+})
+
 test('invalid responsive definitions and missing imports fail the build', t => {
   const cases = [
     ['@responsive { .a { color: red } }', /layer\(utilities\)/],

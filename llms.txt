@@ -4,7 +4,7 @@
 
 - Docs: https://tachyonsneo.com/
 - Source: https://github.com/gobijan/tachyons-neo
-- Core stylesheet: `tachyons.min.css` (28.5 KB gzip / 12.1 KB brotli) or `tachyons.css` (zero build step for consumers)
+- Core stylesheet: `tachyons.min.css` (28.6 KB gzip / 12.1 KB brotli) or `tachyons.css` (zero build step for consumers)
 - Optional semantic app layer: `app.css` (4.9 KB gzip; load after `tachyons.min.css`)
 
 ## Mental Model & Cascade Layers
@@ -34,7 +34,7 @@ Responsive utilities use open-ended `rem` `@container` queries, not viewport med
 
 **Responsive-enabled families:** container-type (`container-inline|size|normal`), spacing (`p*`, `px*`, `py*`, `pt/pr/pb/pl*`, `m*`, `mx*`, `my*`, `mt/mr/mb/ml*`, `na*`, `nx*`, `ny*`, `nt/nr/nb/nl*`, `g*`, `gc*`, `gr*`, `center`, `*-auto`), display (`dn`, `di`, `db`, `dib`, `flex`, `inline-flex`, `grid`, `inline-grid`, `grid-lanes`, `inline-grid-lanes`), flex & alignment (incl. `justify-self-*`), grid (`cols-1`–`cols-12`, `cols-min-*`, `subgrid`, `cols-none`, `col-1`–`col-12`, `col-full`, `col-auto`, `start-1`–`12`, `end-1`–`13`, `row-1`–`6`, `row-auto`, `flow-*`), width/height/dvh/vh (`w0`–`w8`, `w-*`, `mw1`–`mw9`, `h0`–`h8`, `h-*`, `min-w-0`, `min-h-0`, `dvh-*`, `min-dvh-100`, `vh-*`), position & offsets (`static`..`sticky`, `top-*`..`left-*`, `inset-0`), overflow, aspect-ratio, object-fit, background position/size, outlines (`outline*`), borders/widths/styles/radii, shadows (`shadow`, `shadow-1`–`shadow-8`, `shadow-border-1`–`3`), opacity (`o0`–`o12`), rotate, typography (`f1`–`f12`, `lh-*`, `measure*`, `tl`/`tr`/`tc`/`tj`, `fw*`, `normal`, `b`, `i`, `fs-normal`, `ttu`..`ttn`, `tracked*`, `strike`/`underline`/`no-underline`, `tnum`, `truncate`, `indent`, `small-caps`, `ws-normal`, `nowrap`, `pre`, `word-*`, `v-*`, `sideways-lr`, `horizontal-tb`), visibility (`clip`).
 
-**Base-only (NO `-s`/`-m`/`-l`/`-xl` variants):** all color & hover utilities, `shadow-hover`, z-index, interaction helpers, debug helpers, and all `app.css` utilities.
+**Base-only (NO `-s`/`-m`/`-l`/`-xl` variants):** all color & hover utilities, `shadow-hover`, `z-*`, font families (`sans-serif`, `serif`, `code`), `stroke`, `list`, `list-inside`, `link`, `collapse`, `border-box`, `nested-*`, interaction helpers, debug helpers, and all `app.css` utilities.
 
 ## Core Utilities (`tachyons.min.css` / `tachyons.css`)
 
@@ -64,13 +64,13 @@ Responsive utilities use open-ended `rem` `@container` queries, not viewport med
 - Leading & measure: `lh-headline` (`.85`), `lh-solid` (`1`), `lh-title` (`1.25`), `lh-copy` (`1.5`), `measure-narrow` (`45ch`), `measure` (`66ch`), `measure-wide` (`80ch`)
 - Tracking, transform, alignment: `tracked`, `tracked-tight`, `tracked-mega`, `ttu`, `ttl`, `ttc`, `ttn`, `tl`, `tc`, `tr`, `tj`, `underline`, `no-underline`, `strike`, `underline-hover`
 - Whitespace & a11y: `truncate`, `nowrap`, `ws-normal`, `pre`, `word-normal|wrap|nowrap`, `clip` (visually hidden via `clip-path: inset(50%)`)
-- Lists & links: `list`, `list-inside`, `link`
+- Lists, links & nested copy: `list`, `list-inside`, `link`, `nested-copy-line-height`, `nested-headline-line-height`, `nested-list-reset`, `nested-copy-indent`, `nested-copy-separator`, `nested-img`, `nested-links` (uses `--link`, defaulting to `--accent` / `--blue-5`)
 
 ### Borders, Radius, Shadows, Colors, Effects, Resets
-- Borders: `ba`, `bt`, `br`, `bb`, `bl`, `bn`, `bw`, `bw0`–`bw5` (`0`, `1px`, `2px`, `4px`, `8px`, `16px`), `bt-0`, `br-0`, `bb-0`, `bl-0`, `b--solid`, `b--dashed`, `b--dotted`, `b--none`, `outline`, `outline-transparent`, `outline-0`
+- Borders: `ba`, `bt`, `br`, `bb`, `bl`, `bn`, `bw`, `bw0`–`bw5` (`0`, `1px`, `2px`, `4px`, `8px`, `16px`), `bt-0`, `br-0`, `bb-0`, `bl-0`, `b--solid`, `b--dashed`, `b--dotted`, `b--none`, `outline`, `outline-transparent`, `outline-0`, `border-box`
 - Border colors: `b--color` (hook for `--border-color`), `b--light`, `b--dark`, `b--black`, `b--white`, `b--shade-1`..`3`, `b--tint-1`..`3`, `b--transparent`, `b--current`
-- Radius: `br0`–`br10` (`0`, `.25`, `.375`, `.5`, `.75`, `1`, `1.25`, `1.5`, `2`, `3`, `4rem`), `br11` / `br-pill` (`9999px`), `br-100`, `br-primary`, `br--top|right|bottom|left`
-- Shadows & opacity: `shadow`, `shadow-1`–`shadow-8`, `shadow-hover`, `shadow-border-1`–`3` (customizable locally via `--shadow-color` RGB triplet & `--shadow-opacity`), `o0`–`o12` (`0`..`1`)
+- Radius: `br0`–`br10` (`0`, `.25`, `.375`, `.5`, `.75`, `1`, `1.25`, `1.5`, `2`, `3`, `4rem`), `br-pill` (`9999px`), `br-100`, `br-primary`, `br--top|right|bottom|left`
+- Shadows, opacity & rotate: `shadow`, `shadow-1`–`shadow-8`, `shadow-hover`, `shadow-border-1`–`3` (OKLCH relative color via `--shadow-color` any CSS color & `--shadow-opacity`), `o0`–`o12` (`0`..`1`), `rotate-45|90|135|180|225|270|315`
 - Z-index: `z-0`–`z-5`, `z-999`, `z-9999`, `z-max`
 - Resets & interaction: `button-reset` & `input-reset` (in `@layer reset`), `pointer`, `not-allowed`, `select-none`, `pe-none`, `pe-auto`, `resize-none`, `dim`, `active-dim`, `glow`, `grow-small`, `grow`, `grow-large`, `trans-all`, `trans-bg`, `trans-color`, `hide-child` + `child`, `blur`, `invert`
 - Native OKLCH Palette: All **26 native OKLCH color families** (`0` dark → `11` light; `0–5` pair with `white` >= 4.5:1, `6–11` with `black` >= 4.5:1) are available as `:root` tokens (`--gray-0..11`, `--slate-gray-*`, `--stone-*`, `--taupe-*`, `--mauve-*`, `--mist-*`, `--olive-*`, `--steel-*`, `--blue-*`, `--indigo-*`, `--violet-*`, `--purple-*`, `--magenta-*`, `--pink-*`, `--rose-*`, `--red-*`, `--red-orange-*`, `--orange-*`, `--gold-*`, `--yellow-*`, `--lime-*`, `--green-*`, `--emerald-*`, `--teal-*`, `--cyan-*`, `--sky-*`), plus `--tint-0..11`, `--shade-0..11`, `--black`, `--white`, `--transparent`. Twelve curated families (`gray`, `slate-gray`, `stone`, `red`, `orange`, `yellow`, `green`, `emerald`, `cyan`, `blue`, `violet`, `pink`) plus `tint-*`, `shade-*`, `black`, `white`, `transparent` ship with `name`, `bg-*`, `hover-*`, and `hover-bg-*` utilities (`hover-*` also matches `:focus-visible`).

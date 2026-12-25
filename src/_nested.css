@@ -37,11 +37,11 @@
 }
 
 .nested-links a {
-  color: var(--blue-5);
+  color: var(--link, var(--accent, var(--blue-5)));
   transition: color var(--duration-fast, 150ms) var(--ease-in-out, ease);
 }
 
 .nested-links a:hover,
 .nested-links a:focus-visible {
-  color: var(--blue-3);
+  color: var(--link-hover, oklch(from var(--link, var(--accent, var(--blue-5))) calc(l * 0.85) c h));
 }

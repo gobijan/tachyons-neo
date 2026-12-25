@@ -92,12 +92,16 @@ async (page) => {
         ratios[surface] = (Math.max(focus, background) + 0.05) / (Math.min(focus, background) + 0.05);
       }
       const subtleText = {};
+      const stateOnSubtle = {};
       probe.style.color = "var(--text-1)";
       const textLum = luminance(getComputedStyle(probe).color);
       for (const token of ["accent", "danger", "success", "warning", "info"]) {
         probe.style.backgroundColor = `var(--${token}-subtle)`;
         const background = luminance(getComputedStyle(probe).backgroundColor);
         subtleText[token] = (Math.max(textLum, background) + 0.05) / (Math.min(textLum, background) + 0.05);
+        probe.style.color = `var(--${token})`;
+        const stateLum = luminance(getComputedStyle(probe).color);
+        stateOnSubtle[token] = (Math.max(stateLum, background) + 0.05) / (Math.min(stateLum, background) + 0.05);
       }
       // Muted text is translucent, so composite it over each surface first.
       const mutedText = {};
@@ -117,7 +121,7 @@ async (page) => {
         mutedText[`${text} on surface-${surface}`] = (Math.max(...values) + 0.05) / (Math.min(...values) + 0.05);
       }
       probe.remove();
-      return { ratios, subtleText, mutedText };
+      return { ratios, subtleText, stateOnSubtle, mutedText };
     });
     for (const [surface, ratio] of Object.entries(ratios.ratios)) {
       assert(ratio >= 3, `Focus contrast on ${scheme} surface-${surface}: ${ratio.toFixed(2)}:1`);
@@ -127,6 +131,9 @@ async (page) => {
     }
     for (const [token, ratio] of Object.entries(ratios.subtleText)) {
       assert(ratio >= 4.5, `text-1 contrast on ${scheme} ${token}-subtle: ${ratio.toFixed(2)}:1`);
+    }
+    for (const [token, ratio] of Object.entries(ratios.stateOnSubtle)) {
+      assert(ratio >= 4.5, `${token} text contrast on ${scheme} ${token}-subtle: ${ratio.toFixed(2)}:1`);
     }
   }
   assert(themes.light.body !== themes.dark.body, "Root theme must follow the selected color scheme");
@@ -215,6 +222,37 @@ async (page) => {
     assert(layout.scaledPadding[width] === expected, `Scaled .root f2 padding at ${width}px: ${layout.scaledPadding[width]}`);
   }
   assert(layout.crossModule.columnGap === "0px" && layout.crossModule.marginLeft === "0px", `Cross-module responsive override failed: ${JSON.stringify(layout.crossModule)}`);
+
+  // Verify spacing axis->side cascade, link+underline, OKLCH shadow tinting, and scoped [data-theme] token derivation.
+  const contracts = await page.evaluate(() => {
+    const wrap = document.createElement("div");
+    wrap.innerHTML = `
+      <div id="c-pad" class="px4 pl2"></div>
+      <a id="c-link" class="link underline" href="#">x</a>
+      <div id="c-shadow" class="shadow-2" style="--shadow-color: var(--blue-5)"></div>
+      <div id="c-scope" data-theme="dark" style="--accent: oklch(0.7 0.2 150)">
+        <span id="c-scoped-subtle" class="bg-accent-subtle"></span>
+      </div>
+      <span id="c-root-subtle" class="bg-accent-subtle"></span>
+    `;
+    document.body.append(wrap);
+    const pad = getComputedStyle(wrap.querySelector("#c-pad"));
+    const link = getComputedStyle(wrap.querySelector("#c-link"));
+    const result = {
+      padLeft: pad.paddingLeft,
+      padRight: pad.paddingRight,
+      linkDeco: link.textDecorationLine,
+      shadow: getComputedStyle(wrap.querySelector("#c-shadow")).boxShadow,
+      scopedSubtle: getComputedStyle(wrap.querySelector("#c-scoped-subtle")).backgroundColor,
+      rootSubtle: getComputedStyle(wrap.querySelector("#c-root-subtle")).backgroundColor
+    };
+    wrap.remove();
+    return result;
+  });
+  assert(contracts.padLeft === "4px" && contracts.padRight === "16px", `px4 pl2 cascade failed: ${JSON.stringify(contracts)}`);
+  assert(contracts.linkDeco.includes("underline"), `link underline failed: ${JSON.stringify(contracts)}`);
+  assert(contracts.shadow && contracts.shadow !== "none" && !contracts.shadow.includes("0, 0, 0"), `OKLCH --shadow-color failed: ${JSON.stringify(contracts)}`);
+  assert(contracts.scopedSubtle !== contracts.rootSubtle, `Scoped [data-theme] --accent-subtle did not derive: ${JSON.stringify(contracts)}`);
   // Verify html acts as the default page-level query container at -l (1100px) and -xl (1440px).
   const pageContainer = {};
   for (const width of [1100, 1440]) {
@@ -366,16 +404,19 @@ async (page) => {
       swRadius: parseFloat(swStyle.borderTopLeftRadius),
       inputHeight: input.getBoundingClientRect().height,
       inputRadius: parseFloat(inputStyle.borderTopLeftRadius),
+      inputFontSize: inputStyle.fontSize,
       selectHasChevron: selectStyle.backgroundImage.includes("data:image/svg+xml"),
       submitRadius: parseFloat(submitStyle.borderTopLeftRadius),
+      submitFontSize: submitStyle.fontSize,
+      submitFontWeight: submitStyle.fontWeight,
       submitBg: submitStyle.backgroundColor,
       resetBg: resetStyle.backgroundColor
     };
   });
   assert(forms.swWidth >= 34 && forms.swWidth > forms.swHeight * 1.4 && forms.swRadius >= 10, `Switch control did not render as a pill toggle: ${JSON.stringify(forms)}`);
-  assert(forms.inputHeight >= 36 && forms.inputRadius >= 6, `Default text input reset missing: ${JSON.stringify(forms)}`);
+  assert(forms.inputHeight >= 36 && forms.inputRadius >= 6 && forms.inputFontSize === "14px", `Default text input reset missing: ${JSON.stringify(forms)}`);
   assert(forms.selectHasChevron, `Default select custom chevron missing: ${JSON.stringify(forms)}`);
-  assert(forms.submitRadius >= 999 && forms.submitBg !== forms.resetBg, `Default submit/reset button styling or accent override failed: ${JSON.stringify(forms)}`);
+  assert(forms.submitRadius >= 999 && forms.submitFontSize === "14px" && forms.submitFontWeight === "500" && forms.submitBg !== forms.resetBg, `Default submit/reset button styling or typography failed: ${JSON.stringify(forms)}`);
 
   await visit("/demos/form-field.html");
   const invalidCheck = await page.evaluate(() => {

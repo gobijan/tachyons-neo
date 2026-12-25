@@ -33,7 +33,7 @@ The spacing scale is exposed as `:root` custom properties in `rem` and reused by
 | `pb0` through `pb9` | bottom |
 | `pl0` through `pl9` | left |
 
-All padding utilities have `-s`, `-m`, `-l`, and `-xl` variants.
+All padding utilities have `-s`, `-m`, `-l`, and `-xl` variants. Cascade order is all-sides (`p*`) → axes (`px*`/`py*`) → individual sides (`pt*`/`pr*`/`pb*`/`pl*`), so `p4 px5` and `px4 pl2` both override predictably. Axis classes (`px*`, `py*`, `mx*`, `my*`, `nx*`, `ny*`) use logical `inline`/`block` properties and follow `writing-mode` (such as `sideways-lr`).
 
 ```html
 <section class="px4 px5-s py5 py6-l">

@@ -93,9 +93,8 @@
   --border-width-4: 8px;
   --border-width-5: 16px;
 
-  /* Shadow primitives (composite defaults resolve on the element so local overrides work) */
-  --shadow-color: 0 0 0;
-  --shadow-color-light: 255 255 255;
+  /* Shadow primitives (resolved on the element via OKLCH relative color syntax) */
+  --shadow-color: var(--black);
   --shadow-opacity: 0.25;
   --shadow-border-width: 1px;
 

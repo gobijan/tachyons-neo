@@ -32,7 +32,7 @@ Tachyons Neo stays true to functional CSS: classes do one thing, compose directl
 
 ## Browser Support
 
-Core layout requires CSS cascade layers, inline-size container queries with range syntax, native `oklch()`, and dynamic viewport units (Chrome/Edge 120+, Firefox 121+, Safari 17.2+). The optional app layer also requires `light-dark()` and `color-mix()`.
+Core layout requires CSS cascade layers, inline-size container queries with range syntax, native `oklch()`, relative color syntax (`oklch(from ...)`), and dynamic viewport units (Chrome/Edge 120+, Firefox 128+, Safari 17.2+). The optional app layer also requires `light-dark()` and `color-mix()`.
 
 `grid-lanes` is experimental and falls back to regular grid. Automatic `contrast-color()` foregrounds have explicit defaults for older browsers; custom themes must provide matching foreground overrides when that function is unavailable. See [App CSS]({{ '/docs/app-css/' | relative_url }}).
 
@@ -69,11 +69,31 @@ v5 is a clean major harmonization combining modular `@responsive` generation, na
 | `f7` (12px) … `f1` (48px), `f-headline` (96px) | `f1` (`0.75rem`) … `f12` (`16rem`) | Ascending scale (`f6` → `f2`, `f5` → `f3`, `f3` → `f5`, `f1` → `f7`, `f-headline` → `f9`) |
 | `gtc1`–`gtc4`, `csp1`–`csp3`, `csp-full` | `cols-1`–`cols-12`, `cols-min-*`, `subgrid`, `col-1`–`col-12`, `col-full`, `gc*`, `gr*` | Full 12-column grid + auto-fill tracks + row/column gaps |
 | `w1`–`w5`, `h1`–`h5` | `w0`–`w8`, `h0`–`h8` | `w3` (4rem) → `w4`, `w4` (8rem) → `w5`, `w5` (16rem) → `w6` |
-| `br0`–`br4` (`--radius-*`) | `br0`–`br11`, `br-pill`, `br-100`, `br-primary` (`--border-radius-*`) | Finer 12-step radius scale in `rem` |
+| `br0`–`br4` (`--radius-*`) | `br0`–`br10`, `br-pill`, `br-100`, `br-primary` (`--border-radius-*`) | Finer 11-step radius scale in `rem` |
+| `bw0`–`bw5` (`0`, `2px`, `4px`, `8px`, `16px`, `32px`) | `bw`, `bw0`–`bw5` (`0`, `1px`, `2px`, `4px`, `8px`, `16px`) | `bw1` is now `1px` (use `bw2` for `2px`) |
+| `measure` (`30em`), `measure-wide` (`34em`), `measure-narrow` (`20em`) | `measure` (`66ch`), `measure-wide` (`80ch`), `measure-narrow` (`45ch`) | Character-based prose measure |
 | `o-100` … `o-0` | `o12` … `o0` | Responsive opacity scale (`o0` = `0`, `o12` = `1`) |
 | `aspect-ratio--16x9`, `absolute--fill`, `bg-animate` | `aspect-ratio-16x9`, `inset-0`, `trans-bg` | Cleaner modern names |
-| 2016 hex palette (`dark-blue`, `near-white`, `black-10`) | 26 native OKLCH/P3 families (`--gray-0`..`--steel-11`, `tint-*`, `shade-*`) | 12 curated utility families in core + all 26 in `:root` tokens; `b--color` hook |
+| 2016 hex palette (`dark-blue`, `near-white`, `black-10`, `b--<color>`) | 26 native OKLCH/P3 families (`--gray-0`..`--steel-11`, `tint-*`, `shade-*`) | 12 curated utility families in core + all 26 in `:root` tokens; use `b--color` + `--border-color` (or `app.css` `b--border-*`) |
+| Tokens `--tracked*`, `--lh-*`, `--mw-*`, `--radius-*`, `--font-sans-serif`, `--font-code`, `--ease-shadow` | `--letter-spacing-*`, `--line-height-*`, `--max-width-*`, `--border-radius-*`, `--font-sans`, `--font-mono`, `--ease-in-out` | Consistent long-form token names |
+| Removed legacy helpers (`bg-inherit`, `color-inherit`, `hover-inherit`, `antialiased`, `striped--*`, `stripe-*`, `overflow-container`, `system-sans-serif`, `system-serif`) | Standard CSS or semantic `app.css` surfaces | Keeps the core vocabulary small and modern |
 | `@layer reset, tachyons, app, debug;` | `@layer reset, tokens, utilities, app, debug;` | Tokens get their own explicit layer |
+
+**Watch for colliding names:** Several v4 classes still exist in v5 with different values (`pt3`, `mb4`, `g3`, `f6`, `w4`, `br2`, `bw1`). Update them in a single pass rather than sequential search-and-replace.
+
+## Previous Release Notes
+
+### Upgrading to v4.2
+
+v4.2 switched container queries from `em` to open-ended `rem` ranges and added `-xl` (`80rem`). Both remain standard in v5 (with `-ns` renamed to `-s`).
+
+### Upgrading to v4.1
+
+v4.1 raised `--text-2` / `--text-3` contrast to 70% / 58% ink, added `current-*` ARIA state helpers, `anchor-bottom-*` popover placement, and a fading `dialog.fade-y::backdrop`.
+
+### Migrating to v4
+
+v4 removed legacy CSS table display (`dt*`), floats/clears (`fl`, `fr`, `cf`), named font classes (`helvetica`, `georgia`, etc.), and `.random-image*`, moved `.button-reset` into `@layer reset`, and modernized `.clip` with `clip-path: inset(50%)`.
 
 ## Demos
 
