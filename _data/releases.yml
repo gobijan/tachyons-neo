@@ -1,3 +1,14 @@
+- version: "v5.0.0"
+  date: "2026-12-25"
+  notes:
+    - >-
+      Breaking single-file v5 overhaul: merge standalone app.css into one core stylesheet and rename tachyons.css / tachyons.min.css to neo.css / neo.min.css (31.9 KB gzip / 15.3 KB brotli, zero build step for consumers; @main users must switch from tachyons.css and app.css to neo.min.css).
+    - >-
+      Adopt modern rem scales and layout: ascending type (f1-f12), 10-step spacing (p/px/py, m/mx/my, negative margins with 0-resets, g/gc/gr), 12-column CSS Grid with cols-min-* and subgrid, -s/-m/-l/-xl open-ended rem container queries, and OKLCH relative-color shadows (--shadow-color accepts any CSS color).
+    - >-
+      Replace the 2016 hex palette with 26 native OKLCH/P3 color families (WCAG 4.5:1 verified in sRGB and P3) in @layer tokens, with 12 curated utility families and combined :hover/:focus-visible states.
+    - >-
+      Unify cascade layers to @layer reset, tokens, utilities, debug; with native light-dark(), calibrated 4.5:1+ state/accent contrasts, minimalist @layer reset native form defaults, scoped [data-theme] token derivation, and zero-specificity :where(.nested-links a). Follow https://tachyonsneo.com/docs/#migrating-to-v5 when upgrading from v4.
 - version: "v4.2.0"
   date: "2026-12-24"
   notes:

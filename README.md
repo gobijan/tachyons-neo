@@ -5,7 +5,7 @@ A small, composable CSS toolkit. Container-query-first responsive layout, 26 nat
 **Docs:** [tachyonsneo.com](https://tachyonsneo.com/) · **Upstream:** [tachyons.io](http://tachyons.io) · **License:** MIT
 
 <!-- RELEASE:STATUS -->
-**Development documentation: main.** Preparing v5 (prerelease / next major); the latest published v4 release is v4.2.0. Pin to a release tag in production.
+**Released documentation: v5.0.0.** The downloads below match this release.
 <!-- /RELEASE:STATUS -->
 
 ---
@@ -23,7 +23,7 @@ Responsive `-s`, `-m`, `-l`, and `-xl` utilities use open-ended `rem` container 
 Or load from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/neo.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v5.0.0/neo.min.css">
 ```
 
 For production, vendor the file or pin it to a published tag or full commit SHA. Working with an AI coding assistant? Point it at [`llms.txt`](llms.txt) (also published at [tachyonsneo.com/llms.txt](https://tachyonsneo.com/llms.txt)).
@@ -31,7 +31,7 @@ For production, vendor the file or pin it to a published tag or full commit SHA.
 Or vendor it:
 
 ```sh
-curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/neo.min.css
+curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v5.0.0/neo.min.css
 ```
 
 ### Contributors & Custom Builds
@@ -119,14 +119,14 @@ Accent and state colors (`accent`, `danger`, `success`, `warning`, `info`) expos
 
 Release notes, newest first.
 
-### Unreleased
-
-- v5 architecture overhaul: move CSS to modular `src/` sources compiled with Culori, Lightning CSS, and a single-source `@responsive` pass, merging standalone `app.css` into a single core stylesheet renamed to `neo.css` and `neo.min.css` (31.9 KB gzip / 15.3 KB brotli) with zero build step for consumers.
-- Adopt modern `rem` scales: ascending type (`f1`–`f12`), 10-step spacing (`p`/`px`/`py`, `m`/`mx`/`my`, negative margins with `0`-resets, `g`/`gc`/`gr`, fixed `all → axis → side` cascade), 12-column CSS Grid with `cols-min-*` and `subgrid`, `-s`/`-m`/`-l`/`-xl` open-ended `rem` container queries, and OKLCH relative-color shadows (`--shadow-color` accepts any CSS color).
-- Replace the 2016 hex palette with 26 native OKLCH/P3 color families (WCAG 4.5:1 verified in sRGB and P3) in `@layer tokens`, with 12 curated utility families and combined `:hover`/`:focus-visible` states in core.
-- Unify cascade layers to `@layer reset, tokens, utilities, debug;` so semantic theme utilities and palette utilities compose freely in either direction, with native `light-dark()`, calibrated 4.5:1+ state/accent contrasts, `:where()` reset specificity for native form typography, scoped `[data-theme]` token derivation, and fixed reduced-motion specificity.
-
 <!-- CHANGELOG:INSERT -->
+### v5.0.0 — 2026-12-25
+
+- Breaking single-file v5 overhaul: merge standalone app.css into one core stylesheet and rename tachyons.css / tachyons.min.css to neo.css / neo.min.css (31.9 KB gzip / 15.3 KB brotli, zero build step for consumers; @main users must switch from tachyons.css and app.css to neo.min.css).
+- Adopt modern rem scales and layout: ascending type (f1-f12), 10-step spacing (p/px/py, m/mx/my, negative margins with 0-resets, g/gc/gr), 12-column CSS Grid with cols-min-* and subgrid, -s/-m/-l/-xl open-ended rem container queries, and OKLCH relative-color shadows (--shadow-color accepts any CSS color).
+- Replace the 2016 hex palette with 26 native OKLCH/P3 color families (WCAG 4.5:1 verified in sRGB and P3) in @layer tokens, with 12 curated utility families and combined :hover/:focus-visible states.
+- Unify cascade layers to @layer reset, tokens, utilities, debug; with native light-dark(), calibrated 4.5:1+ state/accent contrasts, minimalist @layer reset native form defaults, scoped [data-theme] token derivation, and zero-specificity :where(.nested-links a). Follow https://tachyonsneo.com/docs/#migrating-to-v5 when upgrading from v4.
+
 ### v4.2.0 — 2026-12-24
 
 - Modernize responsive container queries in tachyons.css to open-ended rem ranges (@container (width >= 30rem / 48rem / 64rem / 80rem)) so local font sizes on .root containers no longer shift breakpoints; see https://tachyonsneo.com/docs/#upgrading-to-v42.
