@@ -569,7 +569,7 @@ async (page) => {
   assert(await page.getByRole("button").getAttribute("aria-describedby") === "demo-tooltip", "Tooltip must describe its trigger");
 
   // Exercise the shipped fallback even in a browser supporting contrast-color().
-  await page.route("**/tachyons*.css", async route => {
+  await page.route("**/neo*.css", async route => {
     const response = await route.fetch();
     const body = (await response.text()).replace(/@supports\s*\(color:\s*contrast-color\(white\)\)/g, "@supports (color: unsupported-neo-color(white))");
     await route.fulfill({ response, body });
@@ -582,7 +582,7 @@ async (page) => {
       assert(JSON.stringify(fallback) === JSON.stringify(themes[scheme]), `Contrast fallback differs in ${scheme}: ${JSON.stringify({ native: themes[scheme], fallback })}`);
     }
   } finally {
-    await page.unroute("**/tachyons*.css");
+    await page.unroute("**/neo*.css");
     await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
   }
   return { pages: paths.length, widths: viewportWidths, themes: "passed", containers: "passed", motion: "passed", interactions: "passed", contrastFallback: "passed", focusContrast: "passed" };

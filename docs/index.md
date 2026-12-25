@@ -6,16 +6,16 @@ summary: "Learn the small surface area: drop in one CSS file, compose utilities,
 
 ## Install
 
-Drop in one stylesheet and go — consuming Tachyons Neo requires no build step. Utilities, 26 OKLCH color families, light/dark semantic tokens, ARIA state helpers, and minimalist native form defaults all ship in `tachyons.min.css` (or unminified `tachyons.css`).
+Drop in one stylesheet and go — consuming Tachyons Neo requires no build step. Utilities, 26 OKLCH color families, light/dark semantic tokens, ARIA state helpers, and minimalist native form defaults all ship in `neo.min.css` (or unminified `neo.css`).
 
 ```html
-<link rel="stylesheet" href="/tachyons.min.css">
+<link rel="stylesheet" href="/neo.min.css">
 ```
 
 Or load from jsDelivr. {% if site.cdn_ref == 'main' %}`@main` follows unreleased v5 development. {% endif %}For production, vendor the file or pin it to a published tag or full commit SHA.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@{{ site.cdn_ref }}/tachyons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@{{ site.cdn_ref }}/neo.min.css">
 ```
 
 ## Mental Model
@@ -56,7 +56,7 @@ v5 is a clean major harmonization combining modular `@responsive` generation, na
 
 | v4 | v5 | Notes |
 | --- | --- | --- |
-| Two files (`tachyons.css` + `app.css`) | One file (`tachyons.min.css` or `tachyons.css`) | Semantic themes, ARIA states, popover/dialog helpers, and native form defaults are now built in |
+| Two files (`tachyons.css` + `app.css`) | One file (`neo.min.css` or `neo.css`) | Renamed to `neo.css` / `neo.min.css`; semantic themes, ARIA states, popover/dialog helpers, and native form defaults are now built in |
 | `-ns`, `-m`, `-l`, `-xl` | `-s`, `-m`, `-l`, `-xl` | Same thresholds: `@container (width >= 30 / 48 / 64 / 80rem)` |
 | `pa*`, `ph*`, `pv*`, `ma*`, `mh*`, `mv*` (`0`..`7`) | `p*`, `px*`, `py*`, `m*`, `mx*`, `my*` (`0`..`9`) | Steps shift up by 1 (`pa3` `1rem` → `p4`, `g3` → `g4`); new `0.125rem` (`1`) and `32rem` (`9`) steps |
 | `f7` (12px) … `f1` (48px), `f-headline` (96px) | `f1` (`0.75rem`) … `f12` (`16rem`) | Ascending scale (`f6` → `f2`, `f5` → `f3`, `f3` → `f5`, `f1` → `f7`, `f-headline` → `f9`) |

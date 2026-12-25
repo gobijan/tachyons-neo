@@ -61,7 +61,7 @@ Open any pattern below to inspect its self-contained source.
 
 ## Conventions
 
-- One pattern per file, plain HTML loading a single stylesheet (`../tachyons.css`).
+- One pattern per file, plain HTML loading a single stylesheet (`../neo.css`).
 - Automatic light and dark theme support via built-in semantic tokens.
 - Prefer zero JavaScript; when interaction requires JS (such as `showModal()`), keep it inline.
 - Use Tachyons Neo tokens (`var(--spacing-4)`, `var(--duration-fast)`) over hardcoded values.

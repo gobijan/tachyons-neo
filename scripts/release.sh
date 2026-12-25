@@ -5,7 +5,7 @@
 #        scripts/release.sh vX.Y.Z   # pin an exact version
 #        RELEASE_NOTES_FILE=notes.md EDITOR=true scripts/release.sh major
 #
-# Bumps the version in tachyons.css and _config.yml, summarises the diff since
+# Bumps the version in neo.css, neo.min.css, package.json, and _config.yml, summarises the diff since
 # the previous tag via `claude -p`, prepends changelog entries to
 # _data/releases.yml and README.md, commits, tags, pushes, and creates a GitHub
 # release with the same bullets as the release body.
@@ -138,7 +138,7 @@ cleanup() {
   if (( rc != 0 )); then
     if [[ "$release_committed" == false ]]; then
       echo "error: release aborted before commit; reverting release metadata" >&2
-      git checkout -- tachyons.css tachyons.min.css package.json package-lock.json _config.yml _data/releases.yml README.md 2>/dev/null || true
+      git checkout -- neo.css neo.min.css package.json package-lock.json _config.yml _data/releases.yml README.md 2>/dev/null || true
     else
       echo "error: release interrupted after commit; inspect the local tag and remote before retrying" >&2
     fi
@@ -201,7 +201,7 @@ npm run build
 # Update the pinned CDN examples in README.md. Leaves floating-major and
 # unpinned forms alone. Development @main refs become release pins as well.
 sed -i.bak -E \
-  -e "s~tachyons-neo@(${version_pattern}|main)/tachyons(\.min)?\.css~tachyons-neo@${new}/tachyons\2.css~g" \
+  -e "s~tachyons-neo@(${version_pattern}|main)/neo(\.min)?\.css~tachyons-neo@${new}/neo\2.css~g" \
   README.md
 rm -f README.md.bak
 
@@ -218,10 +218,10 @@ RUBY
 bin/check --release "$new"
 git diff --check
 
-if git diff --quiet tachyons.css tachyons.min.css package.json package-lock.json _config.yml _data/releases.yml README.md; then
+if git diff --quiet neo.css neo.min.css package.json package-lock.json _config.yml _data/releases.yml README.md; then
   echo "note: no file changes, skipping commit"
 else
-  git add tachyons.css tachyons.min.css package.json package-lock.json _config.yml _data/releases.yml README.md
+  git add neo.css neo.min.css package.json package-lock.json _config.yml _data/releases.yml README.md
   git commit -m "Release ${new}"
   release_committed=true
 fi

@@ -65,7 +65,7 @@ test('responsive generation emits open-ended rem container queries in s, m, l, x
 })
 
 test('shipped bundle preserves layer order reset < tokens < utilities < debug and native light-dark()', () => {
-  const css = fs.readFileSync(path.join(__dirname, '..', 'tachyons.css'), 'utf8')
+  const css = fs.readFileSync(path.join(__dirname, '..', 'neo.css'), 'utf8')
   const root = postcss.parse(css)
   const seen = []
   for (const node of root.nodes) {
@@ -81,7 +81,7 @@ test('shipped bundle preserves layer order reset < tokens < utilities < debug an
 })
 
 test('shipped bundle preserves cross-module cascade contracts and OKLCH shadows', () => {
-  const css = fs.readFileSync(path.join(__dirname, '..', 'tachyons.css'), 'utf8')
+  const css = fs.readFileSync(path.join(__dirname, '..', 'neo.css'), 'utf8')
   const root = postcss.parse(css)
   const order = []
   let shadowBorder1 = ''

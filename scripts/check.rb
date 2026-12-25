@@ -55,7 +55,7 @@ def normalize(value)
   value.delete('"').gsub(/\s+/, " ").gsub(/(\d)\.0+(?=[a-z%]|\b)/, '\1').gsub(/(?<=^|\s|\()0(\.\d+)/, '\1').strip
 end
 
-core = File.read("tachyons.css")
+core = File.read("neo.css")
 vars_src = File.read("src/_variables.css")
 core_rules = rules(core)
 core_classes = classes(core)
@@ -87,8 +87,9 @@ end
 
 readme = File.read("README.md")
 llms = File.read("llms.txt")
-check.call(File.file?("tachyons.min.css"), "Missing minified bundle tachyons.min.css")
+check.call(File.file?("neo.min.css"), "Missing minified bundle neo.min.css")
 check.call(!File.file?("app.css"), "Standalone app.css should not exist in single-file v5")
+check.call(!File.file?("tachyons.css") && !File.file?("tachyons.min.css"), "Legacy tachyons*.css bundles should not exist in v5 (renamed to neo.css / neo.min.css)")
 check.call(readme.include?("**#{palette_data.fetch('families').size} native OKLCH color families**"), "README OKLCH family count is stale")
 check.call(llms.include?("#{palette_data.fetch('families').size} native OKLCH color families"), "llms.txt OKLCH family count is stale")
 
@@ -97,7 +98,7 @@ gzip_kb = ->(path) {
   Zlib::GzipWriter.wrap(io) { |w| w.write(File.read(path)) }
   format("%.1f KB", io.string.bytesize / 1000.0)
 }
-core_kb = gzip_kb.call("tachyons.min.css")
+core_kb = gzip_kb.call("neo.min.css")
 %w[README.md llms.txt index.html demos/card.html].each do |path|
   check.call(File.read(path).include?(core_kb), "#{path}: payload figure missing or stale (expected #{core_kb})")
 end
@@ -189,9 +190,9 @@ check.call(ARGV.empty? || (ARGV.length == 2 && release&.match?(semver_tag)), "Us
 check.call(["main", "v#{version}"].include?(ref), "cdn_ref must be main or v#{version}")
 banner = "v#{version}#{ref == 'main' ? '+dev' : ''}"
 check.call(core.lines.first.include?("TACHYONS NEO #{banner} |"), "CSS version banner must be #{banner}")
-check.call(File.read("tachyons.min.css").lines.first.include?("TACHYONS NEO #{banner} |"), "Minified CSS version banner must be #{banner}")
+check.call(File.read("neo.min.css").lines.first.include?("TACHYONS NEO #{banner} |"), "Minified CSS version banner must be #{banner}")
 check.call(YAML.load_file("_data/releases.yml").first.fetch("version") == "v#{version}", "Site version differs from latest changelog entry")
-check.call(readme.scan(%r{tachyons-neo@([^/]+)/tachyons(?:\.min)?\.css}).flatten.uniq == [ref], "README downloads must match cdn_ref #{ref}")
+check.call(readme.scan(%r{tachyons-neo@([^/]+)/neo(?:\.min)?\.css}).flatten.uniq == [ref], "README downloads must match cdn_ref #{ref}")
 status = readme[/<!-- RELEASE:STATUS -->(.*?)<!-- \/RELEASE:STATUS -->/m, 1].to_s
 check.call(ref == "main" ? status.include?("Development documentation: main") : status.include?("Released documentation: v#{version}"), "README release status differs from site")
 %w[index.html docs/index.md].each do |path|
@@ -206,7 +207,7 @@ if release&.match?(semver_tag)
     previous = latest.delete_prefix("v").split(".").map(&:to_i)
     proposed = release.delete_prefix("v").split("-", 2).first.split(".").map(&:to_i)
     check.call((proposed <=> previous) == 1, "Release #{release} must be newer than #{latest}")
-    old_css = %w[tachyons.css app.css].filter_map do |path|
+    old_css = %w[neo.css tachyons.css app.css].filter_map do |path|
       text, result = Open3.capture2e("git", "show", "#{latest}:#{path}")
       text if result.success?
     end.join("\n")
@@ -214,7 +215,7 @@ if release&.match?(semver_tag)
     check.call(removed.empty? || proposed[0] > previous[0], "Public API removed since #{latest}; use a major release: #{removed.to_a.sort.join(', ')}")
   end
 elsif ref != "main"
-  %w[tachyons.css tachyons.min.css].each do |path|
+  %w[neo.css neo.min.css].each do |path|
     tagged, result = Open3.capture2e("git", "show", "#{ref}:#{path}")
     check.call(result.success? && tagged == File.read(path), "#{path} differs from #{ref}; mark this checkout as development or prepare a release")
   end

@@ -4,7 +4,7 @@
 
 - Docs: https://tachyonsneo.com/
 - Source: https://github.com/gobijan/tachyons-neo
-- Stylesheet (everything in one file): `tachyons.min.css` (31.9 KB gzip / 15.3 KB brotli) or `tachyons.css` (zero build step for consumers)
+- Stylesheet (everything in one file): `neo.min.css` (31.9 KB gzip / 15.3 KB brotli) or `neo.css` (zero build step for consumers)
 
 ## Mental Model & Cascade Layers
 
@@ -36,7 +36,7 @@ Responsive utilities use open-ended `rem` `@container` queries, not viewport med
 
 **Base-only (NO `-s`/`-m`/`-l`/`-xl` variants):** all color & hover utilities, `shadow-hover`, `z-*`, font families (`sans-serif`, `serif`, `code`), `stroke`, `list`, `list-inside`, `link`, `collapse`, `border-box`, `nested-*`, interaction helpers, debug helpers, and all semantic theme/UI utilities.
 
-## Core Utilities (`tachyons.min.css` / `tachyons.css`)
+## Core Utilities (`neo.min.css` / `neo.css`)
 
 ### Spacing (Scale `0`..`9`: `0`, `.125rem`, `.25rem`, `.5rem`, `1rem`, `2rem`, `4rem`, `8rem`, `16rem`, `32rem`)
 - Padding: `p0`–`p9`, `px0`–`px9`, `py0`–`py9`, `pt*`, `pr*`, `pb*`, `pl*`
@@ -134,4 +134,4 @@ Reuse in custom CSS: `--spacing-0`..`--spacing-9`, `--size-0`..`--size-8`, `--ma
 
 ## Removed in v5 (Do Not Use)
 
-Do not emit v4 names or a separate `app.css` `<link>` (`app.css` is merged into `tachyons.min.css` / `tachyons.css` in v5): `pa*`, `ph*`, `pv*`, `ma*`, `mh*`, `mv*`, `-ns`, `gtc1`–`gtc4`, `csp1`–`csp3`, `csp-full`, `f-headline`, `f-subheadline`, `aspect-ratio--*`, `absolute--fill`, `bg-animate`, `o-100`..`o-0`, `near-black`, `near-white`, `dark-blue`, `black-10`, `white-10`. Use the v5 equivalents above.
+Do not emit v4 names or legacy `tachyons.css` / `app.css` `<link>` tags (renamed and merged into `neo.min.css` / `neo.css` in v5): `pa*`, `ph*`, `pv*`, `ma*`, `mh*`, `mv*`, `-ns`, `gtc1`–`gtc4`, `csp1`–`csp3`, `csp-full`, `f-headline`, `f-subheadline`, `aspect-ratio--*`, `absolute--fill`, `bg-animate`, `o-100`..`o-0`, `near-black`, `near-white`, `dark-blue`, `black-10`, `white-10`. Use the v5 equivalents above.

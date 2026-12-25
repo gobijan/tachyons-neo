@@ -1,15 +1,15 @@
 ---
 title: Themes & UI
 section: Semantic UI
-summary: "Built-in semantic theming and UI helpers inside tachyons.min.css: light/dark tokens, surfaces, text ramps, borders, states, native forms, and focus helpers."
+summary: "Built-in semantic theming and UI helpers inside neo.min.css: light/dark tokens, surfaces, text ramps, borders, states, native forms, and focus helpers."
 ---
 
 ## Built Into Core
 
-Starting in v5, semantic themes, ARIA state helpers, popover/dialog motion, and minimalist native form defaults are built straight into `tachyons.min.css` (and `tachyons.css`) — no second stylesheet or load-order dance required.
+Starting in v5, semantic themes, ARIA state helpers, popover/dialog motion, and minimalist native form defaults are built straight into `neo.min.css` (and `neo.css`) — no second stylesheet or load-order dance required.
 
 ```html
-<link rel="stylesheet" href="/tachyons.min.css">
+<link rel="stylesheet" href="/neo.min.css">
 ```
 
 Theme tokens live in `@layer tokens`, minimalist form defaults live in `@layer reset`, and semantic utilities share `@layer utilities` with the OKLCH palette. Because semantic and palette classes live in the same layer, they compose freely in either direction (`bg-surface-1 hover-bg-gray-10` and `bg-blue-10 hover-bg-surface-2` both work).

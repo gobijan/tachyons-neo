@@ -4,8 +4,8 @@
   "description": "A small, composable CSS toolkit with container queries, OKLCH design tokens, cascade layers, CSS Grid, and built-in light/dark semantic UI.",
   "license": "MIT",
   "repository": "github:gobijan/tachyons-neo",
-  "style": "tachyons.min.css",
-  "main": "tachyons.css",
+  "style": "neo.min.css",
+  "main": "neo.css",
   "engines": {
     "node": ">=22"
   },

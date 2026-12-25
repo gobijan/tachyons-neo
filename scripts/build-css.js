@@ -9,7 +9,7 @@ const { customAtRules, expandResponsive } = require('./responsive')
 const { loadPaletteConfig, createPalette, colorCss, skinCss, paletteData } = require('./colors')
 
 const root = path.resolve(__dirname, '..')
-const entryFile = path.join(root, 'src/tachyons.css')
+const entryFile = path.join(root, 'src/neo.css')
 const generatedColors = new Set(['_colors.css', '_skins.css', '_skins-pseudo.css'])
 // Native container queries, cascade layers, OKLCH, relative color syntax, and light-dark() are required.
 // Newer features (grid-lanes, interpolate-size, contrast-color) progressively enhance.
@@ -29,8 +29,8 @@ function buildCss (filename = entryFile) {
   const { code } = transform({ filename, code: expandResponsive(bundled), targets })
   const minified = transform({ filename, code, targets, minify: true }).code
   return {
-    'tachyons.css': Buffer.from(banner + Buffer.from(code).toString('utf8')),
-    'tachyons.min.css': Buffer.from(banner + Buffer.from(minified).toString('utf8'))
+    'neo.css': Buffer.from(banner + Buffer.from(code).toString('utf8')),
+    'neo.min.css': Buffer.from(banner + Buffer.from(minified).toString('utf8'))
   }
 }
 
@@ -59,9 +59,9 @@ function build (check) {
   if (check) {
     console.log('Generated colors and both CSS bundles are up to date')
   } else {
-    const readable = outputs['tachyons.css']
-    const minified = outputs['tachyons.min.css']
-    console.log(`Built tachyons.css (${gzipSync(readable).length} B gzip) & tachyons.min.css (${gzipSync(minified).length} B gzip / ${brotliCompressSync(minified).length} B brotli)`)
+    const readable = outputs['neo.css']
+    const minified = outputs['neo.min.css']
+    console.log(`Built neo.css (${gzipSync(readable).length} B gzip) & neo.min.css (${gzipSync(minified).length} B gzip / ${brotliCompressSync(minified).length} B brotli)`)
   }
 }
 

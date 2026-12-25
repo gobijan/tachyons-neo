@@ -15,7 +15,7 @@ A small, composable CSS toolkit. Container-query-first responsive layout, 26 nat
 Drop one stylesheet in and go. Consuming Tachyons Neo requires no build step — utilities, 26 OKLCH color families, light/dark semantic themes, ARIA states, and minimalist native form defaults all ship in a single file.
 
 ```html
-<link rel="stylesheet" href="tachyons.min.css">
+<link rel="stylesheet" href="neo.min.css">
 ```
 
 Responsive `-s`, `-m`, `-l`, and `-xl` utilities use open-ended `rem` container queries (`width >= 30 / 48 / 64 / 80rem`) and query `html` by default. Put `.root` on any component that should respond to its own width instead.
@@ -23,7 +23,7 @@ Responsive `-s`, `-m`, `-l`, and `-xl` utilities use open-ended `rem` container 
 Or load from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/neo.min.css">
 ```
 
 For production, vendor the file or pin it to a published tag or full commit SHA. Working with an AI coding assistant? Point it at [`llms.txt`](llms.txt) (also published at [tachyonsneo.com/llms.txt](https://tachyonsneo.com/llms.txt)).
@@ -31,16 +31,16 @@ For production, vendor the file or pin it to a published tag or full commit SHA.
 Or vendor it:
 
 ```sh
-curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.min.css
+curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/neo.min.css
 ```
 
 ### Contributors & Custom Builds
 
-Both single-file bundles (`tachyons.css` and `tachyons.min.css`, ~31.9 KB gzip / ~15.3 KB brotli) are built from modular `src/` files and `src/palette.json` using Culori, Lightning CSS, and a tiny `@responsive` PostCSS pass (Node 22+):
+Both single-file bundles (`neo.css` and `neo.min.css`, ~31.9 KB gzip / ~15.3 KB brotli) are built from modular `src/` files and `src/palette.json` using Culori, Lightning CSS, and a tiny `@responsive` PostCSS pass (Node 22+):
 
 ```sh
 npm ci
-npm run build   # regenerates color modules, _data/palette.json, tachyons.css & tachyons.min.css
+npm run build   # regenerates color modules, _data/palette.json, neo.css & neo.min.css
 npm test        # verifies generated files, OKLCH gamut/contrast, and build contracts
 ```
 
@@ -91,7 +91,7 @@ Redefine any token in unlayered `:root` (or on a component subtree) to override 
 
 ## § 03 — Semantic Themes & UI
 
-Semantic product UI theming is built straight into `tachyons.min.css` — no second stylesheet needed. Set a few color seeds and the derived palette follows across light, dark, and scoped `data-theme="light"|"dark"` subtrees:
+Semantic product UI theming is built straight into `neo.min.css` — no second stylesheet needed. Set a few color seeds and the derived palette follows across light, dark, and scoped `data-theme="light"|"dark"` subtrees:
 
 ```css
 :root {
@@ -121,7 +121,7 @@ Release notes, newest first.
 
 ### Unreleased
 
-- v5 architecture overhaul: move CSS to modular `src/` sources compiled with Culori, Lightning CSS, and a single-source `@responsive` pass, merging standalone `app.css` directly into the single core stylesheet (`tachyons.css` and `tachyons.min.css`, 31.9 KB gzip / 15.3 KB brotli) with zero build step for consumers.
+- v5 architecture overhaul: move CSS to modular `src/` sources compiled with Culori, Lightning CSS, and a single-source `@responsive` pass, merging standalone `app.css` into a single core stylesheet renamed to `neo.css` and `neo.min.css` (31.9 KB gzip / 15.3 KB brotli) with zero build step for consumers.
 - Adopt modern `rem` scales: ascending type (`f1`–`f12`), 10-step spacing (`p`/`px`/`py`, `m`/`mx`/`my`, negative margins with `0`-resets, `g`/`gc`/`gr`, fixed `all → axis → side` cascade), 12-column CSS Grid with `cols-min-*` and `subgrid`, `-s`/`-m`/`-l`/`-xl` open-ended `rem` container queries, and OKLCH relative-color shadows (`--shadow-color` accepts any CSS color).
 - Replace the 2016 hex palette with 26 native OKLCH/P3 color families (WCAG 4.5:1 verified in sRGB and P3) in `@layer tokens`, with 12 curated utility families and combined `:hover`/`:focus-visible` states in core.
 - Unify cascade layers to `@layer reset, tokens, utilities, debug;` so semantic theme utilities and palette utilities compose freely in either direction, with native `light-dark()`, calibrated 4.5:1+ state/accent contrasts, `:where()` reset specificity for native form typography, scoped `[data-theme]` token derivation, and fixed reduced-motion specificity.

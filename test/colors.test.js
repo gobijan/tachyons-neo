@@ -52,7 +52,7 @@ test('source and both root bundles emit one unconditional OKLCH value per palett
   assert.equal(rules.length, 1)
   assert.equal(rules[0].selector, ':root')
   const names = new Set(palette.map(color => color.name))
-  for (const root of [css, ...['tachyons.css', 'tachyons.min.css'].map(file => postcss.parse(fs.readFileSync(path.join(__dirname, '..', file))))]) {
+  for (const root of [css, ...['neo.css', 'neo.min.css'].map(file => postcss.parse(fs.readFileSync(path.join(__dirname, '..', file))))]) {
     const found = new Set()
     root.walkDecls(declaration => {
       if (!names.has(declaration.prop)) return
@@ -68,7 +68,7 @@ test('source and both root bundles emit one unconditional OKLCH value per palett
 })
 
 test('curated utility families plus tints and shades expose text, bg, and hover/focus-visible helpers', () => {
-  for (const file of ['tachyons.css', 'tachyons.min.css']) {
+  for (const file of ['neo.css', 'neo.min.css']) {
     const root = postcss.parse(fs.readFileSync(path.join(__dirname, '..', file)))
     const declarations = new Map()
     root.walkRules(rule => {
