@@ -1,28 +1,28 @@
 - title: Spacing
   url: /docs/spacing/
-  summary: Padding, margin, negative margin, and gap utilities mapped to the same powers-of-two scale.
-  classes: pa*, ph*, pv*, ma*, mh*, mv*, na*, g*
+  summary: Padding, margin, negative margin, and gap utilities mapped to one 10-step rem scale.
+  classes: p*, px*, py*, m*, mx*, my*, na*, g*, gc*, gr*
 - title: Layout and Grid
   url: /docs/layout/
-  summary: Display, flexbox, shrink-safe grid tracks, spans, widths, heights, and overflow helpers.
-  classes: flex, grid, gtc*, csp*, w-*, h-*, min-w-0
+  summary: Display, flexbox, 12-column CSS Grid with subgrid, sizing, borders, shadows, and helpers.
+  classes: flex, grid, cols-*, col-*, subgrid, w*, h*, min-w-0
 - title: Typography
   url: /docs/typography/
-  summary: Type scale, families, measures, leading, tracking, transforms, and display-outline helpers.
-  classes: f*, lh-*, measure*, tracked*, stroke, tnum
+  summary: Ascending rem type scale, zero-webfont stacks, ch measures, leading, tracking, and display helpers.
+  classes: f1..f12, lh-*, measure*, tracked*, stroke, tnum
 - title: Color
   url: /docs/color/
-  summary: Original Tachyons palette plus finer black and white alpha steps for hairline UI.
-  classes: black-*, white-*, bg-*, b--*, hover-*
+  summary: 26 native OKLCH/P3 color families with WCAG 4.5:1 contrast steps, 12 curated utility families, and alpha tints/shades.
+  classes: gray-*, blue-*, tint-*, shade-*, bg-*, b--color, hover-*
 - title: Tokens
   url: /docs/tokens/
-  summary: CSS custom properties for spacing, type, radii, shadow, duration, and color values.
-  classes: --spacing-*, --font-size-*, --radius-*, --shadow-*
+  summary: CSS custom properties in @layer tokens for spacing, sizes, type, radii, shadows, motion, and OKLCH colors.
+  classes: --spacing-*, --font-size-*, --border-radius-*, --blue-*
 - title: Responsive
   url: /docs/responsive/
-  summary: Container-query responsive suffixes with page-level defaults and component-local roots.
-  classes: -ns, -m, -l, -xl, root
+  summary: Open-ended rem container queries with page-level defaults and component-local .root containers.
+  classes: -s, -m, -l, -xl, root
 - title: App CSS
   url: /docs/app-css/
-  summary: Optional semantic product UI tokens for themes, surfaces, text, borders, focus, and states.
-  classes: bg-surface-*, text-*, accent, focus-ring
+  summary: Optional semantic product UI layer for themes, surfaces, text ramps, borders, focus, forms, and states.
+  classes: bg-surface-*, text-*, accent, current-*, focus-ring

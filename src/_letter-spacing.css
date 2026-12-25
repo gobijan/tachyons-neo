@@ -1,0 +1,5 @@
+@responsive {
+  .tracked { letter-spacing: var(--letter-spacing-tracked); }
+  .tracked-tight { letter-spacing: var(--letter-spacing-tight); }
+  .tracked-mega { letter-spacing: var(--letter-spacing-mega); }
+}

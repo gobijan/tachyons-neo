@@ -1,5 +1,5 @@
 title: Tachyons Neo
-description: A small, composable CSS toolkit with modern viewport defaults, design tokens, grid helpers, and application UI tokens.
+description: A small, composable CSS toolkit with container queries, OKLCH design tokens, CSS Grid, cascade layers, and an optional semantic app layer.
 url: "https://tachyonsneo.com"
 baseurl: ""
 repository: gobijan/tachyons-neo
@@ -7,7 +7,7 @@ github_url: "https://github.com/gobijan/tachyons-neo"
 upstream_url: "https://tachyons.io"
 # Latest release; cdn_ref identifies the files described by this documentation.
 version: "4.2.0"
-cdn_ref: "v4.2.0"
+cdn_ref: "main"
 lang: en
 
 markdown: kramdown
@@ -29,7 +29,7 @@ defaults:
         path: /og.png
         width: 1200
         height: 630
-        alt: "Tachyons Neo — Functional CSS without a build step. Container queries, 118 design tokens, cascade layers, and app.css."
+        alt: "Tachyons Neo — Composable CSS with container queries, OKLCH design tokens, CSS Grid, cascade layers, and app.css."
   - scope:
       path: "docs"
       type: "pages"
@@ -44,7 +44,12 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - bin/
+  - node_modules/
+  - package.json
+  - package-lock.json
   - README.md
   - scripts/
+  - src/
+  - test/
   - output/
   - vendor/

@@ -3,6 +3,7 @@
 .bundle/
 .jekyll-cache/
 _site/
+node_modules/
 vendor/bundle/
 private
 .superpowers/

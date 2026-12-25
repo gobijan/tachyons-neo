@@ -1,0 +1,25 @@
+/* Keep state changes immediate and remove interaction scaling when motion is reduced. */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0s;
+    --duration-medium: 0s;
+    --duration-slow: 0s;
+  }
+
+  .grow-small,
+  .grow-small:hover,
+  .grow-small:focus-visible,
+  .grow-small:active,
+  .grow,
+  .grow:hover,
+  .grow:focus-visible,
+  .grow:active,
+  .grow-large,
+  .grow-large:hover,
+  .grow-large:focus-visible,
+  .grow-large:active {
+    transform: none;
+    transition: none;
+  }
+}

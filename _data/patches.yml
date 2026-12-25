@@ -1,56 +1,36 @@
 - number: "01"
-  title: "-m query step"
-  summary: "Container-query based and no upper bound: -m styles continue at large unless overridden."
-  sample: '<div class="pa3 pa5-m">Padding grows from 48rem and up.</div>'
+  title: "Open-ended rem container queries"
+  summary: "Responsive -s, -m, -l, and -xl variants query width >= 30 / 48 / 64 / 80rem; .root makes any component respond to its own width."
+  sample: '<article class="root"><div class="p4 p5-m p6-l">...</div></article>'
 - number: "02"
-  title: Gap scale
-  summary: ".g0 through .g7 for flex and grid, mapped to the spacing scale."
-  sample: '<div class="flex g3">...</div>'
+  title: "12-column CSS Grid & subgrid"
+  summary: "Shrink-safe cols-1..12 tracks, overflow-safe cols-min-* auto-fill grids, col-1..12 spans, start/end lines, subgrid, and grid-lanes."
+  sample: '<div class="grid cols-1 cols-3-m g4"><div class="col-2-m">...</div></div>'
 - number: "03"
-  title: Dynamic viewport heights
-  summary: ".dvh-25, .dvh-50, .dvh-75, .dvh-100, and .min-dvh-100 use the dvh unit."
-  sample: '<main class="min-dvh-100">...</main>'
+  title: "10-step rem spacing & axis gaps"
+  summary: "p/px/py, m/mx/my, negative margins with 0-resets, and gap/column-gap/row-gap (g*, gc*, gr*) all share --spacing-0..9."
+  sample: '<div class="flex g4 px4 py3">...</div>'
 - number: "04"
-  title: Hairline opacities
-  summary: "Extra-low black and white alpha steps for dividers, overlays, and subtle surfaces."
-  sample: '<div class="bt b--black-025">...</div>'
+  title: "26 native OKLCH/P3 color families"
+  summary: "WCAG 4.5:1 verified OKLCH scales (0-5 white text, 6-11 black text) in @layer tokens, 12 curated utility families, plus tint/shade alphas."
+  sample: '<div class="bg-blue-10 black p4 ba b--color">...</div>'
 - number: "05"
-  title: Outlined type
-  summary: ".stroke renders display text as an outline using -webkit-text-stroke."
-  sample: '<span class="stroke yellow">Neo</span>'
+  title: "Ascending rem type scale & ch measure"
+  summary: "f1 (0.75rem) through f12 (16rem), zero-webfont system stacks, 45/66/80ch measures, lh-headline, tnum, and outlined .stroke."
+  sample: '<h1 class="f7 f9-l lh-headline fw9">Tachyons <span class="stroke">Neo</span></h1>'
 - number: "06"
-  title: Grid system
-  summary: "Small CSS Grid layer with grid display, equal tracks, lanes, and column spans."
-  sample: '<div class="grid gtc3 g3"><div class="csp2">...</div></div>'
+  title: "Cascade layers & local shadow tokens"
+  summary: "Ships as @layer reset, tokens, utilities, app, debug — unlayered CSS always wins, and shadow/border hooks resolve locally."
+  sample: '@layer reset, tokens, utilities, app, debug;'
 - number: "07"
-  title: Filters and effects
-  summary: ".active-dim, .invert, and .blur add compact interaction and backdrop effects."
-  sample: '<button class="active-dim">Save</button>'
+  title: "Dynamic viewport & media utilities"
+  summary: "dvh-25..100, min-dvh-100, min-w-0/min-h-0 shrink safety, aspect-ratio-*, and object-cover/object-contain."
+  sample: '<img class="aspect-ratio-4x5 object-cover w-100" src="..." alt="">'
 - number: "08"
-  title: Form, reset, and list helpers
-  summary: ".button-reset lives in @layer reset (stripping border, background, and padding); .resize-none and .list-inside cover common form and prose edge cases."
-  sample: '<button class="button-reset bg-accent on-accent ph3 pv2">Save</button>'
+  title: "Modern resets & a11y helpers"
+  summary: ".button-reset and .input-reset in @layer reset, clip-path .clip, .select-none, .pe-none/.pe-auto, .not-allowed, and reduced-motion tokens."
+  sample: '<button class="button-reset bg-accent on-accent px4 py3 br3">Save</button>'
 - number: "09"
-  title: Interaction and accessibility helpers
-  summary: ".select-none, .pe-none, .pe-auto, .not-allowed, and a modern clip-path .clip cover everyday UI states."
-  sample: '<button class="button-reset o-50 not-allowed select-none" disabled>Locked</button>'
-- number: "10"
-  title: Writing mode
-  summary: ".sideways-lr and .horizontal-tb support vertical spine labels and resets."
-  sample: '<span class="sideways-lr">Label</span>'
-- number: "11"
-  title: Object fit
-  summary: ".object-cover and .object-contain give images the media counterpart to cover and contain."
-  sample: '<img class="object-cover aspect-ratio--4x5" src="..." alt="">'
-- number: "12"
-  title: Cascade layers
-  summary: "Ships as @layer reset, tachyons, app, debug so project CSS can override utilities cleanly."
-  sample: '@layer reset, tachyons, app, debug;'
-- number: "13"
-  title: Min-width and min-height zero
-  summary: ".min-w-0 and .min-h-0 let flex and grid children shrink below content width."
-  sample: '<div class="min-w-0 truncate">long-url...</div>'
-- number: "14"
-  title: Container queries
-  summary: "Responsive variants query the page by default; .root makes behavior component-local."
-  sample: '<article class="root"><div class="pa3 pa5-l">...</div></article>'
+  title: "Optional semantic app.css layer"
+  summary: "Automatic light/dark theming, surface/text/border ramps, subtle state surfaces, current-* ARIA states, anchored popovers, and minimalist native form controls."
+  sample: '<main class="bg-surface-base text-1">...</main>'

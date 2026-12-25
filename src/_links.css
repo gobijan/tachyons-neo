@@ -1,0 +1,8 @@
+.link {
+  text-decoration: none;
+  transition: color var(--duration-fast, 150ms) var(--ease-in-out, ease);
+}
+
+.link:focus-visible {
+  outline: 1px dotted currentColor;
+}

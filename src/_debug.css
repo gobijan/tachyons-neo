@@ -1,0 +1,30 @@
+.debug *,
+.debug-white *,
+.debug-black * {
+  --debug-color: 128 0 90;
+  --debug-opacity: 0.8;
+  outline: 1px solid rgb(var(--debug-color) / var(--debug-opacity));
+}
+
+.debug-white * { --debug-color: 255 255 255; }
+.debug-black * { --debug-color: 0 0 0; }
+
+.debug-grid,
+.debug-grid-8,
+.debug-grid-16,
+.debug-grid-8-solid,
+.debug-grid-16-solid {
+  --grid-size: 8px;
+  --grid-color: var(--pink-5);
+  background-color: var(--grid-background, transparent);
+  background-image:
+    repeating-linear-gradient(0deg, var(--grid-color), var(--grid-color) 1px, transparent 1px, transparent var(--grid-size)),
+    repeating-linear-gradient(90deg, var(--grid-color), var(--grid-color) 1px, transparent 1px, transparent var(--grid-size));
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+.debug-grid-16,
+.debug-grid-16-solid { --grid-size: 16px; }
+
+.debug-grid-8-solid,
+.debug-grid-16-solid { --grid-background: var(--white); }

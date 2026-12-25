@@ -1,0 +1,24 @@
+{
+  "name": "tachyons-neo",
+  "version": "5.0.0-dev",
+  "description": "A small, composable CSS toolkit with container queries, OKLCH design tokens, cascade layers, CSS Grid, and an optional semantic app layer.",
+  "license": "MIT",
+  "repository": "github:gobijan/tachyons-neo",
+  "style": "tachyons.min.css",
+  "main": "tachyons.css",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/build-css.js --watch",
+    "build": "node scripts/build-css.js",
+    "build:check": "node scripts/build-css.js --check",
+    "test": "npm run build:check && node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "culori": "4.0.2",
+    "lightningcss": "1.33.0",
+    "postcss": "8.5.28",
+    "postcss-selector-parser": "7.1.6"
+  }
+}

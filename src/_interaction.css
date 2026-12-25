@@ -1,0 +1,77 @@
+/* Interaction, hover motion, cursor, and surface effects. */
+
+.dim {
+  opacity: 1;
+  transition: opacity var(--duration-fast, 150ms) var(--ease-in-out, ease);
+}
+
+.dim:hover,
+.dim:focus-visible {
+  opacity: 0.5;
+}
+
+.dim:active,
+.active-dim:active {
+  opacity: 0.8;
+  transition: opacity var(--duration-fast, 150ms) var(--ease-out, ease-out);
+}
+
+.glow {
+  transition: opacity var(--duration-fast, 150ms) var(--ease-in-out, ease);
+}
+
+.glow:hover,
+.glow:focus-visible {
+  opacity: 1;
+}
+
+.hide-child .child {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-fast, 150ms) var(--ease-out, ease-out),
+    visibility var(--duration-fast, 150ms) allow-discrete;
+}
+
+.hide-child:hover .child,
+.hide-child:focus-within .child,
+.hide-child:active .child {
+  opacity: 1;
+  visibility: visible;
+}
+
+.underline-hover:hover,
+.underline-hover:focus-visible {
+  text-decoration: underline;
+}
+
+.grow-small,
+.grow,
+.grow-large {
+  transition: transform var(--duration-medium, 250ms) var(--ease-out, ease-out);
+}
+
+.grow-small:hover,
+.grow-small:focus-visible { transform: scale(1.02); }
+.grow-small:active { transform: scale(1.01); }
+
+.grow:hover,
+.grow:focus-visible { transform: scale(1.05); }
+.grow:active { transform: scale(0.9); }
+
+.grow-large:hover,
+.grow-large:focus-visible { transform: scale(1.2); }
+.grow-large:active { transform: scale(0.95); }
+
+.trans-all { transition: all var(--duration-medium, 250ms) var(--ease-in-out, ease); }
+.trans-bg { transition: background-color var(--duration-medium, 250ms) var(--ease-in-out, ease); }
+.trans-color { transition: color var(--duration-medium, 250ms) var(--ease-in-out, ease); }
+
+.pointer { cursor: pointer; }
+.not-allowed { cursor: not-allowed; }
+.select-none { user-select: none; }
+.pe-none { pointer-events: none; }
+.pe-auto { pointer-events: auto; }
+.resize-none { resize: none; }
+.invert { filter: invert(1); }
+.blur { backdrop-filter: blur(24px); }

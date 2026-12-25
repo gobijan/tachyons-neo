@@ -1,40 +1,42 @@
 ---
 title: Spacing
 section: Modules
-summary: "Padding, margin, negative margin, and gap all share the same compact scale."
+summary: "Padding, margin, negative margin, and gap share one 10-step rem scale from 0 to 32rem."
 ---
 
 ## Scale
 
-The spacing scale is exposed as CSS custom properties and reused by padding, margin, width, height, position offsets, and gap.
+The spacing scale is exposed as `:root` custom properties in `rem` and reused by padding, margin, negative margin, and gap.
 
-| Step | Token | Value |
-| --- | --- | --- |
-| 0 | `--spacing-0` | `0` |
-| 1 | `--spacing-1` | `.25rem` |
-| 2 | `--spacing-2` | `.5rem` |
-| 3 | `--spacing-3` | `1rem` |
-| 4 | `--spacing-4` | `2rem` |
-| 5 | `--spacing-5` | `4rem` |
-| 6 | `--spacing-6` | `8rem` |
-| 7 | `--spacing-7` | `16rem` |
+| Step | Token | Value | At 16px root |
+| --- | --- | --- | --- |
+| 0 | `--spacing-0` | `0` | `0` |
+| 1 | `--spacing-1` | `0.125rem` | `2px` |
+| 2 | `--spacing-2` | `0.25rem` | `4px` |
+| 3 | `--spacing-3` | `0.5rem` | `8px` |
+| 4 | `--spacing-4` | `1rem` | `16px` |
+| 5 | `--spacing-5` | `2rem` | `32px` |
+| 6 | `--spacing-6` | `4rem` | `64px` |
+| 7 | `--spacing-7` | `8rem` | `128px` |
+| 8 | `--spacing-8` | `16rem` | `256px` |
+| 9 | `--spacing-9` | `32rem` | `512px` |
 
 ## Padding
 
 | Pattern | Meaning |
 | --- | --- |
-| `pa0` through `pa7` | all sides |
-| `pl0` through `pl7` | left |
-| `pr0` through `pr7` | right |
-| `pt0` through `pt7` | top |
-| `pb0` through `pb7` | bottom |
-| `ph0` through `ph7` | horizontal |
-| `pv0` through `pv7` | vertical |
+| `p0` through `p9` | all sides |
+| `px0` through `px9` | horizontal (`padding-inline`) |
+| `py0` through `py9` | vertical (`padding-block`) |
+| `pt0` through `pt9` | top |
+| `pr0` through `pr9` | right |
+| `pb0` through `pb9` | bottom |
+| `pl0` through `pl9` | left |
 
-All padding utilities have `-ns`, `-m`, `-l`, and `-xl` variants.
+All padding utilities have `-s`, `-m`, `-l`, and `-xl` variants.
 
 ```html
-<section class="ph3 ph4-ns pv4 pv5-l">
+<section class="px4 px5-s py5 py6-l">
   Responsive page padding
 </section>
 ```
@@ -43,48 +45,45 @@ All padding utilities have `-ns`, `-m`, `-l`, and `-xl` variants.
 
 | Pattern | Meaning |
 | --- | --- |
-| `ma0` through `ma7` | all sides |
-| `ml0` through `ml7` | left |
-| `mr0` through `mr7` | right |
-| `mt0` through `mt7` | top |
-| `mb0` through `mb7` | bottom |
-| `mh0` through `mh7` | horizontal |
-| `mv0` through `mv7` | vertical |
-| `ml-auto`, `mr-auto`, `mt-auto`, `mb-auto` | auto margins |
+| `m0` through `m9` | all sides |
+| `mx0` through `mx9` | horizontal (`margin-inline`) |
+| `my0` through `my9` | vertical (`margin-block`) |
+| `mt0` through `mt9` | top |
+| `mr0` through `mr9` | right |
+| `mb0` through `mb9` | bottom |
+| `ml0` through `ml9` | left |
+| `center`, `ml-auto`, `mr-auto`, `mt-auto`, `mb-auto` | auto margins |
 
-All scale-based margin utilities have `-ns`, `-m`, `-l`, and `-xl` variants. Auto-margin helpers also have responsive variants.
+All margin and auto-margin utilities have `-s`, `-m`, `-l`, and `-xl` variants.
 
 ## Negative Margin
 
-Negative margin mirrors the scale from 1 through 7.
+Negative margin mirrors the full `0` through `9` scale, including `0` for responsive resets (`nx4 nx0-m`).
 
 | Pattern | Meaning |
 | --- | --- |
-| `na1` through `na7` | all sides |
-| `nl1` through `nl7` | left |
-| `nr1` through `nr7` | right |
-| `nt1` through `nt7` | top |
-| `nb1` through `nb7` | bottom |
+| `na0` through `na9` | all sides |
+| `nx0` through `nx9` | horizontal (`margin-inline`) |
+| `ny0` through `ny9` | vertical (`margin-block`) |
+| `nt0` through `nt9` | top |
+| `nr0` through `nr9` | right |
+| `nb0` through `nb9` | bottom |
+| `nl0` through `nl9` | left |
 
-Negative margin utilities have `-ns`, `-m`, `-l`, and `-xl` variants.
+Negative margin utilities have `-s`, `-m`, `-l`, and `-xl` variants.
 
 ## Gap
 
-Neo adds `g0` through `g7` for flex and grid gaps.
+Gap utilities cover both axes (`g*`), columns (`gc*`), and rows (`gr*`) across steps `0` through `9`.
 
-| Class | Value |
+| Pattern | Output |
 | --- | --- |
-| `g0` | `0` |
-| `g1` | `.25rem` |
-| `g2` | `.5rem` |
-| `g3` | `1rem` |
-| `g4` | `2rem` |
-| `g5` | `4rem` |
-| `g6` | `8rem` |
-| `g7` | `16rem` |
+| `g0` through `g9` | `gap: var(--spacing-N)` |
+| `gc0` through `gc9` | `column-gap: var(--spacing-N)` |
+| `gr0` through `gr9` | `row-gap: var(--spacing-N)` |
 
 ```html
-<div class="grid grid-l gtc3-l g3 g4-l">
+<div class="grid cols-1 cols-3-l g4 g5-l">
   <article>One</article>
   <article>Two</article>
   <article>Three</article>
@@ -93,11 +92,11 @@ Neo adds `g0` through `g7` for flex and grid gaps.
 
 ## Position Offsets
 
-Offset utilities use spacing steps 3 and 4 for one- and two-step offsets.
+Offset utilities use `--size` (defaulting to `--size-1` = `1rem`) for one- and two-step offsets, plus `inset-0`.
 
 | Class | Value |
 | --- | --- |
-| `top-0`, `right-0`, `bottom-0`, `left-0` | `0` |
+| `top-0`, `right-0`, `bottom-0`, `left-0`, `inset-0` | `0` |
 | `top-1`, `right-1`, `bottom-1`, `left-1` | `1rem` |
 | `top-2`, `right-2`, `bottom-2`, `left-2` | `2rem` |
 | `top--1`, `right--1`, `bottom--1`, `left--1` | `-1rem` |

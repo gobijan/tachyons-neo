@@ -8,7 +8,7 @@ Canonical component patterns built with `tachyons.css` and `app.css`. Reference 
 - Each file is self-contained with relative stylesheet paths (`../tachyons.css` and `../app.css`) and automatic light/dark theme support.
 - Top-of-file comment names the platform primitives used, so searches for a given feature land on the canonical example.
 - Prefer zero JS. When JS is unavoidable, inline it — no shared scripts.
-- Use Tachyons Neo tokens (`var(--duration-fast)`, `var(--spacing-3)`, etc.) over hardcoded values where a token exists.
+- Use Tachyons Neo tokens (`var(--duration-fast)`, `var(--spacing-4)`, etc.) over hardcoded values where a token exists.
 
 ## Index
 

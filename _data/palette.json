@@ -1,0 +1,2358 @@
+{
+  "utilityFamilies": [
+    "gray",
+    "slate-gray",
+    "stone",
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "emerald",
+    "cyan",
+    "blue",
+    "violet",
+    "pink"
+  ],
+  "families": [
+    {
+      "name": "gray",
+      "utility": true,
+      "steps": [
+        {
+          "step": 0,
+          "name": "gray-0",
+          "token": "--gray-0",
+          "value": "oklch(0 0 0)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "gray-1",
+          "token": "--gray-1",
+          "value": "oklch(0.2046 0 0)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "gray-2",
+          "token": "--gray-2",
+          "value": "oklch(0.2941 0 0)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "gray-3",
+          "token": "--gray-3",
+          "value": "oklch(0.3835 0 0)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "gray-4",
+          "token": "--gray-4",
+          "value": "oklch(0.473 0 0)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "gray-5",
+          "token": "--gray-5",
+          "value": "oklch(0.5624 0 0)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "gray-6",
+          "token": "--gray-6",
+          "value": "oklch(0.6353 0 0)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "gray-7",
+          "token": "--gray-7",
+          "value": "oklch(0.7083 0 0)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "gray-8",
+          "token": "--gray-8",
+          "value": "oklch(0.7812 0 0)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "gray-9",
+          "token": "--gray-9",
+          "value": "oklch(0.8541 0 0)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "gray-10",
+          "token": "--gray-10",
+          "value": "oklch(0.9271 0 0)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "gray-11",
+          "token": "--gray-11",
+          "value": "oklch(1 0 0)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "slate-gray",
+      "utility": true,
+      "steps": [
+        {
+          "step": 0,
+          "name": "slate-gray-0",
+          "token": "--slate-gray-0",
+          "value": "oklch(0.1408 0.0044 285.82)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "slate-gray-1",
+          "token": "--slate-gray-1",
+          "value": "oklch(0.2202 0.0088 286.29)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "slate-gray-2",
+          "token": "--slate-gray-2",
+          "value": "oklch(0.2997 0.0132 286.77)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "slate-gray-3",
+          "token": "--slate-gray-3",
+          "value": "oklch(0.3792 0.0176 287.24)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "slate-gray-4",
+          "token": "--slate-gray-4",
+          "value": "oklch(0.4587 0.0219 287.71)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "slate-gray-5",
+          "token": "--slate-gray-5",
+          "value": "oklch(0.5382 0.0263 288.18)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "slate-gray-6",
+          "token": "--slate-gray-6",
+          "value": "oklch(0.6117 0.0222 287.88)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "slate-gray-7",
+          "token": "--slate-gray-7",
+          "value": "oklch(0.6853 0.018 287.58)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "slate-gray-8",
+          "token": "--slate-gray-8",
+          "value": "oklch(0.7588 0.0138 287.28)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "slate-gray-9",
+          "token": "--slate-gray-9",
+          "value": "oklch(0.8323 0.0097 286.98)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "slate-gray-10",
+          "token": "--slate-gray-10",
+          "value": "oklch(0.9059 0.0055 286.68)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "slate-gray-11",
+          "token": "--slate-gray-11",
+          "value": "oklch(0.9794 0.0013 286.38)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "blue",
+      "utility": true,
+      "steps": [
+        {
+          "step": 0,
+          "name": "blue-0",
+          "token": "--blue-0",
+          "value": "oklch(0.2066 0.0977 258.17)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "blue-1",
+          "token": "--blue-1",
+          "value": "oklch(0.2581 0.1313 258.92)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "blue-2",
+          "token": "--blue-2",
+          "value": "oklch(0.3097 0.1649 259.67)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "blue-3",
+          "token": "--blue-3",
+          "value": "oklch(0.3613 0.1985 260.42)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "blue-4",
+          "token": "--blue-4",
+          "value": "oklch(0.4128 0.2322 261.18)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "blue-5",
+          "token": "--blue-5",
+          "value": "oklch(0.4644 0.2658 261.93)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "blue-6",
+          "token": "--blue-6",
+          "value": "oklch(0.5757 0.2225 260.19)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "blue-7",
+          "token": "--blue-7",
+          "value": "oklch(0.6869 0.1792 258.45)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "blue-8",
+          "token": "--blue-8",
+          "value": "oklch(0.8312 0.093 255.68)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "blue-9",
+          "token": "--blue-9",
+          "value": "oklch(0.874 0.0691 256.12)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "blue-10",
+          "token": "--blue-10",
+          "value": "oklch(0.9168 0.0452 256.56)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "blue-11",
+          "token": "--blue-11",
+          "value": "oklch(0.9596 0.0213 257)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "indigo",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "indigo-0",
+          "token": "--indigo-0",
+          "value": "oklch(0.1871 0.0882 282.81)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "indigo-1",
+          "token": "--indigo-1",
+          "value": "oklch(0.2541 0.1278 280.83)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "indigo-2",
+          "token": "--indigo-2",
+          "value": "oklch(0.3211 0.1675 278.85)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "indigo-3",
+          "token": "--indigo-3",
+          "value": "oklch(0.3881 0.2071 276.87)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "indigo-4",
+          "token": "--indigo-4",
+          "value": "oklch(0.4551 0.2467 274.89)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "indigo-5",
+          "token": "--indigo-5",
+          "value": "oklch(0.5221 0.2864 272.91)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "indigo-6",
+          "token": "--indigo-6",
+          "value": "oklch(0.5888 0.2434 275.11)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "indigo-7",
+          "token": "--indigo-7",
+          "value": "oklch(0.6554 0.2005 277.31)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "indigo-8",
+          "token": "--indigo-8",
+          "value": "oklch(0.7807 0.1245 281.49)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "indigo-9",
+          "token": "--indigo-9",
+          "value": "oklch(0.8403 0.0901 273.32)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "indigo-10",
+          "token": "--indigo-10",
+          "value": "oklch(0.9 0.0557 265.16)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "indigo-11",
+          "token": "--indigo-11",
+          "value": "oklch(0.9596 0.0213 257)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "violet",
+      "utility": true,
+      "steps": [
+        {
+          "step": 0,
+          "name": "violet-0",
+          "token": "--violet-0",
+          "value": "oklch(0.1476 0.043 313.96)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "violet-1",
+          "token": "--violet-1",
+          "value": "oklch(0.2295 0.0839 313.4)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "violet-2",
+          "token": "--violet-2",
+          "value": "oklch(0.3114 0.1248 312.84)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "violet-3",
+          "token": "--violet-3",
+          "value": "oklch(0.3933 0.1657 312.28)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "violet-4",
+          "token": "--violet-4",
+          "value": "oklch(0.4752 0.2066 311.71)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "violet-5",
+          "token": "--violet-5",
+          "value": "oklch(0.557 0.2475 311.15)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "violet-6",
+          "token": "--violet-6",
+          "value": "oklch(0.6309 0.2698 315.52)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "violet-7",
+          "token": "--violet-7",
+          "value": "oklch(0.6979 0.22 315.18)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "violet-8",
+          "token": "--violet-8",
+          "value": "oklch(0.765 0.1702 314.85)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "violet-9",
+          "token": "--violet-9",
+          "value": "oklch(0.832 0.1204 314.51)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "violet-10",
+          "token": "--violet-10",
+          "value": "oklch(0.8991 0.0706 314.17)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "violet-11",
+          "token": "--violet-11",
+          "value": "oklch(0.9662 0.0208 313.83)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "magenta",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "magenta-0",
+          "token": "--magenta-0",
+          "value": "oklch(0.1423 0.0376 337.54)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "magenta-1",
+          "token": "--magenta-1",
+          "value": "oklch(0.2262 0.0745 337.91)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "magenta-2",
+          "token": "--magenta-2",
+          "value": "oklch(0.3101 0.1114 338.27)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "magenta-3",
+          "token": "--magenta-3",
+          "value": "oklch(0.394 0.1484 338.64)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "magenta-4",
+          "token": "--magenta-4",
+          "value": "oklch(0.4779 0.1853 339.01)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "magenta-5",
+          "token": "--magenta-5",
+          "value": "oklch(0.5618 0.2222 339.37)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "magenta-6",
+          "token": "--magenta-6",
+          "value": "oklch(0.6269 0.2799 340.36)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "magenta-7",
+          "token": "--magenta-7",
+          "value": "oklch(0.6958 0.2269 338.73)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "magenta-8",
+          "token": "--magenta-8",
+          "value": "oklch(0.7646 0.1739 337.11)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "magenta-9",
+          "token": "--magenta-9",
+          "value": "oklch(0.8335 0.121 335.48)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "magenta-10",
+          "token": "--magenta-10",
+          "value": "oklch(0.9023 0.068 333.86)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "magenta-11",
+          "token": "--magenta-11",
+          "value": "oklch(0.9712 0.015 332.23)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "red",
+      "utility": true,
+      "steps": [
+        {
+          "step": 0,
+          "name": "red-0",
+          "token": "--red-0",
+          "value": "oklch(0.1271 0.037 6.44)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "red-1",
+          "token": "--red-1",
+          "value": "oklch(0.2122 0.0728 9.21)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "red-2",
+          "token": "--red-2",
+          "value": "oklch(0.2974 0.1085 11.99)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "red-3",
+          "token": "--red-3",
+          "value": "oklch(0.3825 0.1442 14.77)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "red-4",
+          "token": "--red-4",
+          "value": "oklch(0.4677 0.18 17.54)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "red-5",
+          "token": "--red-5",
+          "value": "oklch(0.5528 0.2157 20.32)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "red-6",
+          "token": "--red-6",
+          "value": "oklch(0.6214 0.2591 17.35)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "red-7",
+          "token": "--red-7",
+          "value": "oklch(0.6895 0.2106 14.61)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "red-8",
+          "token": "--red-8",
+          "value": "oklch(0.7576 0.1621 11.87)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "red-9",
+          "token": "--red-9",
+          "value": "oklch(0.8256 0.1136 9.13)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "red-10",
+          "token": "--red-10",
+          "value": "oklch(0.8937 0.0652 6.39)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "red-11",
+          "token": "--red-11",
+          "value": "oklch(0.9618 0.0167 3.65)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "red-orange",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "red-orange-0",
+          "token": "--red-orange-0",
+          "value": "oklch(0.1684 0.0281 46.87)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "red-orange-1",
+          "token": "--red-orange-1",
+          "value": "oklch(0.2459 0.061 44.2)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "red-orange-2",
+          "token": "--red-orange-2",
+          "value": "oklch(0.3233 0.0939 41.53)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "red-orange-3",
+          "token": "--red-orange-3",
+          "value": "oklch(0.4008 0.1267 38.86)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "red-orange-4",
+          "token": "--red-orange-4",
+          "value": "oklch(0.4782 0.1596 36.2)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "red-orange-5",
+          "token": "--red-orange-5",
+          "value": "oklch(0.5557 0.1925 33.53)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "red-orange-6",
+          "token": "--red-orange-6",
+          "value": "oklch(0.6405 0.257 32.68)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "red-orange-7",
+          "token": "--red-orange-7",
+          "value": "oklch(0.7069 0.2085 34.98)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "red-orange-8",
+          "token": "--red-orange-8",
+          "value": "oklch(0.7732 0.16 37.28)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "red-orange-9",
+          "token": "--red-orange-9",
+          "value": "oklch(0.8395 0.1115 39.58)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "red-orange-10",
+          "token": "--red-orange-10",
+          "value": "oklch(0.9058 0.0631 41.88)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "red-orange-11",
+          "token": "--red-orange-11",
+          "value": "oklch(0.9722 0.0146 44.18)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "orange",
+      "utility": true,
+      "steps": [
+        {
+          "step": 0,
+          "name": "orange-0",
+          "token": "--orange-0",
+          "value": "oklch(0.1668 0.0238 72.77)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "orange-1",
+          "token": "--orange-1",
+          "value": "oklch(0.2438 0.0438 69.96)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "orange-2",
+          "token": "--orange-2",
+          "value": "oklch(0.3208 0.0638 67.15)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "orange-3",
+          "token": "--orange-3",
+          "value": "oklch(0.3978 0.0838 64.35)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "orange-4",
+          "token": "--orange-4",
+          "value": "oklch(0.4749 0.1039 61.54)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "orange-5",
+          "token": "--orange-5",
+          "value": "oklch(0.5519 0.1239 58.73)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "orange-6",
+          "token": "--orange-6",
+          "value": "oklch(0.6549 0.1669 56.62)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "orange-7",
+          "token": "--orange-7",
+          "value": "oklch(0.7578 0.2099 54.51)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "orange-8",
+          "token": "--orange-8",
+          "value": "oklch(0.8123 0.1612 56.22)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "orange-9",
+          "token": "--orange-9",
+          "value": "oklch(0.8668 0.1125 57.93)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "orange-10",
+          "token": "--orange-10",
+          "value": "oklch(0.9213 0.0638 59.64)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "orange-11",
+          "token": "--orange-11",
+          "value": "oklch(0.9758 0.0151 61.35)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "gold",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "gold-0",
+          "token": "--gold-0",
+          "value": "oklch(0.1685 0.0213 79.39)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "gold-1",
+          "token": "--gold-1",
+          "value": "oklch(0.2447 0.0383 78.88)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "gold-2",
+          "token": "--gold-2",
+          "value": "oklch(0.321 0.0553 78.37)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "gold-3",
+          "token": "--gold-3",
+          "value": "oklch(0.3972 0.0723 77.86)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "gold-4",
+          "token": "--gold-4",
+          "value": "oklch(0.4735 0.0893 77.35)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "gold-5",
+          "token": "--gold-5",
+          "value": "oklch(0.5497 0.1063 76.85)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "gold-6",
+          "token": "--gold-6",
+          "value": "oklch(0.6741 0.1426 78.11)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "gold-7",
+          "token": "--gold-7",
+          "value": "oklch(0.7984 0.1789 79.38)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "gold-8",
+          "token": "--gold-8",
+          "value": "oklch(0.8425 0.139 77.68)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "gold-9",
+          "token": "--gold-9",
+          "value": "oklch(0.8866 0.099 75.98)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "gold-10",
+          "token": "--gold-10",
+          "value": "oklch(0.9306 0.0591 74.28)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "gold-11",
+          "token": "--gold-11",
+          "value": "oklch(0.9747 0.0192 72.58)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "yellow",
+      "utility": true,
+      "steps": [
+        {
+          "step": 0,
+          "name": "yellow-0",
+          "token": "--yellow-0",
+          "value": "oklch(0.1707 0.0202 103.64)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "yellow-1",
+          "token": "--yellow-1",
+          "value": "oklch(0.2458 0.0398 104.63)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "yellow-2",
+          "token": "--yellow-2",
+          "value": "oklch(0.3209 0.0594 105.61)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "yellow-3",
+          "token": "--yellow-3",
+          "value": "oklch(0.3961 0.079 106.59)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "yellow-4",
+          "token": "--yellow-4",
+          "value": "oklch(0.4712 0.0986 107.58)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "yellow-5",
+          "token": "--yellow-5",
+          "value": "oklch(0.5463 0.1182 108.56)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "yellow-6",
+          "token": "--yellow-6",
+          "value": "oklch(0.744 0.1696 107.88)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "yellow-7",
+          "token": "--yellow-7",
+          "value": "oklch(0.9417 0.221 107.21)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "yellow-8",
+          "token": "--yellow-8",
+          "value": "oklch(0.9513 0.1759 105.67)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "yellow-9",
+          "token": "--yellow-9",
+          "value": "oklch(0.9609 0.1308 104.14)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "yellow-10",
+          "token": "--yellow-10",
+          "value": "oklch(0.9706 0.0856 102.6)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "yellow-11",
+          "token": "--yellow-11",
+          "value": "oklch(0.9802 0.0405 101.07)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "green",
+      "utility": true,
+      "steps": [
+        {
+          "step": 0,
+          "name": "green-0",
+          "token": "--green-0",
+          "value": "oklch(0.166 0.0224 141.55)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "green-1",
+          "token": "--green-1",
+          "value": "oklch(0.2405 0.0457 142.69)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "green-2",
+          "token": "--green-2",
+          "value": "oklch(0.3151 0.0691 143.82)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "green-3",
+          "token": "--green-3",
+          "value": "oklch(0.3896 0.0924 144.95)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "green-4",
+          "token": "--green-4",
+          "value": "oklch(0.4641 0.1158 146.08)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "green-5",
+          "token": "--green-5",
+          "value": "oklch(0.5387 0.1392 147.21)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "green-6",
+          "token": "--green-6",
+          "value": "oklch(0.6443 0.1863 151.11)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "green-7",
+          "token": "--green-7",
+          "value": "oklch(0.75 0.2334 155)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "green-8",
+          "token": "--green-8",
+          "value": "oklch(0.8067 0.1835 152.58)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "green-9",
+          "token": "--green-9",
+          "value": "oklch(0.8635 0.1335 150.16)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "green-10",
+          "token": "--green-10",
+          "value": "oklch(0.9202 0.0836 147.73)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "green-11",
+          "token": "--green-11",
+          "value": "oklch(0.977 0.0336 145.31)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "teal",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "teal-0",
+          "token": "--teal-0",
+          "value": "oklch(0.1621 0.0165 165.67)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "teal-1",
+          "token": "--teal-1",
+          "value": "oklch(0.2363 0.0332 166.4)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "teal-2",
+          "token": "--teal-2",
+          "value": "oklch(0.3106 0.0499 167.13)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "teal-3",
+          "token": "--teal-3",
+          "value": "oklch(0.3848 0.0666 167.86)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "teal-4",
+          "token": "--teal-4",
+          "value": "oklch(0.4591 0.0833 168.59)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "teal-5",
+          "token": "--teal-5",
+          "value": "oklch(0.5333 0.1 169.33)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "teal-6",
+          "token": "--teal-6",
+          "value": "oklch(0.6168 0.1329 172.4)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "teal-7",
+          "token": "--teal-7",
+          "value": "oklch(0.7002 0.1657 175.47)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "teal-8",
+          "token": "--teal-8",
+          "value": "oklch(0.7673 0.128 172.78)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "teal-9",
+          "token": "--teal-9",
+          "value": "oklch(0.8344 0.0903 170.1)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "teal-10",
+          "token": "--teal-10",
+          "value": "oklch(0.9014 0.0526 167.42)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "teal-11",
+          "token": "--teal-11",
+          "value": "oklch(0.9685 0.0149 164.73)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "cyan",
+      "utility": true,
+      "steps": [
+        {
+          "step": 0,
+          "name": "cyan-0",
+          "token": "--cyan-0",
+          "value": "oklch(0.1737 0.0123 186.51)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "cyan-1",
+          "token": "--cyan-1",
+          "value": "oklch(0.245 0.0257 190.05)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "cyan-2",
+          "token": "--cyan-2",
+          "value": "oklch(0.3163 0.039 193.58)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "cyan-3",
+          "token": "--cyan-3",
+          "value": "oklch(0.3877 0.0523 197.12)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "cyan-4",
+          "token": "--cyan-4",
+          "value": "oklch(0.459 0.0657 200.66)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "cyan-5",
+          "token": "--cyan-5",
+          "value": "oklch(0.5303 0.079 204.2)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "cyan-6",
+          "token": "--cyan-6",
+          "value": "oklch(0.6612 0.1255 202.88)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "cyan-7",
+          "token": "--cyan-7",
+          "value": "oklch(0.792 0.1719 201.56)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "cyan-8",
+          "token": "--cyan-8",
+          "value": "oklch(0.8388 0.1365 200.33)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "cyan-9",
+          "token": "--cyan-9",
+          "value": "oklch(0.8856 0.101 199.11)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "cyan-10",
+          "token": "--cyan-10",
+          "value": "oklch(0.9324 0.0655 197.89)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "cyan-11",
+          "token": "--cyan-11",
+          "value": "oklch(0.9792 0.03 196.67)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "sky",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "sky-0",
+          "token": "--sky-0",
+          "value": "oklch(0.17 0.03 245)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "sky-1",
+          "token": "--sky-1",
+          "value": "oklch(0.242 0.048 244)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "sky-2",
+          "token": "--sky-2",
+          "value": "oklch(0.314 0.066 243)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "sky-3",
+          "token": "--sky-3",
+          "value": "oklch(0.386 0.084 242)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "sky-4",
+          "token": "--sky-4",
+          "value": "oklch(0.458 0.102 241)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "sky-5",
+          "token": "--sky-5",
+          "value": "oklch(0.53 0.12 240)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "sky-6",
+          "token": "--sky-6",
+          "value": "oklch(0.635 0.15 236.5)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "sky-7",
+          "token": "--sky-7",
+          "value": "oklch(0.74 0.18 233)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "sky-8",
+          "token": "--sky-8",
+          "value": "oklch(0.8 0.1387 232.25)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "sky-9",
+          "token": "--sky-9",
+          "value": "oklch(0.86 0.0975 231.5)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "sky-10",
+          "token": "--sky-10",
+          "value": "oklch(0.92 0.0563 230.75)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "sky-11",
+          "token": "--sky-11",
+          "value": "oklch(0.98 0.015 230)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "lime",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "lime-0",
+          "token": "--lime-0",
+          "value": "oklch(0.17 0.035 128)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "lime-1",
+          "token": "--lime-1",
+          "value": "oklch(0.244 0.057 128)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "lime-2",
+          "token": "--lime-2",
+          "value": "oklch(0.318 0.079 128)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "lime-3",
+          "token": "--lime-3",
+          "value": "oklch(0.392 0.101 128)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "lime-4",
+          "token": "--lime-4",
+          "value": "oklch(0.466 0.123 128)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "lime-5",
+          "token": "--lime-5",
+          "value": "oklch(0.54 0.145 128)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "lime-6",
+          "token": "--lime-6",
+          "value": "oklch(0.705 0.1975 126.5)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "lime-7",
+          "token": "--lime-7",
+          "value": "oklch(0.87 0.25 125)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "lime-8",
+          "token": "--lime-8",
+          "value": "oklch(0.8982 0.195 124.25)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "lime-9",
+          "token": "--lime-9",
+          "value": "oklch(0.9265 0.14 123.5)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "lime-10",
+          "token": "--lime-10",
+          "value": "oklch(0.9547 0.085 122.75)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "lime-11",
+          "token": "--lime-11",
+          "value": "oklch(0.983 0.03 122)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "emerald",
+      "utility": true,
+      "steps": [
+        {
+          "step": 0,
+          "name": "emerald-0",
+          "token": "--emerald-0",
+          "value": "oklch(0.16 0.025 165)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "emerald-1",
+          "token": "--emerald-1",
+          "value": "oklch(0.234 0.045 164.6)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "emerald-2",
+          "token": "--emerald-2",
+          "value": "oklch(0.308 0.065 164.2)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "emerald-3",
+          "token": "--emerald-3",
+          "value": "oklch(0.382 0.085 163.8)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "emerald-4",
+          "token": "--emerald-4",
+          "value": "oklch(0.456 0.105 163.4)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "emerald-5",
+          "token": "--emerald-5",
+          "value": "oklch(0.53 0.125 163)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "emerald-6",
+          "token": "--emerald-6",
+          "value": "oklch(0.645 0.1625 163)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "emerald-7",
+          "token": "--emerald-7",
+          "value": "oklch(0.76 0.2 163)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "emerald-8",
+          "token": "--emerald-8",
+          "value": "oklch(0.8147 0.1552 163.25)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "emerald-9",
+          "token": "--emerald-9",
+          "value": "oklch(0.8695 0.1105 163.5)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "emerald-10",
+          "token": "--emerald-10",
+          "value": "oklch(0.9243 0.0658 163.75)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "emerald-11",
+          "token": "--emerald-11",
+          "value": "oklch(0.979 0.021 164)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "purple",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "purple-0",
+          "token": "--purple-0",
+          "value": "oklch(0.165 0.06 296)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "purple-1",
+          "token": "--purple-1",
+          "value": "oklch(0.24 0.098 296)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "purple-2",
+          "token": "--purple-2",
+          "value": "oklch(0.315 0.136 296)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "purple-3",
+          "token": "--purple-3",
+          "value": "oklch(0.39 0.174 296)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "purple-4",
+          "token": "--purple-4",
+          "value": "oklch(0.465 0.212 296)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "purple-5",
+          "token": "--purple-5",
+          "value": "oklch(0.54 0.25 296)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "purple-6",
+          "token": "--purple-6",
+          "value": "oklch(0.63 0.27 300)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "purple-7",
+          "token": "--purple-7",
+          "value": "oklch(0.699 0.2196 300)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "purple-8",
+          "token": "--purple-8",
+          "value": "oklch(0.768 0.1692 300)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "purple-9",
+          "token": "--purple-9",
+          "value": "oklch(0.837 0.1188 300)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "purple-10",
+          "token": "--purple-10",
+          "value": "oklch(0.906 0.0684 300)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "purple-11",
+          "token": "--purple-11",
+          "value": "oklch(0.975 0.018 300)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "pink",
+      "utility": true,
+      "steps": [
+        {
+          "step": 0,
+          "name": "pink-0",
+          "token": "--pink-0",
+          "value": "oklch(0.16 0.035 350)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "pink-1",
+          "token": "--pink-1",
+          "value": "oklch(0.238 0.068 350)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "pink-2",
+          "token": "--pink-2",
+          "value": "oklch(0.316 0.101 350)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "pink-3",
+          "token": "--pink-3",
+          "value": "oklch(0.394 0.134 350)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "pink-4",
+          "token": "--pink-4",
+          "value": "oklch(0.472 0.167 350)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "pink-5",
+          "token": "--pink-5",
+          "value": "oklch(0.55 0.2 350)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "pink-6",
+          "token": "--pink-6",
+          "value": "oklch(0.66 0.195 349)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "pink-7",
+          "token": "--pink-7",
+          "value": "oklch(0.77 0.19 348)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "pink-8",
+          "token": "--pink-8",
+          "value": "oklch(0.822 0.1457 347.25)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "pink-9",
+          "token": "--pink-9",
+          "value": "oklch(0.874 0.1015 346.5)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "pink-10",
+          "token": "--pink-10",
+          "value": "oklch(0.926 0.0573 345.75)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "pink-11",
+          "token": "--pink-11",
+          "value": "oklch(0.978 0.013 345)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "rose",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "rose-0",
+          "token": "--rose-0",
+          "value": "oklch(0.15 0.03 5)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "rose-1",
+          "token": "--rose-1",
+          "value": "oklch(0.23 0.065 5)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "rose-2",
+          "token": "--rose-2",
+          "value": "oklch(0.31 0.1 5)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "rose-3",
+          "token": "--rose-3",
+          "value": "oklch(0.39 0.135 5)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "rose-4",
+          "token": "--rose-4",
+          "value": "oklch(0.47 0.17 5)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "rose-5",
+          "token": "--rose-5",
+          "value": "oklch(0.55 0.205 5)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "rose-6",
+          "token": "--rose-6",
+          "value": "oklch(0.6475 0.1975 6.5)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "rose-7",
+          "token": "--rose-7",
+          "value": "oklch(0.745 0.19 8)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "rose-8",
+          "token": "--rose-8",
+          "value": "oklch(0.803 0.1465 8)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "rose-9",
+          "token": "--rose-9",
+          "value": "oklch(0.861 0.103 8)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "rose-10",
+          "token": "--rose-10",
+          "value": "oklch(0.919 0.0595 8)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "rose-11",
+          "token": "--rose-11",
+          "value": "oklch(0.977 0.016 8)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "stone",
+      "utility": true,
+      "steps": [
+        {
+          "step": 0,
+          "name": "stone-0",
+          "token": "--stone-0",
+          "value": "oklch(0.15 0.007 80)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "stone-1",
+          "token": "--stone-1",
+          "value": "oklch(0.23 0.0092 80)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "stone-2",
+          "token": "--stone-2",
+          "value": "oklch(0.31 0.0114 80)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "stone-3",
+          "token": "--stone-3",
+          "value": "oklch(0.39 0.0136 80)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "stone-4",
+          "token": "--stone-4",
+          "value": "oklch(0.47 0.0158 80)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "stone-5",
+          "token": "--stone-5",
+          "value": "oklch(0.55 0.018 80)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "stone-6",
+          "token": "--stone-6",
+          "value": "oklch(0.6217 0.0158 81)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "stone-7",
+          "token": "--stone-7",
+          "value": "oklch(0.6933 0.0137 82)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "stone-8",
+          "token": "--stone-8",
+          "value": "oklch(0.765 0.0115 83)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "stone-9",
+          "token": "--stone-9",
+          "value": "oklch(0.8367 0.0093 84)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "stone-10",
+          "token": "--stone-10",
+          "value": "oklch(0.9083 0.0072 85)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "stone-11",
+          "token": "--stone-11",
+          "value": "oklch(0.98 0.005 86)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "taupe",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "taupe-0",
+          "token": "--taupe-0",
+          "value": "oklch(0.15 0.009 48)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "taupe-1",
+          "token": "--taupe-1",
+          "value": "oklch(0.229 0.0142 48)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "taupe-2",
+          "token": "--taupe-2",
+          "value": "oklch(0.308 0.0194 48)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "taupe-3",
+          "token": "--taupe-3",
+          "value": "oklch(0.387 0.0246 48)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "taupe-4",
+          "token": "--taupe-4",
+          "value": "oklch(0.466 0.0298 48)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "taupe-5",
+          "token": "--taupe-5",
+          "value": "oklch(0.545 0.035 48)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "taupe-6",
+          "token": "--taupe-6",
+          "value": "oklch(0.63 0.032 48.67)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "taupe-7",
+          "token": "--taupe-7",
+          "value": "oklch(0.715 0.029 49.33)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "taupe-8",
+          "token": "--taupe-8",
+          "value": "oklch(0.8 0.026 50)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "taupe-9",
+          "token": "--taupe-9",
+          "value": "oklch(0.8593 0.0197 54)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "taupe-10",
+          "token": "--taupe-10",
+          "value": "oklch(0.9187 0.0133 58)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "taupe-11",
+          "token": "--taupe-11",
+          "value": "oklch(0.978 0.007 62)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "mauve",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "mauve-0",
+          "token": "--mauve-0",
+          "value": "oklch(0.15 0.014 326)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "mauve-1",
+          "token": "--mauve-1",
+          "value": "oklch(0.228 0.0198 326)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "mauve-2",
+          "token": "--mauve-2",
+          "value": "oklch(0.306 0.0256 326)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "mauve-3",
+          "token": "--mauve-3",
+          "value": "oklch(0.384 0.0314 326)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "mauve-4",
+          "token": "--mauve-4",
+          "value": "oklch(0.462 0.0372 326)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "mauve-5",
+          "token": "--mauve-5",
+          "value": "oklch(0.54 0.043 326)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "mauve-6",
+          "token": "--mauve-6",
+          "value": "oklch(0.6267 0.038 326)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "mauve-7",
+          "token": "--mauve-7",
+          "value": "oklch(0.7133 0.033 326)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "mauve-8",
+          "token": "--mauve-8",
+          "value": "oklch(0.8 0.028 326)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "mauve-9",
+          "token": "--mauve-9",
+          "value": "oklch(0.86 0.0207 326)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "mauve-10",
+          "token": "--mauve-10",
+          "value": "oklch(0.92 0.0133 326)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "mauve-11",
+          "token": "--mauve-11",
+          "value": "oklch(0.98 0.006 326)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "mist",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "mist-0",
+          "token": "--mist-0",
+          "value": "oklch(0.15 0.012 225)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "mist-1",
+          "token": "--mist-1",
+          "value": "oklch(0.228 0.0152 224)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "mist-2",
+          "token": "--mist-2",
+          "value": "oklch(0.306 0.0184 223)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "mist-3",
+          "token": "--mist-3",
+          "value": "oklch(0.384 0.0216 222)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "mist-4",
+          "token": "--mist-4",
+          "value": "oklch(0.462 0.0248 221)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "mist-5",
+          "token": "--mist-5",
+          "value": "oklch(0.54 0.028 220)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "mist-6",
+          "token": "--mist-6",
+          "value": "oklch(0.6267 0.026 218.33)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "mist-7",
+          "token": "--mist-7",
+          "value": "oklch(0.7133 0.024 216.67)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "mist-8",
+          "token": "--mist-8",
+          "value": "oklch(0.8 0.022 215)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "mist-9",
+          "token": "--mist-9",
+          "value": "oklch(0.86 0.0167 213.33)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "mist-10",
+          "token": "--mist-10",
+          "value": "oklch(0.92 0.0113 211.67)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "mist-11",
+          "token": "--mist-11",
+          "value": "oklch(0.98 0.006 210)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "olive",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "olive-0",
+          "token": "--olive-0",
+          "value": "oklch(0.16 0.014 110)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "olive-1",
+          "token": "--olive-1",
+          "value": "oklch(0.236 0.0202 110)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "olive-2",
+          "token": "--olive-2",
+          "value": "oklch(0.312 0.0264 110)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "olive-3",
+          "token": "--olive-3",
+          "value": "oklch(0.388 0.0326 110)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "olive-4",
+          "token": "--olive-4",
+          "value": "oklch(0.464 0.0388 110)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "olive-5",
+          "token": "--olive-5",
+          "value": "oklch(0.54 0.045 110)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "olive-6",
+          "token": "--olive-6",
+          "value": "oklch(0.6267 0.0413 109.33)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "olive-7",
+          "token": "--olive-7",
+          "value": "oklch(0.7133 0.0377 108.67)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "olive-8",
+          "token": "--olive-8",
+          "value": "oklch(0.8 0.034 108)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "olive-9",
+          "token": "--olive-9",
+          "value": "oklch(0.8607 0.0257 107.33)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "olive-10",
+          "token": "--olive-10",
+          "value": "oklch(0.9213 0.0173 106.67)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "olive-11",
+          "token": "--olive-11",
+          "value": "oklch(0.982 0.009 106)",
+          "text": "black"
+        }
+      ]
+    },
+    {
+      "name": "steel",
+      "utility": false,
+      "steps": [
+        {
+          "step": 0,
+          "name": "steel-0",
+          "token": "--steel-0",
+          "value": "oklch(0.16 0.028 258)",
+          "text": "white"
+        },
+        {
+          "step": 1,
+          "name": "steel-1",
+          "token": "--steel-1",
+          "value": "oklch(0.236 0.032 257.6)",
+          "text": "white"
+        },
+        {
+          "step": 2,
+          "name": "steel-2",
+          "token": "--steel-2",
+          "value": "oklch(0.312 0.036 257.2)",
+          "text": "white"
+        },
+        {
+          "step": 3,
+          "name": "steel-3",
+          "token": "--steel-3",
+          "value": "oklch(0.388 0.04 256.8)",
+          "text": "white"
+        },
+        {
+          "step": 4,
+          "name": "steel-4",
+          "token": "--steel-4",
+          "value": "oklch(0.464 0.044 256.4)",
+          "text": "white"
+        },
+        {
+          "step": 5,
+          "name": "steel-5",
+          "token": "--steel-5",
+          "value": "oklch(0.54 0.048 256)",
+          "text": "white"
+        },
+        {
+          "step": 6,
+          "name": "steel-6",
+          "token": "--steel-6",
+          "value": "oklch(0.611 0.054 255.5)",
+          "text": "black"
+        },
+        {
+          "step": 7,
+          "name": "steel-7",
+          "token": "--steel-7",
+          "value": "oklch(0.682 0.06 255)",
+          "text": "black"
+        },
+        {
+          "step": 8,
+          "name": "steel-8",
+          "token": "--steel-8",
+          "value": "oklch(0.7565 0.0473 254.25)",
+          "text": "black"
+        },
+        {
+          "step": 9,
+          "name": "steel-9",
+          "token": "--steel-9",
+          "value": "oklch(0.831 0.0345 253.5)",
+          "text": "black"
+        },
+        {
+          "step": 10,
+          "name": "steel-10",
+          "token": "--steel-10",
+          "value": "oklch(0.9055 0.0217 252.75)",
+          "text": "black"
+        },
+        {
+          "step": 11,
+          "name": "steel-11",
+          "token": "--steel-11",
+          "value": "oklch(0.98 0.009 252)",
+          "text": "black"
+        }
+      ]
+    }
+  ]
+}

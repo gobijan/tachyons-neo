@@ -1,0 +1,11 @@
+@responsive {
+  .cover { background-size: cover; }
+  .contain { background-size: contain; }
+  .object-cover { object-fit: cover; }
+  .object-contain { object-fit: contain; }
+  .bg-center { background-repeat: no-repeat; background-position: center; }
+  .bg-top { background-repeat: no-repeat; background-position: top; }
+  .bg-right { background-repeat: no-repeat; background-position: right; }
+  .bg-bottom { background-repeat: no-repeat; background-position: bottom; }
+  .bg-left { background-repeat: no-repeat; background-position: left; }
+}

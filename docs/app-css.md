@@ -6,10 +6,10 @@ summary: "app.css is the optional semantic layer for product interfaces: theme t
 
 ## Load Order
 
-Load `app.css` after `tachyons.css`.
+Load `app.css` after `tachyons.min.css` (or `tachyons.css`).
 
 ```html
-<link rel="stylesheet" href="/tachyons.css">
+<link rel="stylesheet" href="/tachyons.min.css">
 <link rel="stylesheet" href="/app.css">
 ```
 
@@ -43,11 +43,11 @@ Subtle state surfaces (`accent-subtle`, `danger-subtle`, `success-subtle`, `warn
 
 `current-*` utilities apply only while an element is `aria-current` (any value except empty or `false`), `aria-selected="true"`, or `aria-pressed="true"`. They win over base and `hover-*` utilities, so the ARIA attribute is the only thing to toggle.
 
-<div class="ba b--border-1 bg-surface-1 br3 pa3 mb4 ">
-<div class="inline-flex g1 pa1 br-pill bg-surface-3" role="group" aria-label="Example period">
-  <button type="button" aria-pressed="false" class="button-reset ph3 pv1 br-pill f6 text-2 hover-text-1 current-text-1 current-bg-surface-base current-fw5 pointer focus-ring" onclick="for (const b of this.parentElement.children) b.setAttribute('aria-pressed', b === this)">Day</button>
-  <button type="button" aria-pressed="true" class="button-reset ph3 pv1 br-pill f6 text-2 hover-text-1 current-text-1 current-bg-surface-base current-fw5 pointer focus-ring" onclick="for (const b of this.parentElement.children) b.setAttribute('aria-pressed', b === this)">Week</button>
-  <button type="button" aria-pressed="false" class="button-reset ph3 pv1 br-pill f6 text-2 hover-text-1 current-text-1 current-bg-surface-base current-fw5 pointer focus-ring" onclick="for (const b of this.parentElement.children) b.setAttribute('aria-pressed', b === this)">Month</button>
+<div class="ba b--border-1 bg-surface-1 br3 p4 mb5">
+<div class="inline-flex g2 p2 br-pill bg-surface-3" role="group" aria-label="Example period">
+  <button type="button" aria-pressed="false" class="button-reset px4 py2 br-pill f2 text-2 hover-text-1 current-text-1 current-bg-surface-base current-fw5 pointer focus-ring" onclick="for (const b of this.parentElement.children) b.setAttribute('aria-pressed', b === this)">Day</button>
+  <button type="button" aria-pressed="true" class="button-reset px4 py2 br-pill f2 text-2 hover-text-1 current-text-1 current-bg-surface-base current-fw5 pointer focus-ring" onclick="for (const b of this.parentElement.children) b.setAttribute('aria-pressed', b === this)">Week</button>
+  <button type="button" aria-pressed="false" class="button-reset px4 py2 br-pill f2 text-2 hover-text-1 current-text-1 current-bg-surface-base current-fw5 pointer focus-ring" onclick="for (const b of this.parentElement.children) b.setAttribute('aria-pressed', b === this)">Month</button>
 </div>
 </div>
 
@@ -75,22 +75,22 @@ The set is deliberately small. Write project CSS for other state styles. The [cu
 
 `anchor-bottom-start` and `anchor-bottom-end` place a popover below its anchor, aligned to the start or end edge, and flip when space runs out. The anchor is the button that invoked the popover. Set `--anchor` to an `anchor-name` to choose another element, and `--anchor-gap` to change the distance.
 
-<div class="ba b--border-1 bg-surface-1 br3 pa3 mb4 flex justify-between g3">
+<div class="ba b--border-1 bg-surface-1 br3 p4 mb5 flex justify-between g4">
   <button type="button" popovertarget="docs-menu-start">Start</button>
-  <div id="docs-menu-start" popover class="anchor-bottom-start fade-y pa3 bg-surface-base text-1 ba b--border-1 br3 shadow-4 f6">Aligned to the start edge</div>
+  <div id="docs-menu-start" popover class="anchor-bottom-start fade-y p4 bg-surface-base text-1 ba b--border-1 br3 shadow-4 f2">Aligned to the start edge</div>
   <button type="button" popovertarget="docs-menu-end">End</button>
-  <div id="docs-menu-end" popover class="anchor-bottom-end fade-y pa3 bg-surface-base text-1 ba b--border-1 br3 shadow-4 f6">Aligned to the end edge</div>
+  <div id="docs-menu-end" popover class="anchor-bottom-end fade-y p4 bg-surface-base text-1 ba b--border-1 br3 shadow-4 f2">Aligned to the end edge</div>
 </div>
 
 ```html
 <button type="button" popovertarget="menu">Actions</button>
-<div id="menu" popover class="anchor-bottom-start fade-y pa2 bg-surface-base ba b--border-1 br3 shadow-4">…</div>
+<div id="menu" popover class="anchor-bottom-start fade-y p3 bg-surface-base ba b--border-1 br3 shadow-4">…</div>
 ```
 
 These classes sit in `@layer app`, so margin utilities do not move the popover. Use `--anchor-gap`:
 
 ```html
-<div id="menu" popover class="anchor-bottom-end fade-y" style="--anchor-gap: var(--spacing-1)">…</div>
+<div id="menu" popover class="anchor-bottom-end fade-y" style="--anchor-gap: var(--spacing-2)">…</div>
 ```
 
 See the [dropdown demo]({{ '/demos/dropdown.html' | relative_url }}).
@@ -99,11 +99,11 @@ See the [dropdown demo]({{ '/demos/dropdown.html' | relative_url }}).
 
 A `dialog` with `fade-y` gets a dimmed backdrop that fades in. It also fades out where the browser supports transitioning `overlay`, and disappears immediately elsewhere. Set `--backdrop` to change the color. Dialogs without `fade-y` keep the browser default.
 
-<div class="ba b--border-1 bg-surface-1 br3 pa3 mb4 ">
+<div class="ba b--border-1 bg-surface-1 br3 p4 mb5">
   <button type="button" onclick="document.getElementById('docs-dialog').showModal()">Open dialog</button>
-  <dialog id="docs-dialog" class="fade-y center pa4 mw5 bg-surface-base text-1 ba b--border-1 br3 shadow-5" aria-label="Example dialog">
-    <form method="dialog" class="flex flex-column g3">
-      <span class="f6">The page behind is dimmed.</span>
+  <dialog id="docs-dialog" class="fade-y center p5 mw5 bg-surface-base text-1 ba b--border-1 br3 shadow-5" aria-label="Example dialog">
+    <form method="dialog" class="flex flex-column g4">
+      <span class="f2">The page behind is dimmed.</span>
       <button autofocus>Close</button>
     </form>
   </dialog>
@@ -111,7 +111,7 @@ A `dialog` with `fade-y` gets a dimmed backdrop that fades in. It also fades out
 
 ```html
 <button type="button" onclick="document.getElementById('confirm').showModal()">Delete</button>
-<dialog id="confirm" class="fade-y pa4 bg-surface-base text-1 ba b--border-1 br3 shadow-5">
+<dialog id="confirm" class="fade-y p5 bg-surface-base text-1 ba b--border-1 br3 shadow-5">
   <form method="dialog"><button>Cancel</button></form>
 </dialog>
 ```
@@ -132,15 +132,15 @@ See the [modal demo]({{ '/demos/modal.html' | relative_url }}).
 
 ## Accent Overrides
 
-Set one accent and the derived helpers follow.
+Set one accent (or reuse any of Neo's 26 OKLCH tokens) and the derived helpers follow:
 
 ```css
 :root {
-  --accent: oklch(0.62 0.22 255);
+  --accent: var(--indigo-5);
 }
 ```
 
-Or split the seed by theme.
+Or split the seed by theme:
 
 ```css
 :root {
@@ -152,12 +152,12 @@ Or split the seed by theme.
 ## Example
 
 ```html
-<section class="bg-surface-base text-1 ba b--border-1 pa3 flex flex-column g3">
-  <div class="bg-success-subtle text-1 ba b--success-subtle br2 pa2 f6">
+<section class="bg-surface-base text-1 ba b--border-1 p4 flex flex-column g4">
+  <div class="bg-success-subtle text-1 ba b--success-subtle br1 p3 f2">
     <strong class="success">Synced</strong> — All records are up to date.
   </div>
   <div>
-    <button class="button-reset bg-accent on-accent focus-ring ph3 pv2 br2 pointer">
+    <button class="button-reset bg-accent on-accent focus-ring px4 py3 br1 pointer">
       Save
     </button>
   </div>
@@ -168,11 +168,11 @@ Or split the seed by theme.
 
 Where supported, [`contrast-color()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color) derives black or white foregrounds from the selected seed. Older browsers keep explicit foreground defaults for the shipped palette. The layer still requires `light-dark()` and `color-mix()`.
 
-When changing a seed, also provide its matching `--on-*` foreground for browsers without `contrast-color()`. For example, a dark custom accent needs a light foreground:
+When changing a seed, also provide its matching `--on-*` foreground for browsers without `contrast-color()`:
 
 ```css
 :root {
-  --accent: #00449e;
+  --accent: var(--blue-4);
 }
 
 @supports not (color: contrast-color(white)) {
@@ -182,22 +182,20 @@ When changing a seed, also provide its matching `--on-*` foreground for browsers
 }
 ```
 
-Check text and focus contrast on the actual surface. `text-2` and `text-3` meet 4.5:1 on `surface-base`, `surface-1`, and `surface-2` with the default seeds. A state color or muted text token alone is not a guarantee of readable body text.
-
-The default focus color tracks `--accent` directly, calibrated in `oklch` to maintain at least [3:1 non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) against every default surface in both themes (verified automatically by the browser check). Override `--focus` directly when a custom palette needs a different focus color.
+Check text and focus contrast on the actual surface. `text-2` and `text-3` meet 4.5:1 on `surface-base`, `surface-1`, and `surface-2` with the default seeds. The default focus color tracks `--accent` directly, calibrated in `oklch` to maintain at least [3:1 non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) against every default surface in both themes.
 
 ## Native Form Controls
 
 `app.css` styles native form controls directly inside `@layer reset`: text inputs, `textarea`, `select` (with a crisp custom chevron), `checkbox`, `checkbox[switch]`, `radio`, `range`, `file`, `color`, `[aria-invalid="true"]`, `[readonly]`, `:disabled`, and buttons (`button:not(.button-reset)`, with monochrome primary styling on `type="submit"`).
 
-Because these defaults live in `@layer reset`, plain semantic HTML looks polished immediately—and any Tachyons Neo utility (`w-100`, `bg-accent on-accent`, `br-pill`, `pa3`, `bn`) or `.button-reset` overrides them cleanly without specificity hacks.
+Because these defaults live in `@layer reset`, plain semantic HTML looks polished immediately — and any utility (`w-100`, `bg-accent on-accent`, `br-pill`, `p4`, `bn`) or `.button-reset` overrides them cleanly without specificity hacks.
 
-Two radius tokens control form roundness globally without altering Tachyons' `.br*` scale:
+Two radius tokens control form roundness globally without altering `.br*`:
 
 | Token | Default | Controls |
 | --- | --- | --- |
-| `--radius-control` | `var(--radius-3)` (`0.5rem`) | Text inputs, `textarea`, `select`, `color`, and capped `checkbox` / `option` corners |
-| `--radius-button` | `var(--radius-pill)` (`9999px`) | `button`, `submit`, `reset`, and `input[type="file"]` selector buttons |
+| `--radius-control` | `var(--border-radius-3)` (`0.5rem`) | Text inputs, `textarea`, `select`, `color`, and capped `checkbox` / `option` corners |
+| `--radius-button` | `var(--border-radius-pill)` (`9999px`) | `button`, `submit`, `reset`, and `input[type="file"]` selector buttons |
 
 ```css
 /* Sharp Swiss form controls */
@@ -208,17 +206,17 @@ Two radius tokens control form roundness globally without altering Tachyons' `.b
 ```
 
 ```html
-<form class="flex flex-column g3">
+<form class="flex flex-column g4">
   <input type="text" placeholder="Project name" class="w-100">
   <select class="w-100">
     <option>Published</option>
     <option>Draft</option>
   </select>
-  <label class="flex items-center justify-between g3 pointer f6">
+  <label class="flex items-center justify-between g4 pointer f2">
     <span>Enable notifications</span>
     <input type="checkbox" switch checked>
   </label>
-  <div class="flex justify-end g2">
+  <div class="flex justify-end g3">
     <button type="reset">Reset</button>
     <button type="submit">Save</button>
   </div>
@@ -232,18 +230,3 @@ Two radius tokens control form roundness globally without altering Tachyons' `.b
 ## Forced Colors
 
 In forced-colors mode, such as Windows contrast themes, text controls and `focus-ring-box` keep a visible focus outline. Checkboxes, radios, and switches fall back to native rendering so their checked state stays visible.
-
-## Migrating From v2.0.1
-
-The app layer after v2.0.1 changes the public API. Treat this upgrade as a major version change and apply the migrations below before using it in production. The core utility names remain compatible.
-
-| v2.0.1 | Current app layer |
-| --- | --- |
-| `action`, `bg-action`, `b--action`, `on-action`, and their hover forms | Use the corresponding `accent` forms. |
-| `--action-light`, `--action-dark`, `--action` | Rename to `--accent-light`, `--accent-dark`, `--accent`. |
-| `brand` utilities and `--brand-*` | Keep a project-owned brand color, or compose `bg-text-1 text-inverted` for a neutral treatment. |
-| Individual `--text-*-light/dark` and `--border-*-light/dark` seeds | Set `--ink-light/dark`, or override a derived token such as `--text-2` directly. |
-| Individual `--surface-1-light/dark` through `--surface-4-light/dark` | Set `--surface-base-light/dark` and `--ink-light/dark`, or override a derived surface token. Surfaces now mix opaque colors instead of using transparent overlays. |
-| `--on-*-light/dark`, `--focus-light/dark` | Override the public `--on-*` or `--focus` token directly; use `light-dark()` for theme-specific values. |
-
-The default accent is now a calibrated `oklch` blue shared with `--focus`, with white foreground contrast across light and dark themes; `contrast-color()` derives foregrounds automatically for custom seeds where supported. Review customized themes in both color schemes after upgrading. `fade-y`, `*-subtle` state surfaces, and native form defaults are not available in v2.0.1.

@@ -23,7 +23,7 @@
     @keyframes flash-in {
       from {
         opacity: 0;
-        transform: translateX(var(--spacing-2));
+        transform: translateX(var(--spacing-3));
       }
     }
 
@@ -34,18 +34,18 @@
     }
   </style>
 </head>
-<body class="pa4 pa5-ns sans-serif bg-surface-base text-1">
+<body class="p5 p6-s sans-serif bg-surface-base text-1">
 
-  <main class="mw6 center flex flex-column g4">
-    <header class="flex flex-column g1 pb3 bb b--border-1">
-      <a href="./" class="link f7 text-3 hover-text-1 mb2">&larr; Demos</a>
-      <h1 class="f3 fw6 lh-title ma0">Flash Toasts</h1>
-      <p class="f6 text-2 ma0">Dismissible status messages ready for Rails <code>flash.each</code>.</p>
+  <main class="mw6 center flex flex-column g5">
+    <header class="flex flex-column g2 pb4 bb b--border-1">
+      <a href="./" class="link f1 text-3 hover-text-1 mb3">&larr; Demos</a>
+      <h1 class="f5 fw6 lh-title m0">Flash Toasts</h1>
+      <p class="f2 text-2 m0">Dismissible status messages ready for Rails <code>flash.each</code>.</p>
     </header>
   </main>
 
-  <div class="fixed top-1 right-1 flex flex-column g2 w-100 measure-narrow ph3 ph0-ns">
-    <div data-flash role="status" class="pa3 pr4 br3 shadow-4 bg-surface-base ba b--border-1 f6 lh-copy relative flex items-start g2">
+  <div class="fixed top-1 right-1 flex flex-column g3 w-100 measure-narrow px4 px0-s">
+    <div data-flash role="status" class="p4 pr5 br3 shadow-4 bg-surface-base ba b--border-1 f2 lh-copy relative flex items-start g3">
       <span class="flash-dot db br-100 bg-success flex-shrink-0" aria-hidden="true"></span>
       <div class="min-w-0">
         <span class="db fw6 text-1">Saved</span>
@@ -53,13 +53,13 @@
       </div>
       <button
         type="button"
-        class="button-reset absolute top-0 right-0 pa3 pointer text-3 hover-text-1 focus-ring br2"
+        class="button-reset absolute top-0 right-0 p4 pointer text-3 hover-text-1 focus-ring br1"
         aria-label="Dismiss"
         onclick="this.closest('[data-flash]').remove()"
       >&times;</button>
     </div>
 
-    <div data-flash role="alert" class="pa3 pr4 br3 shadow-4 bg-danger-subtle ba b--danger-subtle f6 lh-copy relative flex items-start g2">
+    <div data-flash role="alert" class="p4 pr5 br3 shadow-4 bg-danger-subtle ba b--danger-subtle f2 lh-copy relative flex items-start g3">
       <span class="flash-dot db br-100 bg-danger flex-shrink-0" aria-hidden="true"></span>
       <div class="min-w-0">
         <span class="db fw6 danger">Something went wrong</span>
@@ -67,13 +67,13 @@
       </div>
       <button
         type="button"
-        class="button-reset absolute top-0 right-0 pa3 pointer text-3 hover-text-1 focus-ring br2"
+        class="button-reset absolute top-0 right-0 p4 pointer text-3 hover-text-1 focus-ring br1"
         aria-label="Dismiss"
         onclick="this.closest('[data-flash]').remove()"
       >&times;</button>
     </div>
 
-    <div data-flash role="status" class="pa3 pr4 br3 shadow-4 bg-surface-base ba b--border-1 f6 lh-copy relative flex items-start g2">
+    <div data-flash role="status" class="p4 pr5 br3 shadow-4 bg-surface-base ba b--border-1 f2 lh-copy relative flex items-start g3">
       <span class="flash-dot db br-100 bg-info flex-shrink-0" aria-hidden="true"></span>
       <div class="min-w-0">
         <span class="db fw6 text-1">Heads up</span>
@@ -81,7 +81,7 @@
       </div>
       <button
         type="button"
-        class="button-reset absolute top-0 right-0 pa3 pointer text-3 hover-text-1 focus-ring br2"
+        class="button-reset absolute top-0 right-0 p4 pointer text-3 hover-text-1 focus-ring br1"
         aria-label="Dismiss"
         onclick="this.closest('[data-flash]').remove()"
       >&times;</button>

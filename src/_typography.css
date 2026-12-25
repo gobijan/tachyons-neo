@@ -1,0 +1,16 @@
+@responsive {
+  .measure-narrow { max-width: var(--measure-narrow); }
+  .measure { max-width: var(--measure); }
+  .measure-wide { max-width: var(--measure-wide); }
+  .indent { text-indent: 1em; margin-top: 0; margin-bottom: 0; }
+  .small-caps { font-variant: small-caps; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sideways-lr { writing-mode: sideways-lr; }
+  .horizontal-tb { writing-mode: horizontal-tb; }
+}
+
+.stroke {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.04em currentColor;
+}

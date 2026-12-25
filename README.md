@@ -1,59 +1,61 @@
 # Tachyons Neo
 
-A small, composable CSS toolkit. Sharper defaults for modern viewports, finer-grained colour steps, a small CSS Grid layer, and a handful of utilities for prototyping. No build step, no dependencies, one core stylesheet; add `app.css` when an application needs semantic theme tokens.
+A small, composable CSS toolkit. Container-query-first responsive layout, 26 native OKLCH/P3 color families, a 12-column CSS Grid layer, explicit cascade layers, and an optional semantic `app.css` layer for light/dark product UI. Zero build step for consumers.
 
-**Docs:** [tachyonsneo.com](https://tachyonsneo.com/) · **Upstream:** [tachyons.io](http://tachyons.io) v4.13.0 · **License:** MIT
+**Docs:** [tachyonsneo.com](https://tachyonsneo.com/) · **Upstream:** [tachyons.io](http://tachyons.io) · **License:** MIT
 
 <!-- RELEASE:STATUS -->
-**Released documentation: v4.2.0.** The downloads below match this release.
+**Development documentation: main.** Preparing v5 on `main`; the latest published release is v4.2.0. Pin to a release tag in production.
 <!-- /RELEASE:STATUS -->
 
 ---
 
 ## § 00 — Install
 
-Drop the core stylesheet in and go. There is no build step.
+Drop the stylesheet in and go. Consuming Tachyons Neo requires no build step.
 
 ```html
-<link rel="stylesheet" href="tachyons.css">
+<link rel="stylesheet" href="tachyons.min.css">
 ```
 
-Responsive `-ns`, `-m`, `-l`, and `-xl` utilities query the page width by default. The reset keeps `body` at `min-height: 100dvh` for a full-height page canvas. Put `.root` on any component that should respond to its own width instead.
+Responsive `-s`, `-m`, `-l`, and `-xl` utilities use open-ended `rem` container queries (`width >= 30 / 48 / 64 / 80rem`) and query `html` by default. Put `.root` on any component that should respond to its own width instead.
 
-For application UI, load the optional semantic layer after the core utilities:
+For product UI, load the optional semantic layer after the core stylesheet:
 
 ```html
-<link rel="stylesheet" href="tachyons.css">
+<link rel="stylesheet" href="tachyons.min.css">
 <link rel="stylesheet" href="app.css">
 ```
 
 Or load from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.2.0/tachyons.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.2.0/app.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/app.css">
 ```
 
-For production, vendor both matching files or pin both URLs to the same published tag or full commit SHA. `@main` follows development; a floating major such as `@4` stays on that release line. Working with an AI coding assistant? Point it at [`llms.txt`](llms.txt) (also published at [tachyonsneo.com/llms.txt](https://tachyonsneo.com/llms.txt)) for a compact utility, token, and Tailwind-to-Neo reference.
+For production, vendor both matching files or pin both URLs to the same published tag or full commit SHA. Working with an AI coding assistant? Point it at [`llms.txt`](llms.txt) (also published at [tachyonsneo.com/llms.txt](https://tachyonsneo.com/llms.txt)).
 
 Or vendor it:
 
 ```sh
-curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.2.0/tachyons.css
-curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@v4.2.0/app.css
+curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/tachyons.min.css
+curl -O https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@main/app.css
 ```
 
-Run the documentation site locally:
+### Contributors & Custom Builds
+
+Core bundles (`tachyons.css` and `tachyons.min.css`, ~28.5 KB gzip / ~12.1 KB brotli) are built from modular `src/` files and `src/palette.json` using Culori, Lightning CSS, and a tiny `@responsive` PostCSS pass (Node 22+):
 
 ```sh
-bin/serve
+npm ci
+npm run build   # regenerates color modules, _data/palette.json, tachyons.css & tachyons.min.css
+npm test        # verifies generated files, OKLCH gamut/contrast, and build contracts
 ```
 
-Core requires cascade layers, container queries, and dynamic viewport units. `app.css` also requires `light-dark()` and `color-mix()`. Experimental `grid-lanes` falls back to regular grid; automatic contrast colors have explicit defaults for older browsers. See [browser support and reduced motion](docs/index.md#browser-support) and [custom theme fallbacks](docs/app-css.md#contrast-fallbacks).
+Run the documentation site locally with `bin/serve` (Ruby version in `.ruby-version`, `bundle install`), and validate everything — Node tests, CSS/docs contracts, and Jekyll site build — with `bin/check`.
 
-For contributors, activate the Ruby version in `.ruby-version`, run `bundle install`, then `bin/check`. The check validates CSS/docs consistency and builds the site; the shipped CSS still needs no build step. Run the same check before a release. `scripts/release.sh major` is required when public classes or tokens have been removed since the latest tag. For new development after a release, set `cdn_ref` to `main`, mark the CSS banner with `+dev`, and update the README status and download refs together.
-
-For the browser regression check, start `bin/serve` and use Playwright CLI 0.1.20:
+For the browser regression check, start `bin/serve` and run Playwright CLI:
 
 ```sh
 npx --yes --package @playwright/cli@0.1.20 playwright-cli -s=neo-check open http://127.0.0.1:4000
@@ -61,98 +63,77 @@ npx --yes --package @playwright/cli@0.1.20 playwright-cli -s=neo-check run-code 
 npx --yes --package @playwright/cli@0.1.20 playwright-cli -s=neo-check close
 ```
 
-This checks all documentation/demo pages at mobile and desktop widths, container boundaries, themes, reduced motion, native interactions, and contrast fallbacks. It requires an installed Chrome browser. CI runs both checks on pull requests and before deploying Pages.
-
 ---
 
-## § 01 — Patches
+## § 01 — Architecture
 
-Fourteen additions on top of Tachyons v4.13.0.
-
-| #  | Patch                      | Summary                                                                 |
-|----|----------------------------|-------------------------------------------------------------------------|
-| 01 | `-m` query step            | Container-query based and no upper bound — `-m` styles continue at large unless overridden. |
-| 02 | Gap scale                  | `.g0`–`.g7` for flex and grid, mapped to the spacing scale.             |
-| 03 | Dynamic viewport heights   | `.dvh-25/50/75/100`, `.min-dvh-100` using the `dvh` unit.               |
-| 04 | Hairline opacities         | `.black-025`, `.black-0125`, `.white-05/025/0125` + hover variants.     |
-| 05 | Outlined type              | `.stroke` using `-webkit-text-stroke`.                                  |
-| 06 | Grid system                | `.grid`, `.grid-lanes`, `.gtc1-4`, `.csp1-3`, `.csp-full`; `gtc*` tracks use `minmax(0, 1fr)`. |
-| 07 | Filters & effects          | `.active-dim`, `.invert`, `.blur` (backdrop).                           |
-| 08 | Form, reset & list helpers | `.button-reset` in `@layer reset` (strips border, background, padding), `.resize-none`, `.list-inside`. |
-| 09 | Interaction & a11y helpers | `.select-none`, `.pe-none`, `.pe-auto`, `.not-allowed`, and modern `clip-path` `.clip`. |
-| 10 | Writing-mode               | `.sideways-lr` for vertical spine labels; `.horizontal-tb` reset.       |
-| 11 | Object-fit                 | `.object-cover` / `.object-contain` (+ responsive) — the `<img>` counterpart to `.cover`/`.contain`; pair with `.aspect-ratio--*` to crop without distortion. |
-| 12 | Cascade layers             | Ships as `@layer reset, tachyons, app, debug` — optional `app.css` sits above utilities, debug stays above app, and your own unlayered CSS beats any layered rule. Put your own element resets in `@layer reset` so utilities still win. |
-| 13 | Min-width/-height 0        | `.min-w-0` / `.min-h-0` (+ responsive) let a flex or grid item shrink below its content — fixes blown-out `1fr` columns and lets a child `.truncate`. |
-| 14 | Container queries           | Responsive `-ns`/`-m`/`-l`/`-xl` variants use `rem` range queries (`30`/`48`/`64`/`80rem`); `.root` scopes them to a component. |
-
-Also: `.lh-headline` (tight leading for display type), `.tnum` (tabular figures), and variable-driven `.debug*` / `.debug-grid*` helpers.
+| # | Area | Summary |
+| --- | --- | --- |
+| 01 | Cascade layers | `@layer reset, tokens, utilities, app, debug;` — unlayered project CSS always wins without `!important`. |
+| 02 | Container queries | Open-ended `rem` ranges (`-s` 30rem, `-m` 48rem, `-l` 64rem, `-xl` 80rem); `.root` scopes to a component; responsive utilities follow all base rules across modules. |
+| 03 | 12-column CSS Grid | Shrink-safe `cols-1`–`cols-12`, overflow-safe `cols-min-*`, `subgrid`, `col-1`–`col-12`, `col-full`, `start-*`/`end-*`, `row-*`, `flow-*`, and `grid-lanes`. |
+| 04 | 10-step `rem` spacing | `p`/`px`/`py`, `m`/`mx`/`my`, negative margins with `0`-resets, and `g`/`gc`/`gr` gaps all mapped to `--spacing-0`..`--spacing-9`. |
+| 05 | Ascending `rem` type | `f1` (`0.75rem`) → `f12` (`16rem`), zero-webfont system stacks, `45`/`66`/`80ch` measures, `lh-headline`, `tnum`, `stroke`, and `sideways-lr`. |
+| 06 | OKLCH/P3 palette | **26 native OKLCH color families** (WCAG 4.5:1 tested in sRGB & P3) in `@layer tokens`, 12 curated utility families in core, plus `tint-*`/`shade-*` alphas. |
+| 07 | Local token hooks | `--shadow-color`, `--shadow-opacity`, `--border-color`, `--border-width`, `--border-radius`, and `--size` resolve locally on the element. |
+| 08 | Modern resets & a11y | `.button-reset` / `.input-reset` in `@layer reset`, `clip-path` `.clip`, `min-w-0`/`min-h-0`, `dvh-*`, `object-cover`/`object-contain`, reduced-motion duration tokens. |
+| 09 | Semantic `app.css` | Optional light/dark product UI layer with `light-dark()`, `color-mix()`, `contrast-color()`, `current-*` ARIA states, anchored popovers, fading dialogs, and minimalist native form controls. |
 
 ---
 
 ## § 02 — Tokens
 
-Every design value — spacing, type scale, colours, radii, shadows, durations — is exposed as a `:root` custom property. Reference them from your own CSS:
+All scale tokens (`src/_variables.css`) and **26 native OKLCH color families** (`src/palette.json` → `src/_colors.css`) live on `:root` inside `@layer tokens`:
 
 ```css
 .card {
-  padding: var(--spacing-3);
-  color: var(--dark-pink);
-  line-height: var(--lh-copy);
+  padding: var(--spacing-4);
+  border-radius: var(--border-radius-3);
+  color: var(--gray-1);
+  background: var(--stone-11);
 }
 ```
 
-**118 tokens** across **17 groups**: spacing, font-size, measure, line-height, letter-spacing, radius, border-width, shadow, duration, grayscale, black/white alpha, warm, purple/pink, green, blue, washed, font families.
-
-Tokens are declared inside `@layer tachyons`, so `var()` resolves everywhere and redefining one in your own (unlayered) `:root` overrides it. The optional `app.css` companion derives semantic application tokens from a small set of theme seeds.
-
-See [`tachyons.css`](tachyons.css) or the [live docs](https://tachyonsneo.com/) for the full list.
+Redefine any token in unlayered `:root` (or on a component subtree) to override it. See [Tokens](https://tachyonsneo.com/docs/tokens/) and [Color](https://tachyonsneo.com/docs/color/).
 
 ---
 
 ## § 03 — Application CSS
 
-`app.css` is a small semantic layer for product UI. It does not add components. Set a few colours and the derived palette follows: `light-dark()` selects theme defaults, `color-mix()` builds text, surface, border, and focus ramps, and `contrast-color()` returns black or white foregrounds for `on-*` helpers. Accent and focus share one seed.
-
-```html
-<link rel="stylesheet" href="tachyons.css">
-<link rel="stylesheet" href="app.css">
-```
-
-Use `data-theme="light"` or `data-theme="dark"` on `html` or any subtree to force a theme; otherwise the root follows `prefers-color-scheme`.
+`app.css` is a small semantic layer (`4.9 KB` gzip) for product UI. Set a few color seeds and the derived palette follows across light, dark, and scoped `data-theme="light"|"dark"` subtrees:
 
 ```css
-/* One-colour override */
 :root {
-  --accent: oklch(0.62 0.22 255);
-}
-
-/* Or theme-specific defaults */
-:root {
-  --accent-light: oklch(0.58 0.23 255);
-  --accent-dark: oklch(0.72 0.18 255);
+  --accent: var(--indigo-5);
 }
 ```
 
 ```html
 <main class="bg-surface-base text-1">
-  <button class="button-reset bg-accent on-accent focus-ring">
+  <button class="button-reset bg-accent on-accent focus-ring px4 py3 br3 f2 fw6 pointer">
     Save
   </button>
 </main>
 
-<aside data-theme="dark" class="bg-surface-1 text-1 b--border-1">
+<aside data-theme="dark" class="bg-surface-1 text-1 ba b--border-1 p4">
   Scoped dark surface
 </aside>
 ```
 
-Accent and state colours expose seven utilities: `.color`, `.bg-color`, `.b--color`, `.on-color`, `.hover-color`, `.hover-bg-color`, and `.hover-b--color`. Text, surface, border, and subtle state surface ramps (`accent-subtle`, `danger-subtle`, `success-subtle`, `warning-subtle`, `info-subtle`) omit `on-*` and expose the other six utilities, for example `.bg-danger-subtle`, `.b--danger-subtle`, `.surface-1`, `.bg-surface-1`, `.b--surface-1`, `.hover-surface-1`, `.hover-bg-surface-1`, and `.hover-b--surface-1`. Focus helpers are `.focus-ring`, `.focus-ring-box`, and `.hover-border`; `.fade-y` adds token-timed y-axis entrance motion to popovers and open dialogs, including the dialog backdrop. `.current-*` utilities style `aria-current`, `aria-selected`, and `aria-pressed` elements; `.anchor-bottom-start` and `.anchor-bottom-end` place popovers. Use Tachyons' `.hide-child .child` for child reveal.
+Accent and state colors (`accent`, `danger`, `success`, `warning`, `info`) expose 7 utilities (`name`, `bg-*`, `b--*`, `on-*`, `hover-*`, `hover-bg-*`, `hover-b--*`). Text (`text-1..3`, `text-inverted`), surfaces (`surface-base`, `surface-1..4`), subtle state surfaces (`*-subtle`), and borders (`border-1..3`) expose the 6 non-`on-*` forms. Also includes `.current-*` ARIA state helpers, `.anchor-bottom-start`/`.anchor-bottom-end` popover placement, `.focus-ring`/`.focus-ring-box`, `.fade-y` with dimming dialog `::backdrop`, and minimalist `@layer reset` defaults for native form controls including `input[type="checkbox"][switch]`.
 
 ---
 
 ## § 04 — Changelog
 
 Release notes, newest first.
+
+### Unreleased
+
+- v5 architecture overhaul: move core CSS to modular `src/` sources compiled with Culori, Lightning CSS, and a single-source `@responsive` pass, shipping both `tachyons.css` and `tachyons.min.css` (28.5 KB gzip / 12.1 KB brotli) with zero build step for consumers.
+- Adopt modern `rem` scales: ascending type (`f1`–`f12`), 10-step spacing (`p`/`px`/`py`, `m`/`mx`/`my`, negative margins with `0`-resets, `g`/`gc`/`gr`), 12-column CSS Grid with `cols-min-*` and `subgrid`, `-s`/`-m`/`-l`/`-xl` open-ended `rem` container queries, and local shadow/border token hooks.
+- Replace the 2016 hex palette with 26 native OKLCH/P3 color families (WCAG 4.5:1 verified in sRGB and P3) in `@layer tokens`, with 12 curated utility families and combined `:hover`/`:focus-visible` states in core.
+- Harmonize `app.css` with `@layer reset, tokens, utilities, app, debug;` and v5 tokens, and migrate all docs, demos, tests, and `llms.txt`.
 
 <!-- CHANGELOG:INSERT -->
 ### v4.2.0 — 2026-12-24
@@ -198,69 +179,6 @@ Release notes, newest first.
 - Add `.root` as the component query root for local responsive behavior.
 - Add Neo-native button and input demos for the stable v2 surface.
 - Add optional `app.css` companion with semantic application tokens, surface/text/border/accent/state utilities, focus helpers, and scoped light/dark theming via `data-theme`.
-- Base neutral app text, surface, and border ramps on Tachyons' black/white transparency tokens.
-- Use Apple-style System Blue as the accent, focus, and native `accent-color` default, with a Display P3 override where supported.
-- Reserve `@layer app` between core utilities and debug helpers in the layer order.
-- Add an application demo showing `app.css` in a dashboard-style product surface.
-
-### v1.1.2 — 2026-06-01
-
-- Patch #11 added: `.object-cover` / `.object-contain` (+ responsive), the `<img>` counterpart to `.cover`/`.contain`; patch list renumbered to thirteen (cascade layers → #12, min-w-0/min-h-0 → #13).
-- `.gtc1`–`.gtc4` tracks (all breakpoints) now use `repeat(n, minmax(0, 1fr))` instead of `repeat(n, 1fr)`, so columns shrink-safe and no longer blow out on long content.
-
-### v1.1.1 — 2026-05-29
-
-- Add `.min-w-0` / `.min-h-0` utilities (+ `-ns`/`-m`/`-l` responsive variants) so flex and grid items can shrink below their content — fixes blown-out `1fr` columns and lets a child `.truncate` clip.
-
-### v1.1.0 — 2026-05-29
-
-- Wrapped `tachyons.css` in `@layer reset, tachyons` — unlayered author CSS now beats any utility regardless of specificity or load order; added patch #11/#12 and tokens declared inside `@layer tachyons`
-- Dropped the stray `!important` from `.cover`, `.contain`, and `.clip` (plus their `-ns`/`-m`/`-l` variants)
-- this is a deliberate cascade-behavior change, so anyone relying on the old specificity/source-order model can pin to @v1.0.8
-
-### v1.0.8 — 2026-05-25
-
-- `.hide-child` now toggles `visibility` alongside `opacity` (with `allow-discrete` transition) and triggers on `:focus-within` instead of `:focus-visible`
-- Hero copy swaps "finer-grained colour steps" for "css variable design tokens"; patch-set count bumped 10 → 11
-- Header and hero recolored to `bg-black`/`bg-purple` white; brand renamed "Tachyons Neo" and the `Neo` stroke accent changed `dark-pink` → `yellow`
-
-### v1.0.7 — 2026-05-12
-
-- Add `.object-cover` / `.object-contain` utilities with `-ns`/`-m`/`-l` responsive variants, plus a new section 11 demo pairing them with `.aspect-ratio--4x5`
-- Drop the JetBrains Mono webfont; set `--font-sans-serif` to the system Helvetica stack and rely on system mono for code
-- Remove stray `bb` border on the section 10 (Writing-mode) article
-
-### v1.0.6 — 2026-05-08
-
-- Add `.aspect-ratio--4x5` utility with `-ns`, `-m`, `-l` responsive variants
-
-### v1.0.5 — 2026-04-29
-
-- Replaced `--yellow: gold` keyword with hex `#ffd700` in `:root` token block
-- Removed `antialiased` class from `<body>` in index.html
-
-### v1.0.4 — 2026-04-24
-
-- Removed `-webkit-font-smoothing: antialiased` from the `body` rule in the CSS reset
-
-### v1.0.3 — 2026-04-22
-
-- Add `.sideways-lr` and `.horizontal-tb` writing-mode utilities (Patch 10), with responsive `-ns/-m/-l` variants
-- Add `.mt-auto` and `.mb-auto` margin utilities, with responsive variants
-- Bump CDN pin example from `v1.0.1` to `v1.0.2`
-
-### v1.0.2 — 2026-04-20
-
-- Added `§ 01 Install` section to `index.html` and a jsDelivr `<link>` snippet to `README.md`
-- Rebuilt `--shadow-1` through `--shadow-5` tokens as layered elevation (softer alphas, dual-layer on 3–5)
-- Fixed self-referential `--ease-shadow` token to `cubic-bezier(.4, 0, .2, 1)`; bumped section borders to `bw2-ns`
-
-### v1.0.1 — 2026-04-19
-
-- Swapped `:focus` for `:focus-visible` on `.link`, all `.hover-*` color/bg utilities, and interactive helpers (`.dim`, `.glow`, `.grow`, `.grow-large`, `.hide-child`, `.underline-hover`, `.shadow-hover`, `.bg-animate`, `.nested-links a`) in `tachyons.css`.
-- Added a Changelog section (§ 03) to `index.html` and `README.md`; renumbered Colophon to § 04.
-- Linked the Source and Upstream entries in the Colophon and switched the footer Screen Island link to `dark-blue underline-hover`.
-
 
 ### v1.0.0 — 2026-04-19
 

@@ -44,7 +44,15 @@ async (page) => {
       .map((name) => `<span class="bg-${name} on-${name}" data-probe="${name}">x</span>`)
       .join("");
     document.body.append(probe);
-    const color = (selector) => getComputedStyle(document.querySelector(selector)).color;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const ctx = canvas.getContext("2d");
+    const color = (selector) => {
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = getComputedStyle(document.querySelector(selector)).color;
+      ctx.fillRect(0, 0, 1, 1);
+      return Array.from(ctx.getImageData(0, 0, 1, 1).data).join(",");
+    };
     const result = {
       body: color("body"), scoped: color('[data-theme="dark"]'),
       accent: color('[data-probe="accent"]'), danger: color('[data-probe="danger"]'),
@@ -129,7 +137,7 @@ async (page) => {
     const plain = document.createElement("button");
     plain.className = "button-reset";
     const styled = document.createElement("button");
-    styled.className = "button-reset ba bg-accent ph3";
+    styled.className = "button-reset ba bg-accent px4";
     const hidden = document.createElement("span");
     hidden.className = "clip";
     hidden.textContent = "Hidden";
@@ -171,7 +179,7 @@ async (page) => {
   const layout = await page.evaluate(() => {
     const fixture = document.createElement("div");
     fixture.className = "root";
-    fixture.innerHTML = '<div class="pa1 pa3-ns pa4-m pa5-l pa6-xl"></div><div class="grid-lanes gtc2"></div>';
+    fixture.innerHTML = '<div class="p2 p4-s p5-m p6-l p7-xl"></div><div class="grid-lanes cols-2"></div><div class="grid gc5 g0-m nx4 mx0-m"></div>';
     document.body.append(fixture);
     const widths = [479, 480, 767, 768, 1023, 1024, 1279, 1280];
     const padding = {};
@@ -179,37 +187,41 @@ async (page) => {
       fixture.style.width = width + "px";
       padding[width] = getComputedStyle(fixture.firstElementChild).padding;
     }
+    // Cross-module responsive overrides at equal specificity (at 1280px >= 48rem).
+    const crossStyle = getComputedStyle(fixture.lastElementChild);
+    const crossModule = { columnGap: crossStyle.columnGap, marginLeft: crossStyle.marginLeft };
     // rem queries stay anchored to root font-size even when .root carries a local size class.
-    fixture.className = "root f6";
+    fixture.className = "root f2";
     const scaledPadding = {};
     for (const width of widths) {
       fixture.style.width = width + "px";
       scaledPadding[width] = getComputedStyle(fixture.firstElementChild).padding;
     }
     fixture.className = "root";
-    const grid = getComputedStyle(fixture.lastElementChild).display;
+    const grid = getComputedStyle(fixture.children[1]).display;
     const lanesSupported = CSS.supports("display", "grid-lanes");
     const pre = {};
-    for (const name of ["pre", "pre-ns", "pre-m", "pre-l", "pre-xl"]) {
+    for (const name of ["pre", "pre-s", "pre-m", "pre-l", "pre-xl"]) {
       fixture.firstElementChild.className = name;
       const style = getComputedStyle(fixture.firstElementChild);
       pre[name] = [style.whiteSpace, style.overflowX, style.overflowY];
     }
     fixture.remove();
-    return { padding, scaledPadding, grid, lanesSupported, pre };
+    return { padding, scaledPadding, crossModule, grid, lanesSupported, pre };
   });
   const expectedPadding = {479:"4px",480:"16px",767:"16px",768:"32px",1023:"32px",1024:"64px",1279:"64px",1280:"128px"};
   for (const [width, expected] of Object.entries(expectedPadding)) {
     assert(layout.padding[width] === expected, `Container padding at ${width}px: ${layout.padding[width]}`);
-    assert(layout.scaledPadding[width] === expected, `Scaled .root f6 padding at ${width}px: ${layout.scaledPadding[width]}`);
+    assert(layout.scaledPadding[width] === expected, `Scaled .root f2 padding at ${width}px: ${layout.scaledPadding[width]}`);
   }
+  assert(layout.crossModule.columnGap === "0px" && layout.crossModule.marginLeft === "0px", `Cross-module responsive override failed: ${JSON.stringify(layout.crossModule)}`);
   // Verify html acts as the default page-level query container at -l (1100px) and -xl (1440px).
   const pageContainer = {};
   for (const width of [1100, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     pageContainer[width] = await page.evaluate(() => {
       const probe = document.createElement("div");
-      probe.className = "pa1 pa5-l pa6-xl";
+      probe.className = "p2 p6-l p7-xl";
       document.body.append(probe);
       const pad = getComputedStyle(probe).padding;
       probe.remove();
@@ -220,7 +232,7 @@ async (page) => {
   assert(pageContainer[1100] === "64px" && pageContainer[1440] === "128px", `Page-level html container mismatch: ${JSON.stringify(pageContainer)}`);
   assert(layout.grid === (layout.lanesSupported ? "grid-lanes" : "grid"), "Grid lanes must have a regular-grid fallback");
   for (const [name, values] of Object.entries(layout.pre)) {
-    assert(JSON.stringify(values) === JSON.stringify(["pre", "scroll", "scroll"]), `${name}: inconsistent whitespace/overflow`);
+    assert(JSON.stringify(values) === JSON.stringify(["pre", "auto", "auto"]), `${name}: inconsistent whitespace/overflow`);
   }
 
   await page.getByRole("button", { name: "Export", exact: true }).click();
@@ -296,8 +308,8 @@ async (page) => {
   await page.locator("#tab-layout").click();
   assert(await page.locator("#panel-layout").isVisible(), "Layout tab must reveal Layout panel");
   specimenHeights.push(await measureHeight());
-  await page.locator('[data-grid-cols="gtc4-ns"]').click();
-  assert(await page.locator("#home-layout-grid").evaluate(e => e.classList.contains("gtc4-ns")), "Layout columns toggle must update grid class");
+  await page.locator('[data-grid-cols="cols-4-s"]').click();
+  assert(await page.locator("#home-layout-grid").evaluate(e => e.classList.contains("cols-4-s")), "Layout columns toggle must update grid class");
   await page.keyboard.press("4");
   assert(await page.locator("#panel-tokens").isVisible(), "Shortcut key 4 must open Tokens panel");
   specimenHeights.push(await measureHeight());

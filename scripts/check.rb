@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
-# Repository contracts, using only Ruby's standard library. CSS stays hand-authored.
+# Repository contracts, using only Ruby's standard library.
 require "yaml"
+require "json"
 require "set"
 require "open3"
 
@@ -49,42 +50,52 @@ def variables(css)
 end
 
 def normalize(value)
-  value.delete('"').gsub(/\s+/, " ").strip
+  value.delete('"').gsub(/\s+/, " ").gsub(/(\d)\.0+(?=[a-z%]|\b)/, '\1').gsub(/(?<=^|\s|\()0(\.\d+)/, '\1').strip
 end
 
 core = File.read("tachyons.css")
 app = File.read("app.css")
+vars_src = File.read("src/_variables.css")
 core_rules = rules(core)
 core_classes = classes(core)
 app_classes = classes(app)
 known = core_classes | app_classes | classes(File.read("site.css"))
 all_variables = variables(core + app)
 
-tokens = core_rules.select { |s, _, c| s == ":root" && c.all? { |a| a.start_with?("@layer ") } }
-  .flat_map { |_, d, _| d }.to_h
+scale_tokens = rules(vars_src).select { |s, _, _| s == ":root" }.flat_map { |_, d, _| d }.to_h
 groups = YAML.load_file("_data/token_groups.yml")
 documented = groups.flat_map { |g| g.fetch("tokens") }.to_h
-check.call(tokens.keys.to_set == documented.keys.to_set, "Token inventory differs from _data/token_groups.yml")
-documented.each { |name, value| check.call(tokens[name] && normalize(tokens[name]) == normalize(value), "Token value differs: #{name}") }
-readme = File.read("README.md")
-check.call(readme.include?("**#{tokens.size} tokens** across **#{groups.size} groups**"), "README token/group count is stale")
-check.call(File.file?("llms.txt") && File.read("llms.txt").include?("#{tokens.size} CSS custom property design tokens across #{groups.size} groups"), "llms.txt missing or token/group count is stale")
+check.call(scale_tokens.keys.to_set == documented.keys.to_set, "Scale token inventory differs from _data/token_groups.yml")
+documented.each do |name, value|
+  check.call(scale_tokens[name] && normalize(scale_tokens[name]) == normalize(value), "Token value differs: #{name}")
+  check.call(all_variables.include?(name), "Built CSS missing token: #{name}")
+end
 
-YAML.load_file("_data/colors.yml").each do |group|
-  group.fetch("colors").each do |color|
-    name = color.fetch("name")
-    check.call(tokens["--#{name}"] && normalize(tokens["--#{name}"]) == normalize(color.fetch("value")), "Palette value differs: #{name}")
-    [name, "bg-#{name}", "b--#{name}", "hover-#{name}", "hover-bg-#{name}", color.fetch("text")].each do |utility|
+palette_data = JSON.parse(File.read("_data/palette.json"))
+utility_families = palette_data.fetch("utilityFamilies").to_set
+palette_data.fetch("families").each do |family|
+  family_name = family.fetch("name")
+  family.fetch("steps").each do |step|
+    name = step.fetch("name")
+    check.call(all_variables.include?(step.fetch("token")), "Built CSS missing palette token: #{step.fetch('token')}")
+    next unless utility_families.include?(family_name)
+    [name, "bg-#{name}", "hover-#{name}", "hover-bg-#{name}", step.fetch("text")].each do |utility|
       check.call(core_classes.include?(utility), "Palette documents missing class: #{utility}")
     end
   end
 end
 
+readme = File.read("README.md")
+llms = File.read("llms.txt")
+check.call(File.file?("tachyons.min.css"), "Missing minified bundle tachyons.min.css")
+check.call(readme.include?("**#{palette_data.fetch('families').size} native OKLCH color families**"), "README OKLCH family count is stale")
+check.call(llms.include?("#{palette_data.fetch('families').size} native OKLCH color families"), "llms.txt OKLCH family count is stale")
+
 # Every existing responsive utility must agree with its base and other query steps.
 base = Hash.new { |h, k| h[k] = [] }
-variants = %w[ns m l xl].to_h { |suffix| [suffix, Hash.new { |h, k| h[k] = [] }] }
+variants = %w[s m l xl].to_h { |suffix| [suffix, Hash.new { |h, k| h[k] = [] }] }
 queries = {
-  "ns" => "@container (width >= 30rem)",
+  "s" => "@container (width >= 30rem)",
   "m" => "@container (width >= 48rem)",
   "l" => "@container (width >= 64rem)",
   "xl" => "@container (width >= 80rem)"
@@ -94,9 +105,9 @@ core_rules.each do |selector, declarations, context|
   next unless selector.match?(/\A\.[\w-]+\z/)
   if (query = context.find { |a| a.start_with?("@container ") })
     container_order << query unless container_order.last == query
-    suffix = selector[/-(ns|m|l|xl)\z/, 1]
+    suffix = selector[/-(s|m|l|xl)\z/, 1]
     check.call(suffix && query == queries[suffix], "Wrong responsive query: #{selector}")
-    variants[suffix][selector.sub(/-(ns|m|l|xl)\z/, "")].concat(declarations) if suffix
+    variants[suffix][selector.sub(/-(s|m|l|xl)\z/, "")].concat(declarations) if suffix
   elsif context.all? { |a| a.start_with?("@layer ") }
     base[selector].concat(declarations)
   end
@@ -107,7 +118,7 @@ check.call(container_order == queries.values, "Responsive query blocks out of or
   queries.each_value { |q| check.call(text.include?(q), "#{path}: missing responsive query #{q}") }
 end
 variants.each do |suffix, utilities|
-  check.call(utilities.keys.to_set == variants.fetch("ns").keys.to_set, "Responsive inventory differs: -#{suffix}")
+  check.call(utilities.keys.to_set == variants.fetch("s").keys.to_set, "Responsive inventory differs: -#{suffix}")
   utilities.each { |selector, declarations| check.call(base[selector] == declarations, "Responsive declaration differs: #{selector}-#{suffix}") }
 end
 
@@ -116,7 +127,7 @@ YAML.load_file("_data/app_utility_groups.yml").each do |group|
   group.fetch("utilities").each do |pattern|
     check.call(app_classes.any? { |name| File.fnmatch?(pattern, name) }, "App docs reference missing utility: #{pattern}")
   end
-  next if ["Popover placement", "Focus and motion"].include?(group.fetch("name"))
+  next if ["Current state", "Popover placement", "Focus and motion"].include?(group.fetch("name"))
   group.fetch("tokens").reject { |token| token.start_with?("--on-") }.each do |token|
     name = token.delete_prefix("--")
     prefixes = ["", "bg-", "b--", "hover-", "hover-bg-", "hover-b--"]
@@ -149,9 +160,12 @@ sources.each do |path|
     end
   end
   # Tables can promise classes even when there is no runnable HTML example.
-  # Ignore the Tailwind source column in llms.txt's comparison table.
-  scan_source = path == "llms.txt" ? source.sub(/^## Tailwind.*?(?=^## |\z)/m) { |section| section.gsub(/^\|[^|]+\|/, "| |") } : source
-  scan_source.scan(/`\.?([a-zA-Z][\w-]*-(?:ns|m|l|xl))`/).flatten.each do |name|
+  # Ignore migration/removed sections and Tailwind comparison source columns.
+  scan_source = source
+    .sub(/^## Removed in v\d+.*?(?=^## |\z)/m, "")
+    .sub(/^## Migrating to v\d+.*?(?=^## |\z)/m, "")
+  scan_source = scan_source.sub(/^## Tailwind.*?(?=^## |\z)/m) { |section| section.gsub(/^\|[^|]+\|/, "| |") } if path == "llms.txt"
+  scan_source.scan(/`\.?([a-zA-Z][\w-]*-(?:s|m|l|xl))`/).flatten.each do |name|
     check.call(known.include?(name), "#{path}: unknown responsive class #{name}")
   end
 end
@@ -164,12 +178,13 @@ check.call(ARGV.empty? || (ARGV.length == 2 && release&.match?(/\Av\d+\.\d+\.\d+
 check.call(["main", "v#{version}"].include?(ref), "cdn_ref must be main or v#{version}")
 banner = "v#{version}#{ref == 'main' ? '+dev' : ''}"
 check.call(core.lines.first.include?("TACHYONS NEO #{banner} |"), "CSS version banner must be #{banner}")
+check.call(File.read("tachyons.min.css").lines.first.include?("TACHYONS NEO #{banner} |"), "Minified CSS version banner must be #{banner}")
 check.call(YAML.load_file("_data/releases.yml").first.fetch("version") == "v#{version}", "Site version differs from latest changelog entry")
-check.call(readme.scan(%r{tachyons-neo@([^/]+)/(?:tachyons|app)\.css}).flatten == [ref] * 4, "README downloads must match cdn_ref #{ref}")
+check.call(readme.scan(%r{tachyons-neo@([^/]+)/(?:tachyons(?:\.min)?|app)\.css}).flatten.uniq == [ref], "README downloads must match cdn_ref #{ref}")
 status = readme[/<!-- RELEASE:STATUS -->(.*?)<!-- \/RELEASE:STATUS -->/m, 1].to_s
 check.call(ref == "main" ? status.include?("Development documentation: main") : status.include?("Released documentation: v#{version}"), "README release status differs from site")
 %w[index.html docs/index.md].each do |path|
-  check.call(File.read(path).scan("@{{ site.cdn_ref }}").size == 2, "#{path}: both CDN links must use site.cdn_ref")
+  check.call(File.read(path).scan("@{{ site.cdn_ref }}").size >= 2, "#{path}: CDN links must use site.cdn_ref")
 end
 
 if release&.match?(/\Av\d+\.\d+\.\d+\z/)
@@ -189,7 +204,7 @@ if release&.match?(/\Av\d+\.\d+\.\d+\z/)
     check.call(removed.empty? || proposed[0] > previous[0], "Public API removed since #{latest}; use a major release: #{removed.to_a.sort.join(', ')}")
   end
 elsif ref != "main"
-  %w[tachyons.css app.css].each do |path|
+  %w[tachyons.css tachyons.min.css app.css].each do |path|
     tagged, result = Open3.capture2e("git", "show", "#{ref}:#{path}")
     check.call(result.success? && tagged == File.read(path), "#{path} differs from #{ref}; mark this checkout as development or prepare a release")
   end
@@ -199,4 +214,4 @@ if errors.any?
   warn errors.map { |message| "FAIL #{message}" }.join("\n")
   exit 1
 end
-puts "Consistency OK: #{tokens.size} tokens, #{variants.fetch('ns').size} responsive utilities per step, #{sources.size} example sources, #{ref} documentation."
+puts "Consistency OK: #{scale_tokens.size} scale tokens + #{palette_data.fetch('families').size} OKLCH color families, #{variants.fetch('s').size} responsive utilities per step, #{sources.size} example sources, #{ref} documentation."

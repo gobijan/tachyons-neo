@@ -1,0 +1,16 @@
+.b--color { border-color: var(--border-color, var(--gray-5)); }
+.b--light { border-color: var(--tint-2); }
+.b--dark { border-color: var(--shade-9); }
+.b--black { border-color: var(--black); }
+.b--white { border-color: var(--white); }
+.b--shade-1 { border-color: var(--shade-1); }
+.b--shade-2 { border-color: var(--shade-2); }
+.b--shade-3 { border-color: var(--shade-3); }
+.b--tint-1 { border-color: var(--tint-1); }
+.b--tint-2 { border-color: var(--tint-2); }
+.b--tint-3 { border-color: var(--tint-3); }
+.b--transparent { border-color: transparent; }
+.b--current { border-color: currentColor; }
+.b--inherit { border-color: inherit; }
+.b--initial { border-color: initial; }
+.b--unset { border-color: unset; }

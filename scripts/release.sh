@@ -139,7 +139,7 @@ cleanup() {
   if (( rc != 0 )); then
     if [[ "$release_committed" == false ]]; then
       echo "error: release aborted before commit; reverting release metadata" >&2
-      git checkout -- tachyons.css _config.yml _data/releases.yml README.md 2>/dev/null || true
+      git checkout -- tachyons.css tachyons.min.css _config.yml _data/releases.yml README.md 2>/dev/null || true
     else
       echo "error: release interrupted after commit; inspect the local tag and remote before retrying" >&2
     fi
@@ -187,11 +187,7 @@ mv "$tmp_releases" _data/releases.yml
 sed -i.bak "/<!-- CHANGELOG:INSERT -->/r ${entry_md}" README.md
 rm -f README.md.bak
 
-# Update the version banner on line 1 of tachyons.css.
-sed -i.bak -E "1 s|TACHYONS NEO ${version_pattern}|TACHYONS NEO ${new}|" tachyons.css
-rm -f tachyons.css.bak
-
-# Update the site version used by Jekyll templates.
+# Update the site version used by Jekyll templates and rebuild CSS banners.
 new_without_v="${new#v}"
 semver_pattern='[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?'
 sed -i.bak -E "s|^version: \"${semver_pattern}\"|version: \"${new_without_v}\"|" _config.yml
@@ -200,10 +196,12 @@ rm -f _config.yml.bak
 sed -i.bak -E "s|^cdn_ref: .*|cdn_ref: \"${new}\"|" _config.yml
 rm -f _config.yml.bak
 
+npm run build
+
 # Update the pinned CDN examples in README.md. Leaves floating-major and
 # unpinned forms alone. Development @main refs become release pins as well.
 sed -i.bak -E \
-  -e "s~tachyons-neo@(${version_pattern}|main)/tachyons\.css~tachyons-neo@${new}/tachyons.css~g" \
+  -e "s~tachyons-neo@(${version_pattern}|main)/tachyons(\.min)?\.css~tachyons-neo@${new}/tachyons\2.css~g" \
   -e "s~tachyons-neo@(${version_pattern}|main)/app\.css~tachyons-neo@${new}/app.css~g" \
   README.md
 rm -f README.md.bak
@@ -221,10 +219,10 @@ RUBY
 bin/check --release "$new"
 git diff --check
 
-if git diff --quiet tachyons.css _config.yml _data/releases.yml README.md; then
+if git diff --quiet tachyons.css tachyons.min.css _config.yml _data/releases.yml README.md; then
   echo "note: no file changes, skipping commit"
 else
-  git add tachyons.css _config.yml _data/releases.yml README.md
+  git add tachyons.css tachyons.min.css _config.yml _data/releases.yml README.md
   git commit -m "Release ${new}"
   release_committed=true
 fi

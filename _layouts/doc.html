@@ -120,7 +120,7 @@ layout: default
 
 <script type="application/json" id="docs-search-index">
 [
-  {"title":"Overview","section":"Start","url":"{{ '/docs/' | relative_url }}","summary":"Install, mental model, browser support, reduced motion, and v4 migration guide.","keywords":"install cdn migration v4 reduced motion browser support"},
+  {"title":"Overview","section":"Start","url":"{{ '/docs/' | relative_url }}","summary":"Install, mental model, browser support, reduced motion, and v5 migration guide.","keywords":"install cdn migration v5 reduced motion browser support"},
   {% for mod in site.data.modules %}
   {"title":{{ mod.title | jsonify }},"section":"Module","url":"{{ mod.url | relative_url }}","summary":{{ mod.summary | jsonify }},"keywords":{{ mod.classes | jsonify }}},
   {% endfor %}

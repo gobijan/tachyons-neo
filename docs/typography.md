@@ -1,52 +1,55 @@
 ---
 title: Typography
 section: Modules
-summary: "Type utilities cover scale, families, measure, leading, tracking, transforms, and display treatments."
+summary: "Ascending rem type scale, zero-webfont system stacks, ch measures, leading, tracking, transforms, and display treatments."
 ---
 
 ## Type Scale
 
-| Class | Token | Value |
-| --- | --- | --- |
-| `f-headline`, `f-6` | `--font-size-headline` | `6rem` |
-| `f-subheadline`, `f-5` | `--font-size-subheadline` | `5rem` |
-| `f1` | `--font-size-1` | `3rem` |
-| `f2` | `--font-size-2` | `2.25rem` |
-| `f3` | `--font-size-3` | `1.5rem` |
-| `f4` | `--font-size-4` | `1.25rem` |
-| `f5` | `--font-size-5` | `1rem` |
-| `f6` | `--font-size-6` | `.875rem` |
-| `f7` | `--font-size-7` | `.75rem` |
+An ascending 12-step `rem` scale from `f1` (`0.75rem`) to `f12` (`16rem`), respecting browser font preferences.
+
+| Class | Token | Value | At 16px root |
+| --- | --- | --- | --- |
+| `f1` | `--font-size-1` | `0.75rem` | `12px` |
+| `f2` | `--font-size-2` | `0.875rem` | `14px` |
+| `f3` | `--font-size-3` | `1rem` | `16px` |
+| `f4` | `--font-size-4` | `1.25rem` | `20px` |
+| `f5` | `--font-size-5` | `1.5rem` | `24px` |
+| `f6` | `--font-size-6` | `2rem` | `32px` |
+| `f7` | `--font-size-7` | `3rem` | `48px` |
+| `f8` | `--font-size-8` | `4rem` | `64px` |
+| `f9` | `--font-size-9` | `6rem` | `96px` |
+| `f10` | `--font-size-10` | `8rem` | `128px` |
+| `f11` | `--font-size-11` | `12rem` | `192px` |
+| `f12` | `--font-size-12` | `16rem` | `256px` |
 
 ```html
-<h1 class="f1 f-subheadline-m f-headline-l lh-headline ttu fw9">
+<h1 class="f7 f8-m f9-l lh-headline ttu fw9">
   Tachyons <span class="stroke">Neo</span>
 </h1>
 ```
 
 ## Families
 
-| Class | Purpose |
-| --- | --- |
-| `sans-serif` | default system sans stack |
-| `serif` | Georgia/Times stack |
-| `system-sans-serif` | UI sans generic |
-| `system-serif` | UI serif generic |
-| `code` | UI monospace stack |
+| Class | Token | Purpose |
+| --- | --- | --- |
+| `sans-serif` | `--font-sans` | system UI sans stack |
+| `serif` | `--font-serif` | system UI serif stack |
+| `code` | `--font-mono` | system UI monospace stack |
 
-Override `--font-sans-serif`, `--font-serif`, or `--font-code` in `:root` when a project needs custom or web fonts.
+Override `--font-sans`, `--font-serif`, or `--font-mono` in unlayered `:root` when a project uses custom or web fonts.
 
 ## Measure and Leading
 
 | Class | Output |
 | --- | --- |
-| `measure` | `max-width: 30em` |
-| `measure-wide` | `max-width: 34em` |
-| `measure-narrow` | `max-width: 20em` |
-| `lh-solid` | solid leading |
-| `lh-title` | title leading |
-| `lh-copy` | copy leading |
-| `lh-headline` | tight display leading |
+| `measure-narrow` | `max-width: 45ch` |
+| `measure` | `max-width: 66ch` |
+| `measure-wide` | `max-width: 80ch` |
+| `lh-headline` | `0.85` (tight display leading) |
+| `lh-solid` | `1` |
+| `lh-title` | `1.25` |
+| `lh-copy` | `1.5` |
 
 ## Weight, Style, and Transform
 
@@ -54,10 +57,10 @@ Override `--font-sans-serif`, `--font-serif`, or `--font-code` in `:root` when a
 | --- | --- |
 | Weight | `normal`, `b`, `fw1` through `fw9` |
 | Style | `i`, `fs-normal` |
-| Decoration | `underline`, `no-underline`, `strike` |
+| Decoration | `underline`, `no-underline`, `strike`, `underline-hover` |
 | Transform | `ttc`, `ttl`, `ttu`, `ttn` |
 | Tracking | `tracked`, `tracked-tight`, `tracked-mega` |
-| Special | `small-caps`, `tnum`, `truncate`, `stroke` |
+| Special | `small-caps`, `tnum`, `truncate`, `indent`, `stroke`, `sideways-lr`, `horizontal-tb` |
 
 ## Alignment, Whitespace, and Vertical Align
 
@@ -65,11 +68,11 @@ Override `--font-sans-serif`, `--font-serif`, or `--font-code` in `:root` when a
 | --- | --- |
 | Text align | `tl`, `tr`, `tc`, `tj` |
 | Whitespace | `ws-normal`, `nowrap`, `pre` |
+| Word break | `word-normal`, `word-wrap`, `word-nowrap` |
 | Vertical align | `v-base`, `v-mid`, `v-top`, `v-btm` |
-| Overflow copy | `truncate`, `overflow-container` |
-| Screen-reader only | `clip` (`-ns`, `-m`, `-l`, `-xl`) via `clip-path: inset(50%)` |
+| Screen-reader only | `clip` (`-s`, `-m`, `-l`, `-xl`) via `clip-path: inset(50%)` |
 
-`pre` preserves whitespace and enables scrolling. Its `-ns`, `-m`, `-l`, and `-xl` variants apply both behaviors at the matching container width.
+`pre` preserves whitespace and enables `overflow: auto`. Its `-s`, `-m`, `-l`, and `-xl` variants apply both behaviors at the matching container width.
 
 ## Lists, Links, and Nested Copy
 
@@ -81,13 +84,3 @@ Override `--font-sans-serif`, `--font-serif`, or `--font-code` in `:root` when a
 | Nested lists | `nested-list-reset` |
 | Nested paragraphs | `nested-copy-indent`, `nested-copy-separator` |
 | Nested media | `nested-img` |
-
-## Interaction Type Helpers
-
-| Class | Use |
-| --- | --- |
-| `dim` | fade interactive elements on hover/focus |
-| `glow` | transition opacity up on hover/focus |
-| `hide-child` with `.child` | reveal child content on hover, focus-within, or active |
-| `grow`, `grow-large` | scale interactions |
-| `pointer` | pointer cursor on hover |

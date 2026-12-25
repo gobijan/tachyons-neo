@@ -77,15 +77,15 @@
       [data-validated="true"] input:invalid,
       [data-validated="true"] select:invalid,
       [data-validated="true"] textarea:invalid {
-        border-color: var(--dark-red);
+        border-color: var(--danger);
         box-shadow: 0 0 0 3px
-          color-mix(in srgb, var(--dark-red), transparent 78%);
+          color-mix(in srgb, var(--danger), transparent 78%);
       }
 
       [data-spinner] {
         width: 2rem;
         height: 2rem;
-        border: 0.25rem solid var(--moon-gray);
+        border: 0.25rem solid var(--border-2);
         border-top-color: var(--text-1);
         border-radius: 50%;
         animation: spin 0.8s linear infinite;
@@ -167,17 +167,17 @@
     data-controller="theme scrollspy"
   >
     <header class="sticky top-0 z-999 bg-surface-base bb b--border-1">
-      <div class="ph3 ph4-ns pv3 flex items-center justify-between g3">
+      <div class="px4 px5-s py4 flex items-center justify-between g4">
         <a href="#overview" class="link text-1 db min-w-0"
           ><span class="db f4 fw8 lh-title truncate">Tachyons Neo UI</span>
-          <span class="db f7 text-2 truncate"
+          <span class="db f1 text-2 truncate"
             >Bootstrap-like components with utilities</span
           ></a
         >
-        <div class="flex items-center g2">
+        <div class="flex items-center g3">
           <button
             type="button"
-            class="button-reset link pointer inline-flex items-center g2 bg-transparent hover-bg-surface-2 text-1 ba b--transparent br0 ph2 ph3-ns pv2 f6 fw6"
+            class="button-reset link pointer inline-flex items-center g3 bg-transparent hover-bg-surface-2 text-1 ba b--transparent br0 px3 px4-s py3 f2 fw6"
             aria-pressed="false"
             data-theme-toggle
             data-action="theme#toggle"
@@ -187,7 +187,7 @@
           </button>
           <a
             href="../index.html"
-            class="link pointer inline-flex items-center bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 f6 fw6"
+            class="link pointer inline-flex items-center bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 f2 fw6"
             >Index</a
           >
         </div>
@@ -195,96 +195,96 @@
     </header>
     <div class="flex">
       <aside
-        class="dn db-l sticky top-2 vh-100 overflow-y-auto w5 flex-shrink-0 bg-surface-base br b--border-1"
+        class="dn db-l sticky top-2 vh-100 overflow-y-auto w6 flex-shrink-0 bg-surface-base br b--border-1"
       >
         <nav
-          class="pa3 flex flex-column g1 f6 fw6"
+          class="p4 flex flex-column g2 f2 fw6"
           aria-label="Component sections"
         >
           <a
             href="#overview"
-            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 ph3 pv2"
+            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 px4 py3"
             data-scrollspy-target="link"
             >Overview</a
           >
           <a
             href="#buttons"
-            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 ph3 pv2"
+            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 px4 py3"
             data-scrollspy-target="link"
             >Buttons and badges</a
           >
           <a
             href="#forms"
-            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 ph3 pv2"
+            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 px4 py3"
             data-scrollspy-target="link"
             >Forms</a
           >
           <a
             href="#navs"
-            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 ph3 pv2"
+            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 px4 py3"
             data-scrollspy-target="link"
             >Navs and tabs</a
           >
           <a
             href="#feedback"
-            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 ph3 pv2"
+            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 px4 py3"
             data-scrollspy-target="link"
             >Alerts and toasts</a
           >
           <a
             href="#overlays"
-            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 ph3 pv2"
+            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 px4 py3"
             data-scrollspy-target="link"
             >Overlays</a
           >
           <a
             href="#content"
-            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 ph3 pv2"
+            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 px4 py3"
             data-scrollspy-target="link"
             >Cards and content</a
           >
           <a
             href="#status"
-            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 ph3 pv2"
+            class="link db br0 bl bw1 b--transparent text-2 hover-text-1 hover-bg-surface-2 px4 py3"
             data-scrollspy-target="link"
             >Status utilities</a
           >
         </nav>
       </aside>
-      <main class="flex-auto min-w-0 pa3 pa4-ns pa5-l">
-        <section id="overview" class="mb5" data-scrollspy-target="section">
+      <main class="flex-auto min-w-0 p4 p5-s p6-l">
+        <section id="overview" class="mb6" data-scrollspy-target="section">
           <div class="mw8">
-            <p class="f7 fw8 ttu tracked text-2 mt0 mb2">Component catalog</p>
-            <h1 class="f2 f1-ns fw8 lh-title mt0 mb3">
+            <p class="f1 fw8 ttu tracked text-2 mt0 mb3">Component catalog</p>
+            <h1 class="f6 f7-s fw8 lh-title mt0 mb4">
               Bootstrap coverage rebuilt with Tachyons Neo utilities.
             </h1>
-            <p class="f5 text-2 measure-wide mt0 mb4">
+            <p class="f3 text-2 measure-wide mt0 mb5">
               This page uses <code>tachyons.css</code>, <code>app.css</code>,
               and Stimulus from a CDN. Most styling is utility markup; the small
               custom CSS block only handles missing browser-state primitives
               like floating labels, spinners, and modal backdrops.
             </p>
-            <div class="grid gtc1 gtc3-m g3">
-              <article class="pa3 bg-surface-base ba b--border-1 br0">
-                <p class="f7 fw8 ttu tracked text-2 mt0 mb2">CSS</p>
-                <h2 class="f4 fw8 mt0 mb1">Utility first</h2>
-                <p class="f6 text-2 mt0 mb0">
+            <div class="grid cols-1 cols-3-m g4">
+              <article class="p4 bg-surface-base ba b--border-1 br0">
+                <p class="f1 fw8 ttu tracked text-2 mt0 mb3">CSS</p>
+                <h2 class="f4 fw8 mt0 mb2">Utility first</h2>
+                <p class="f2 text-2 mt0 mb0">
                   Cards, buttons, navigation, tables, lists, badges, and forms
                   are composed from Tachyons Neo utilities.
                 </p>
               </article>
-              <article class="pa3 bg-surface-base ba b--border-1 br0">
-                <p class="f7 fw8 ttu tracked text-2 mt0 mb2">Behavior</p>
-                <h2 class="f4 fw8 mt0 mb1">Stimulus controllers</h2>
-                <p class="f6 text-2 mt0 mb0">
+              <article class="p4 bg-surface-base ba b--border-1 br0">
+                <p class="f1 fw8 ttu tracked text-2 mt0 mb3">Behavior</p>
+                <h2 class="f4 fw8 mt0 mb2">Stimulus controllers</h2>
+                <p class="f2 text-2 mt0 mb0">
                   Small controllers manage toggles, tabs, carousel, modal,
                   drawers, toast, range output, validation, and scrollspy.
                 </p>
               </article>
-              <article class="pa3 bg-surface-base ba b--border-1 br0">
-                <p class="f7 fw8 ttu tracked text-2 mt0 mb2">Scope</p>
-                <h2 class="f4 fw8 mt0 mb1">Bootstrap-like</h2>
-                <p class="f6 text-2 mt0 mb0">
+              <article class="p4 bg-surface-base ba b--border-1 br0">
+                <p class="f1 fw8 ttu tracked text-2 mt0 mb3">Scope</p>
+                <h2 class="f4 fw8 mt0 mb2">Bootstrap-like</h2>
+                <p class="f2 text-2 mt0 mb0">
                   Includes accordion, alerts, badges, breadcrumbs, buttons,
                   cards, carousel, drawers, forms, modal, navs, and more.
                 </p>
@@ -292,70 +292,70 @@
             </div>
           </div>
         </section>
-        <section id="buttons" class="mb5" data-scrollspy-target="section">
-          <div class="mb3">
-            <p class="f7 fw8 ttu tracked text-2 mt0 mb1">Controls</p>
-            <h2 class="f3 fw8 lh-title mt0 mb1">
+        <section id="buttons" class="mb6" data-scrollspy-target="section">
+          <div class="mb4">
+            <p class="f1 fw8 ttu tracked text-2 mt0 mb2">Controls</p>
+            <h2 class="f5 fw8 lh-title mt0 mb2">
               Buttons, groups, badges, breadcrumbs, pagination
             </h2>
             <p class="text-2 mt0 mb0 measure">
               Action components with size, state, and grouping variants.
             </p>
           </div>
-          <div class="grid gtc1 gtc2-l g3">
+          <div class="grid cols-1 cols-2-l g4">
             <article class="bg-surface-base ba b--border-1 br0 overflow-hidden">
-              <div class="pa3 bg-surface-1 bb b--border-1">
+              <div class="p4 bg-surface-1 bb b--border-1">
                 <h3 class="f4 fw8 mt0 mb0">Button variants</h3>
               </div>
-              <div class="pa3 flex flex-column g3">
-                <div class="flex flex-wrap g2">
+              <div class="p4 flex flex-column g4">
+                <div class="flex flex-wrap g3">
                   <button
                     type="button"
-                    class="button-reset link pointer inline-flex items-center justify-center bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw6"
+                    class="button-reset link pointer inline-flex items-center justify-center bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw6"
                   >
                     Default
                   </button>
                   <button
                     type="button"
-                    class="button-reset link pointer inline-flex items-center justify-center bg-text-1 text-inverted hover-bg-text-1 ba b--text-1 br0 ph3 pv2 fw6"
+                    class="button-reset link pointer inline-flex items-center justify-center bg-text-1 text-inverted hover-bg-text-1 ba b--text-1 br0 px4 py3 fw6"
                   >
                     Primary
                   </button>
                   <button
                     type="button"
-                    class="button-reset link pointer inline-flex items-center justify-center bg-dark-green white ba b--dark-green br0 ph3 pv2 fw6"
+                    class="button-reset link pointer inline-flex items-center justify-center bg-green-4 white ba b--success br0 px4 py3 fw6"
                   >
                     Success
                   </button>
                   <button
                     type="button"
-                    class="button-reset link pointer inline-flex items-center justify-center bg-dark-red white ba b--dark-red br0 ph3 pv2 fw6"
+                    class="button-reset link pointer inline-flex items-center justify-center bg-red-4 white ba b--danger br0 px4 py3 fw6"
                   >
                     Danger
                   </button>
                   <button
                     type="button"
-                    class="button-reset link pointer inline-flex items-center justify-center bg-transparent hover-bg-surface-2 text-1 ba b--transparent br0 ph3 pv2 fw6"
+                    class="button-reset link pointer inline-flex items-center justify-center bg-transparent hover-bg-surface-2 text-1 ba b--transparent br0 px4 py3 fw6"
                   >
                     Ghost
                   </button>
                 </div>
-                <div class="flex flex-wrap items-center g2">
+                <div class="flex flex-wrap items-center g3">
                   <button
                     type="button"
-                    class="button-reset link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph2 pv1 f6 fw6"
+                    class="button-reset link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px3 py2 f2 fw6"
                   >
                     Small
                   </button>
                   <button
                     type="button"
-                    class="button-reset link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw6"
+                    class="button-reset link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw6"
                   >
                     Regular
                   </button>
                   <button
                     type="button"
-                    class="button-reset link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph4 pv3 f4 fw7"
+                    class="button-reset link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px5 py4 f4 fw7"
                   >
                     Large
                   </button>
@@ -377,19 +377,19 @@
                 <div class="inline-flex" role="group" aria-label="Button group">
                   <button
                     type="button"
-                    class="button-reset link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 br--right ph3 pv2 fw6"
+                    class="button-reset link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 br--right px4 py3 fw6"
                   >
                     Left
                   </button>
                   <button
                     type="button"
-                    class="button-reset link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw6"
+                    class="button-reset link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw6"
                   >
                     Middle
                   </button>
                   <button
                     type="button"
-                    class="button-reset link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 br--left ph3 pv2 fw6"
+                    class="button-reset link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 br--left px4 py3 fw6"
                   >
                     Right
                   </button>
@@ -397,32 +397,32 @@
               </div>
             </article>
             <article class="bg-surface-base ba b--border-1 br0 overflow-hidden">
-              <div class="pa3 bg-surface-1 bb b--border-1">
+              <div class="p4 bg-surface-1 bb b--border-1">
                 <h3 class="f4 fw8 mt0 mb0">Badges and navigation helpers</h3>
               </div>
-              <div class="pa3 flex flex-column g4">
-                <div class="flex flex-wrap items-center g2">
-                  <span class="dib br0 bg-surface-3 text-1 f7 fw8 ph2 pv1"
+              <div class="p4 flex flex-column g5">
+                <div class="flex flex-wrap items-center g3">
+                  <span class="dib br0 bg-surface-3 text-1 f1 fw8 px3 py2"
                     >Default</span
                   >
-                  <span class="dib br0 bg-text-1 text-inverted f7 fw8 ph2 pv1"
+                  <span class="dib br0 bg-text-1 text-inverted f1 fw8 px3 py2"
                     >Primary</span
                   >
                   <span
-                    class="dib br0 bg-washed-green dark-green ba b--dark-green f7 fw8 ph2 pv1 ttu tracked"
+                    class="dib br0 bg-success-subtle green-4 ba b--success f1 fw8 px3 py2 ttu tracked"
                     >Done</span
                   >
                   <span
-                    class="dib br0 bg-washed-yellow text-1 ba b--gold f7 fw8 ph2 pv1 ttu tracked"
+                    class="dib br0 bg-warning-subtle text-1 ba b--warning f1 fw8 px3 py2 ttu tracked"
                     >Queued</span
                   >
                   <span
-                    class="dib br0 bg-washed-red dark-red ba b--dark-red f7 fw8 ph2 pv1 ttu tracked"
+                    class="dib br0 bg-danger-subtle red-4 ba b--danger f1 fw8 px3 py2 ttu tracked"
                     >Failed</span
                   >
                 </div>
                 <nav aria-label="Breadcrumb">
-                  <ol class="list pl0 ma0 flex flex-wrap items-center g2 f6">
+                  <ol class="list pl0 m0 flex flex-wrap items-center g3 f2">
                     <li>
                       <a class="link text-1 underline fw7" href="#">Home</a>
                     </li>
@@ -434,7 +434,7 @@
                     <li class="text-2" aria-current="page">Components</li>
                   </ol>
                 </nav>
-                <nav aria-label="Pagination" class="flex flex-wrap g1">
+                <nav aria-label="Pagination" class="flex flex-wrap g2">
                   <a
                     href="#"
                     class="link inline-flex items-center justify-center min-w-0 bg-surface-base hover-bg-text-1 text-1 hover-text-inverted ba b--border-1 br0 w2 h2 fw7"
@@ -468,10 +468,10 @@
             </article>
           </div>
         </section>
-        <section id="forms" class="mb5" data-scrollspy-target="section">
-          <div class="mb3">
-            <p class="f7 fw8 ttu tracked text-2 mt0 mb1">Inputs</p>
-            <h2 class="f3 fw8 lh-title mt0 mb1">
+        <section id="forms" class="mb6" data-scrollspy-target="section">
+          <div class="mb4">
+            <p class="f1 fw8 ttu tracked text-2 mt0 mb2">Inputs</p>
+            <h2 class="f5 fw8 lh-title mt0 mb2">
               Forms, input groups, floating labels, validation
             </h2>
             <p class="text-2 mt0 mb0 measure-wide">
@@ -479,38 +479,38 @@
             </p>
           </div>
           <form
-            class="pa3 pa4-ns bg-surface-base ba b--border-1 br0"
+            class="p4 p5-s bg-surface-base ba b--border-1 br0"
             data-controller="validation"
             data-action="submit-&gt;validation#submit"
             novalidate=""
           >
-            <div class="grid gtc1 gtc2-m g3">
+            <div class="grid cols-1 cols-2-m g4">
               <div>
-                <label for="demo-name" class="db f6 fw7 mb2">Name</label>
+                <label for="demo-name" class="db f2 fw7 mb3">Name</label>
                 <input
                   id="demo-name"
-                  class="input-reset w-100 bg-surface-base text-1 ba b--border-2 br0 ph3 pv2 focus-ring-box"
+                  class="input-reset w-100 bg-surface-base text-1 ba b--border-2 br0 px4 py3 focus-ring-box"
                   type="text"
                   placeholder="Ada Lovelace"
                   required=""
                 />
-                <p class="f7 dark-red mt2 mb0">Required for validation demo.</p>
+                <p class="f1 red-4 mt3 mb0">Required for validation demo.</p>
               </div>
               <div>
-                <label for="demo-email" class="db f6 fw7 mb2">Email</label>
+                <label for="demo-email" class="db f2 fw7 mb3">Email</label>
                 <input
                   id="demo-email"
-                  class="input-reset w-100 bg-surface-base text-1 ba b--border-2 br0 ph3 pv2 focus-ring-box"
+                  class="input-reset w-100 bg-surface-base text-1 ba b--border-2 br0 px4 py3 focus-ring-box"
                   type="email"
                   placeholder="ada@example.com"
                   required=""
                 />
               </div>
               <div>
-                <label for="demo-select" class="db f6 fw7 mb2">Select</label>
+                <label for="demo-select" class="db f2 fw7 mb3">Select</label>
                 <select
                   id="demo-select"
-                  class="w-100 bg-surface-base text-1 ba b--border-2 br0 ph3 pv2 focus-ring-box"
+                  class="w-100 bg-surface-base text-1 ba b--border-2 br0 px4 py3 focus-ring-box"
                   required=""
                 >
                   <option value="">Choose...</option>
@@ -522,35 +522,35 @@
               <div class="relative" data-floating="">
                 <input
                   id="demo-floating"
-                  class="input-reset w-100 bg-surface-base text-1 ba b--border-2 br0 ph3 focus-ring-box"
+                  class="input-reset w-100 bg-surface-base text-1 ba b--border-2 br0 px4 focus-ring-box"
                   type="text"
                   placeholder="Floating label"
                 />
                 <label for="demo-floating">Floating label</label>
               </div>
-              <div class="csp-full">
-                <label for="demo-message" class="db f6 fw7 mb2">Textarea</label>
+              <div class="col-full">
+                <label for="demo-message" class="db f2 fw7 mb3">Textarea</label>
                 <textarea
                   id="demo-message"
-                  class="input-reset w-100 bg-surface-base text-1 ba b--border-2 br0 ph3 pv2 focus-ring-box"
+                  class="input-reset w-100 bg-surface-base text-1 ba b--border-2 br0 px4 py3 focus-ring-box"
                   rows="4"
                   placeholder="Write a note"
                 ></textarea>
               </div>
               <div>
-                <label class="db f6 fw7 mb2">Input group</label>
+                <label class="db f2 fw7 mb3">Input group</label>
                 <div class="flex">
                   <span
-                    class="inline-flex items-center bg-surface-2 text-2 ba b--border-2 br0 br--right ph3 pv2"
+                    class="inline-flex items-center bg-surface-2 text-2 ba b--border-2 br0 br--right px4 py3"
                     >@</span
                   >
                   <input
-                    class="input-reset w-100 bg-surface-base text-1 ba b--border-2 br0 ph3 pv2 focus-ring-box"
+                    class="input-reset w-100 bg-surface-base text-1 ba b--border-2 br0 px4 py3 focus-ring-box"
                     type="text"
                     placeholder="username"
                   />
                   <button
-                    class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 br--left ph3 pv2 fw7"
+                    class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 br--left px4 py3 fw7"
                     type="button"
                   >
                     Check
@@ -558,7 +558,7 @@
                 </div>
               </div>
               <div data-controller="range">
-                <label for="demo-range" class="db f6 fw7 mb2"
+                <label for="demo-range" class="db f2 fw7 mb3"
                   >Range
                   <output data-range-target="output" for="demo-range"
                     >64</output
@@ -575,13 +575,13 @@
                   data-action="input-&gt;range#update"
                 />
               </div>
-              <fieldset class="bn pa0 ma0">
-                <legend class="db f6 fw7 mb2">Checks</legend>
-                <label class="flex items-center g2 mb2 pointer"
+              <fieldset class="bn p0 m0">
+                <legend class="db f2 fw7 mb3">Checks</legend>
+                <label class="flex items-center g3 mb3 pointer"
                   ><input class="w1 h1 flex-shrink-0" type="checkbox" checked />
                   <span>Remember preferences</span></label
                 >
-                <label class="flex items-center g2"
+                <label class="flex items-center g3"
                   ><input
                     class="w1 h1 flex-shrink-0"
                     type="checkbox"
@@ -590,9 +590,9 @@
                   <span class="text-3">Disabled check</span></label
                 >
               </fieldset>
-              <fieldset class="bn pa0 ma0">
-                <legend class="db f6 fw7 mb2">Radios</legend>
-                <label class="flex items-center g2 mb2 pointer"
+              <fieldset class="bn p0 m0">
+                <legend class="db f2 fw7 mb3">Radios</legend>
+                <label class="flex items-center g3 mb3 pointer"
                   ><input
                     class="w1 h1 flex-shrink-0"
                     type="radio"
@@ -601,7 +601,7 @@
                   />
                   <span>Comfortable</span></label
                 >
-                <label class="flex items-center g2 pointer"
+                <label class="flex items-center g3 pointer"
                   ><input
                     class="w1 h1 flex-shrink-0"
                     type="radio"
@@ -611,62 +611,62 @@
                 >
               </fieldset>
               <div>
-                <label for="demo-file" class="db f6 fw7 mb2">File</label>
+                <label for="demo-file" class="db f2 fw7 mb3">File</label>
                 <input
                   id="demo-file"
-                  class="w-100 bg-surface-base text-1 ba b--border-2 br0 ph3 pv2 focus-ring-box"
+                  class="w-100 bg-surface-base text-1 ba b--border-2 br0 px4 py3 focus-ring-box"
                   type="file"
                 />
               </div>
               <div>
-                <label for="demo-color" class="db f6 fw7 mb2">Color</label>
+                <label for="demo-color" class="db f2 fw7 mb3">Color</label>
                 <input
                   id="demo-color"
-                  class="w-100 h3 bg-surface-base text-1 ba b--border-2 br0 pa1 focus-ring-box"
+                  class="w-100 h4 bg-surface-base text-1 ba b--border-2 br0 p2 focus-ring-box"
                   type="color"
                   value="#007aff"
                 />
               </div>
             </div>
             <div
-              class="bt b--border-1 mt4 pt3 flex flex-wrap justify-between g2"
+              class="bt b--border-1 mt5 pt4 flex flex-wrap justify-between g3"
             >
               <button
                 type="reset"
-                class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw6"
+                class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw6"
               >
                 Reset
               </button>
               <button
                 type="submit"
-                class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 ph3 pv2 fw7"
+                class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 px4 py3 fw7"
               >
                 Validate form
               </button>
             </div>
           </form>
         </section>
-        <section id="navs" class="mb5" data-scrollspy-target="section">
-          <div class="mb3">
-            <p class="f7 fw8 ttu tracked text-2 mt0 mb1">Navigation</p>
-            <h2 class="f3 fw8 lh-title mt0 mb1">
+        <section id="navs" class="mb6" data-scrollspy-target="section">
+          <div class="mb4">
+            <p class="f1 fw8 ttu tracked text-2 mt0 mb2">Navigation</p>
+            <h2 class="f5 fw8 lh-title mt0 mb2">
               Navbar, navs, tabs, pills, dropdowns
             </h2>
           </div>
-          <div class="flex flex-column g3">
+          <div class="flex flex-column g4">
             <nav
-              class="pa3 bg-surface-base ba b--border-1 br0 root"
+              class="p4 bg-surface-base ba b--border-1 br0 root"
               aria-label="Demo navbar"
               data-controller="toggle"
             >
               <div
-                class="flex flex-column flex-row-m items-stretch items-center-m justify-between g3"
+                class="flex flex-column flex-row-m items-stretch items-center-m justify-between g4"
               >
-                <div class="flex items-center justify-between g3">
+                <div class="flex items-center justify-between g4">
                   <a href="#" class="link text-1 fw8 f4">Navbar</a>
                   <button
                     type="button"
-                    class="button-reset pointer inline-flex dn-m items-center bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 f6 fw6"
+                    class="button-reset pointer inline-flex dn-m items-center bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 f2 fw6"
                     data-toggle-target="button"
                     data-action="toggle#toggle"
                     aria-expanded="false"
@@ -675,27 +675,27 @@
                     Menu
                   </button>
                 </div>
-                <div class="dn flex-m items-center g2">
+                <div class="dn flex-m items-center g3">
                   <a
                     href="#"
-                    class="link text-1 bg-surface-2 br0 ph3 pv2"
+                    class="link text-1 bg-surface-2 br0 px4 py3"
                     aria-current="page"
                     >Home</a
                   >
                   <a
                     href="#"
-                    class="link text-2 hover-text-1 hover-bg-surface-2 br0 ph3 pv2"
+                    class="link text-2 hover-text-1 hover-bg-surface-2 br0 px4 py3"
                     >Features</a
                   >
                   <a
                     href="#"
-                    class="link text-2 hover-text-1 hover-bg-surface-2 br0 ph3 pv2"
+                    class="link text-2 hover-text-1 hover-bg-surface-2 br0 px4 py3"
                     >Pricing</a
                   >
                   <div class="relative dib" data-controller="dropdown">
                     <button
                       type="button"
-                      class="button-reset link pointer bg-transparent hover-bg-surface-2 text-1 ba b--transparent br0 ph3 pv2 fw7"
+                      class="button-reset link pointer bg-transparent hover-bg-surface-2 text-1 ba b--transparent br0 px4 py3 fw7"
                       data-dropdown-target="button"
                       data-action="dropdown#toggle"
                       aria-expanded="false"
@@ -703,24 +703,24 @@
                       Dropdown ▾
                     </button>
                     <div
-                      class="absolute left-0 z-5 mt2 w5 pa2 bg-surface-base ba b--border-1 br0"
+                      class="absolute left-0 z-5 mt3 w6 p3 bg-surface-base ba b--border-1 br0"
                       data-dropdown-target="menu"
                       hidden=""
                     >
                       <a
                         href="#"
-                        class="db link text-1 hover-bg-surface-2 br0 pa2"
+                        class="db link text-1 hover-bg-surface-2 br0 p3"
                         >Action</a
                       >
                       <a
                         href="#"
-                        class="db link text-1 hover-bg-surface-2 br0 pa2"
+                        class="db link text-1 hover-bg-surface-2 br0 p3"
                         >Another action</a
                       >
-                      <div class="bt b--border-1 mv2"></div>
+                      <div class="bt b--border-1 my3"></div>
                       <a
                         href="#"
-                        class="db link text-1 hover-bg-surface-2 br0 pa2"
+                        class="db link text-1 hover-bg-surface-2 br0 p3"
                         >Separated link</a
                       >
                     </div>
@@ -732,42 +732,42 @@
                   data-toggle-target="content"
                   hidden=""
                 >
-                  <div class="flex flex-column g2">
+                  <div class="flex flex-column g3">
                     <a
                       href="#"
-                      class="link text-1 bg-surface-2 br0 ph3 pv2"
+                      class="link text-1 bg-surface-2 br0 px4 py3"
                       aria-current="page"
                       >Home</a
                     >
                     <a
                       href="#"
-                      class="link text-2 hover-text-1 hover-bg-surface-2 br0 ph3 pv2"
+                      class="link text-2 hover-text-1 hover-bg-surface-2 br0 px4 py3"
                       >Features</a
                     >
                     <a
                       href="#"
-                      class="link text-2 hover-text-1 hover-bg-surface-2 br0 ph3 pv2"
+                      class="link text-2 hover-text-1 hover-bg-surface-2 br0 px4 py3"
                       >Pricing</a
                     >
                   </div>
                 </div>
               </div>
             </nav>
-            <div class="grid gtc1 gtc2-l g3">
+            <div class="grid cols-1 cols-2-l g4">
               <article
                 class="bg-surface-base ba b--border-1 br0 overflow-hidden"
                 data-controller="tabs"
               >
-                <div class="pa3">
+                <div class="p4">
                   <div
-                    class="flex g1 bb b--border-1 overflow-x-auto"
+                    class="flex g2 bb b--border-1 overflow-x-auto"
                     role="tablist"
                     aria-label="Example tabs"
                   >
                     <button
                       id="tab-home"
                       type="button"
-                      class="button-reset pointer bg-transparent text-1 ba bl-0 bt-0 br-0 bw1 b--text-1 ph3 pv2 fw7 nowrap"
+                      class="button-reset pointer bg-transparent text-1 ba bl-0 bt-0 br-0 bw1 b--text-1 px4 py3 fw7 nowrap"
                       role="tab"
                       aria-controls="panel-home"
                       aria-selected="true"
@@ -781,7 +781,7 @@
                     <button
                       id="tab-profile"
                       type="button"
-                      class="button-reset pointer bg-transparent text-2 ba bl-0 bt-0 br-0 bw1 b--transparent ph3 pv2 fw7 nowrap"
+                      class="button-reset pointer bg-transparent text-2 ba bl-0 bt-0 br-0 bw1 b--transparent px4 py3 fw7 nowrap"
                       role="tab"
                       aria-controls="panel-profile"
                       aria-selected="false"
@@ -795,7 +795,7 @@
                     <button
                       id="tab-contact"
                       type="button"
-                      class="button-reset pointer bg-transparent text-2 ba bl-0 bt-0 br-0 bw1 b--transparent ph3 pv2 fw7 nowrap"
+                      class="button-reset pointer bg-transparent text-2 ba bl-0 bt-0 br-0 bw1 b--transparent px4 py3 fw7 nowrap"
                       role="tab"
                       aria-controls="panel-contact"
                       aria-selected="false"
@@ -810,7 +810,7 @@
                 </div>
                 <div
                   id="panel-home"
-                  class="pa3 pt0"
+                  class="p4 pt0"
                   role="tabpanel"
                   aria-labelledby="tab-home"
                   data-tabs-target="panel"
@@ -822,7 +822,7 @@
                 </div>
                 <div
                   id="panel-profile"
-                  class="pa3 pt0"
+                  class="p4 pt0"
                   role="tabpanel"
                   aria-labelledby="tab-profile"
                   data-tabs-target="panel"
@@ -835,7 +835,7 @@
                 </div>
                 <div
                   id="panel-contact"
-                  class="pa3 pt0"
+                  class="p4 pt0"
                   role="tabpanel"
                   aria-labelledby="tab-contact"
                   data-tabs-target="panel"
@@ -848,17 +848,17 @@
                 </div>
               </article>
               <article
-                class="pa3 bg-surface-base ba b--border-1 br0"
+                class="p4 bg-surface-base ba b--border-1 br0"
                 data-controller="tabs"
               >
                 <div
-                  class="flex flex-wrap g2 mb3"
+                  class="flex flex-wrap g3 mb4"
                   role="tablist"
                   aria-label="Example pills"
                 >
                   <button
                     type="button"
-                    class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 ph3 pv2 fw7"
+                    class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 px4 py3 fw7"
                     role="tab"
                     aria-selected="true"
                     data-tabs-target="tab"
@@ -870,7 +870,7 @@
                   </button>
                   <button
                     type="button"
-                    class="button-reset pointer bg-surface-1 text-2 ba b--transparent br0 ph3 pv2 fw7"
+                    class="button-reset pointer bg-surface-1 text-2 ba b--transparent br0 px4 py3 fw7"
                     role="tab"
                     aria-selected="false"
                     data-tabs-target="tab"
@@ -882,7 +882,7 @@
                   </button>
                   <button
                     type="button"
-                    class="button-reset pointer bg-surface-1 text-2 ba b--transparent br0 ph3 pv2 fw7"
+                    class="button-reset pointer bg-surface-1 text-2 ba b--transparent br0 px4 py3 fw7"
                     role="tab"
                     aria-selected="false"
                     data-tabs-target="tab"
@@ -909,23 +909,23 @@
             </div>
           </div>
         </section>
-        <section id="feedback" class="mb5" data-scrollspy-target="section">
-          <div class="mb3">
-            <p class="f7 fw8 ttu tracked text-2 mt0 mb1">Feedback</p>
-            <h2 class="f3 fw8 lh-title mt0 mb1">
+        <section id="feedback" class="mb6" data-scrollspy-target="section">
+          <div class="mb4">
+            <p class="f1 fw8 ttu tracked text-2 mt0 mb2">Feedback</p>
+            <h2 class="f5 fw8 lh-title mt0 mb2">
               Alerts, toasts, progress, spinners
             </h2>
           </div>
-          <div class="grid gtc1 gtc2-l g3">
-            <article class="flex flex-column g3">
+          <div class="grid cols-1 cols-2-l g4">
+            <article class="flex flex-column g4">
               <div
-                class="flex items-start g3 pa3 bg-washed-green ba b--dark-green br0"
+                class="flex items-start g4 p4 bg-success-subtle ba b--success br0"
                 role="status"
                 data-controller="dismiss"
               >
-                <span class="dark-green fw8">✓</span>
+                <span class="green-4 fw8">✓</span>
                 <div class="flex-auto">
-                  <p class="fw8 mt0 mb1">Saved successfully</p>
+                  <p class="fw8 mt0 mb2">Saved successfully</p>
                   <p class="mt0 mb0 text-2">
                     This alert can be dismissed with its close button.
                   </p>
@@ -940,13 +940,13 @@
                 </button>
               </div>
               <div
-                class="flex items-start g3 pa3 bg-washed-yellow ba b--gold br0"
+                class="flex items-start g4 p4 bg-warning-subtle ba b--warning br0"
                 role="status"
                 data-controller="dismiss"
               >
-                <span class="gold fw8">!</span>
+                <span class="orange-6 fw8">!</span>
                 <div class="flex-auto">
-                  <p class="fw8 mt0 mb1">Review recommended</p>
+                  <p class="fw8 mt0 mb2">Review recommended</p>
                   <p class="mt0 mb0 text-2">
                     Contextual alert color with utility classes.
                   </p>
@@ -961,13 +961,13 @@
                 </button>
               </div>
               <div
-                class="flex items-start g3 pa3 bg-washed-red ba b--dark-red br0"
+                class="flex items-start g4 p4 bg-danger-subtle ba b--danger br0"
                 role="alert"
                 data-controller="dismiss"
               >
-                <span class="dark-red fw8">x</span>
+                <span class="red-4 fw8">x</span>
                 <div class="flex-auto">
-                  <p class="fw8 mt0 mb1">Payment failed</p>
+                  <p class="fw8 mt0 mb2">Payment failed</p>
                   <p class="mt0 mb0 text-2">
                     There was a problem with the transaction.
                   </p>
@@ -983,24 +983,24 @@
               </div>
             </article>
             <article
-              class="pa3 bg-surface-base ba b--border-1 br0"
+              class="p4 bg-surface-base ba b--border-1 br0"
               data-controller="toast"
             >
-              <h3 class="f4 fw8 mt0 mb2">Toast stack</h3>
-              <p class="text-2 mt0 mb3">
+              <h3 class="f4 fw8 mt0 mb3">Toast stack</h3>
+              <p class="text-2 mt0 mb4">
                 Click the button to insert a toast into the fixed stack.
               </p>
               <button
                 type="button"
-                class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 ph3 pv2 fw7"
+                class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 px4 py3 fw7"
                 data-action="toast#show"
               >
                 Show toast
               </button>
-              <div class="mt4">
-                <p class="f6 fw8 mt0 mb2">Progress</p>
+              <div class="mt5">
+                <p class="f2 fw8 mt0 mb3">Progress</p>
                 <div
-                  class="h1 overflow-hidden br0 bg-surface-3 mb3"
+                  class="h1 overflow-hidden br0 bg-surface-3 mb4"
                   role="progressbar"
                   aria-label="Upload progress"
                   aria-valuenow="72"
@@ -1009,11 +1009,11 @@
                 >
                   <div class="h-100 br0 bg-text-1 w-70"></div>
                 </div>
-                <div class="flex items-center g3">
+                <div class="flex items-center g4">
                   <span data-spinner aria-label="Loading"></span>
                   <button
                     type="button"
-                    class="button-reset pointer inline-flex items-center g2 bg-text-1 text-inverted ba b--text-1 br0 ph3 pv2 fw7"
+                    class="button-reset pointer inline-flex items-center g3 bg-text-1 text-inverted ba b--text-1 br0 px4 py3 fw7"
                   >
                     <span data-spinner="small" aria-hidden="true"></span>
                     Loading
@@ -1021,18 +1021,18 @@
                 </div>
               </div>
               <div
-                class="fixed right-1 bottom-1 z-9999 flex flex-column g2 w-90 mw6"
+                class="fixed right-1 bottom-1 z-9999 flex flex-column g3 w-90 mw6"
                 data-toast-target="stack"
                 aria-live="polite"
               ></div>
               <template data-toast-target="template">
                 <div
-                  class="flex items-start g3 pa3 bg-surface-base ba b--border-1 br0"
+                  class="flex items-start g4 p4 bg-surface-base ba b--border-1 br0"
                   data-toast=""
                 >
                   <div class="flex-auto">
-                    <p class="fw8 mt0 mb1">Toast notification</p>
-                    <p class="f6 text-2 mt0 mb0">
+                    <p class="fw8 mt0 mb2">Toast notification</p>
+                    <p class="f2 text-2 mt0 mb0">
                       Generated by a Stimulus controller.
                     </p>
                   </div>
@@ -1049,21 +1049,21 @@
             </article>
           </div>
         </section>
-        <section id="overlays" class="mb5" data-scrollspy-target="section">
-          <div class="mb3">
-            <p class="f7 fw8 ttu tracked text-2 mt0 mb1">Overlays</p>
-            <h2 class="f3 fw8 lh-title mt0 mb1">
+        <section id="overlays" class="mb6" data-scrollspy-target="section">
+          <div class="mb4">
+            <p class="f1 fw8 ttu tracked text-2 mt0 mb2">Overlays</p>
+            <h2 class="f5 fw8 lh-title mt0 mb2">
               Dropdowns, modal, drawers, tooltip, popover
             </h2>
           </div>
-          <div class="grid gtc1 gtc2-l g3">
-            <article class="pa3 bg-surface-base ba b--border-1 br0">
-              <h3 class="f4 fw8 mt0 mb3">Menus and micro overlays</h3>
-              <div class="flex flex-wrap items-center g3">
+          <div class="grid cols-1 cols-2-l g4">
+            <article class="p4 bg-surface-base ba b--border-1 br0">
+              <h3 class="f4 fw8 mt0 mb4">Menus and micro overlays</h3>
+              <div class="flex flex-wrap items-center g4">
                 <div class="relative dib" data-controller="dropdown">
                   <button
                     type="button"
-                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw7"
+                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw7"
                     data-dropdown-target="button"
                     data-action="dropdown#toggle"
                     aria-expanded="false"
@@ -1071,29 +1071,29 @@
                     Actions ▾
                   </button>
                   <div
-                    class="absolute left-0 z-5 mt2 w5 pa2 bg-surface-base ba b--border-1 br0"
+                    class="absolute left-0 z-5 mt3 w6 p3 bg-surface-base ba b--border-1 br0"
                     data-dropdown-target="menu"
                     hidden=""
                   >
                     <a
                       href="#"
-                      class="db link text-1 hover-bg-surface-2 br0 pa2"
+                      class="db link text-1 hover-bg-surface-2 br0 p3"
                       >Edit</a
                     >
                     <a
                       href="#"
-                      class="db link text-1 hover-bg-surface-2 br0 pa2"
+                      class="db link text-1 hover-bg-surface-2 br0 p3"
                       >Duplicate</a
                     >
                     <a
                       href="#"
-                      class="db link text-1 hover-bg-surface-2 br0 pa2"
+                      class="db link text-1 hover-bg-surface-2 br0 p3"
                       >Archive</a
                     >
-                    <div class="bt b--border-1 mv2"></div>
+                    <div class="bt b--border-1 my3"></div>
                     <button
                       type="button"
-                      class="button-reset db w-100 tl pointer bg-transparent dark-red hover-bg-surface-2 br0 pa2"
+                      class="button-reset db w-100 tl pointer bg-transparent red-4 hover-bg-surface-2 br0 p3"
                     >
                       Delete
                     </button>
@@ -1105,14 +1105,14 @@
                   data-action="mouseenter-&gt;tooltip#show mouseleave-&gt;tooltip#hide focusin-&gt;tooltip#show focusout-&gt;tooltip#hide"
                   ><button
                     type="button"
-                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw7"
+                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw7"
                     aria-describedby="tip-save"
                   >
                     Tooltip
                   </button>
                   <span
                     id="tip-save"
-                    class="absolute left-0 top-2 z-5 mt2 nowrap bg-text-1 text-inverted br0 ph2 pv1 f7 fw7"
+                    class="absolute left-0 top-2 z-5 mt3 nowrap bg-text-1 text-inverted br0 px3 py2 f1 fw7"
                     data-tooltip-target="bubble"
                     role="tooltip"
                     hidden=""
@@ -1122,7 +1122,7 @@
                 <span class="relative dib" data-controller="popover"
                   ><button
                     type="button"
-                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw7"
+                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw7"
                     data-popover-target="button"
                     data-action="popover#toggle"
                     aria-expanded="false"
@@ -1130,13 +1130,13 @@
                     Popover
                   </button>
                   <span
-                    class="absolute left-0 top-2 z-5 mt2 w5 bg-surface-base text-1 ba b--border-1 br0"
+                    class="absolute left-0 top-2 z-5 mt3 w6 bg-surface-base text-1 ba b--border-1 br0"
                     data-popover-target="panel"
                     hidden=""
-                    ><span class="db pa3 bb b--border-1 fw8"
+                    ><span class="db p4 bb b--border-1 fw8"
                       >Popover title</span
                     >
-                    <span class="db pa3 text-2"
+                    <span class="db p4 text-2"
                       >A clickable popover with body content and
                       close-on-outside behavior.</span
                     ></span
@@ -1145,29 +1145,29 @@
               </div>
             </article>
             <article
-              class="pa3 bg-surface-base ba b--border-1 br0"
+              class="p4 bg-surface-base ba b--border-1 br0"
               data-controller="modal"
             >
-              <h3 class="f4 fw8 mt0 mb2">Modal dialog</h3>
-              <p class="text-2 mt0 mb3">
+              <h3 class="f4 fw8 mt0 mb3">Modal dialog</h3>
+              <p class="text-2 mt0 mb4">
                 Native <code>&lt;dialog&gt;</code> with Stimulus open and close
                 actions.
               </p>
               <button
                 type="button"
-                class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 ph3 pv2 fw7"
+                class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 px4 py3 fw7"
                 data-action="modal#open"
               >
                 Open modal
               </button>
               <dialog
-                class="w-90 mw6 pa0 bg-surface-base text-1 ba b--border-1 br0"
+                class="w-90 mw6 p0 bg-surface-base text-1 ba b--border-1 br0"
                 data-modal=""
                 data-modal-target="dialog"
                 data-action="click-&gt;modal#backdrop"
               >
                 <div
-                  class="pa3 bb b--border-1 flex items-center justify-between g3"
+                  class="p4 bb b--border-1 flex items-center justify-between g4"
                 >
                   <h4 class="f4 fw8 mt0 mb0">Confirm change</h4>
                   <button
@@ -1179,23 +1179,23 @@
                     x
                   </button>
                 </div>
-                <div class="pa3">
+                <div class="p4">
                   <p class="mt0 mb0 text-2">
                     This modal follows Bootstrap's header, body, and footer
                     structure while relying on native dialog behavior.
                   </p>
                 </div>
-                <div class="pa3 bt b--border-1 flex justify-end g2">
+                <div class="p4 bt b--border-1 flex justify-end g3">
                   <button
                     type="button"
-                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw6"
+                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw6"
                     data-action="modal#close"
                   >
                     Cancel
                   </button>
                   <button
                     type="button"
-                    class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 ph3 pv2 fw7"
+                    class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 px4 py3 fw7"
                     data-action="modal#close"
                   >
                     Save changes
@@ -1203,23 +1203,23 @@
                 </div>
               </dialog>
             </article>
-            <article class="pa3 bg-surface-base ba b--border-1 br0 csp-full">
-              <h3 class="f4 fw8 mt0 mb2">Offcanvas drawers</h3>
-              <p class="text-2 mt0 mb3">
+            <article class="p4 bg-surface-base ba b--border-1 br0 col-full">
+              <h3 class="f4 fw8 mt0 mb3">Offcanvas drawers</h3>
+              <p class="text-2 mt0 mb4">
                 Top, right, bottom, and left drawer positions cover Bootstrap
                 offcanvas patterns.
               </p>
-              <div class="flex flex-wrap g2">
+              <div class="flex flex-wrap g3">
                 <div data-controller="drawer" class="dib">
                   <button
                     type="button"
-                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw7"
+                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw7"
                     data-action="drawer#open"
                   >
                     Top drawer
                   </button>
                   <div
-                    class="fixed absolute--fill z-999 bg-black-50 blur"
+                    class="fixed inset-0 z-999 bg-shade-5 blur"
                     data-drawer-target="backdrop"
                     data-action="click-&gt;drawer#close"
                     hidden=""
@@ -1232,7 +1232,7 @@
                     aria-label="Top drawer"
                   >
                     <div
-                      class="pa3 bb b--border-1 flex items-center justify-between g3"
+                      class="p4 bb b--border-1 flex items-center justify-between g4"
                     >
                       <h4 class="f4 fw8 mt0 mb0">Top drawer</h4>
                       <button
@@ -1245,22 +1245,22 @@
                       </button>
                     </div>
                     <div
-                      class="pa3 flex flex-column flex-row-ns justify-between items-start items-center-ns g3"
+                      class="p4 flex flex-column flex-row-s justify-between items-start items-center-s g4"
                     >
                       <p class="text-2 mt0 mb0">
                         A top offcanvas works well for short global notices or
                         compact filters.
                       </p>
-                      <div class="flex flex-wrap g2">
+                      <div class="flex flex-wrap g3">
                         <button
                           type="button"
-                          class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw6"
+                          class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw6"
                         >
                           Clear
                         </button>
                         <button
                           type="button"
-                          class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 ph3 pv2 fw7"
+                          class="button-reset pointer bg-text-1 text-inverted ba b--text-1 br0 px4 py3 fw7"
                         >
                           Apply
                         </button>
@@ -1271,13 +1271,13 @@
                 <div data-controller="drawer" class="dib">
                   <button
                     type="button"
-                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw7"
+                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw7"
                     data-action="drawer#open"
                   >
                     Left drawer
                   </button>
                   <div
-                    class="fixed absolute--fill z-999 bg-black-50 blur"
+                    class="fixed inset-0 z-999 bg-shade-5 blur"
                     data-drawer-target="backdrop"
                     data-action="click-&gt;drawer#close"
                     hidden=""
@@ -1290,7 +1290,7 @@
                     aria-label="Left drawer"
                   >
                     <div
-                      class="pa3 bb b--border-1 flex items-center justify-between g3"
+                      class="p4 bb b--border-1 flex items-center justify-between g4"
                     >
                       <h4 class="f4 fw8 mt0 mb0">Left drawer</h4>
                       <button
@@ -1302,20 +1302,20 @@
                         x
                       </button>
                     </div>
-                    <nav class="pa3 flex flex-column g2">
+                    <nav class="p4 flex flex-column g3">
                       <a
                         href="#"
-                        class="link flex items-center justify-between text-1 bg-surface-base hover-bg-surface-2 ba b--border-1 br0 pa3"
+                        class="link flex items-center justify-between text-1 bg-surface-base hover-bg-surface-2 ba b--border-1 br0 p4"
                         >Dashboard <span>&gt;</span></a
                       >
                       <a
                         href="#"
-                        class="link flex items-center justify-between text-1 bg-surface-base hover-bg-surface-2 ba b--border-1 br0 pa3"
+                        class="link flex items-center justify-between text-1 bg-surface-base hover-bg-surface-2 ba b--border-1 br0 p4"
                         >Reports <span>&gt;</span></a
                       >
                       <a
                         href="#"
-                        class="link flex items-center justify-between text-1 bg-surface-base hover-bg-surface-2 ba b--border-1 br0 pa3"
+                        class="link flex items-center justify-between text-1 bg-surface-base hover-bg-surface-2 ba b--border-1 br0 p4"
                         >Settings <span>&gt;</span></a
                       >
                     </nav>
@@ -1324,13 +1324,13 @@
                 <div data-controller="drawer" class="dib">
                   <button
                     type="button"
-                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw7"
+                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw7"
                     data-action="drawer#open"
                   >
                     Right drawer
                   </button>
                   <div
-                    class="fixed absolute--fill z-999 bg-black-50 blur"
+                    class="fixed inset-0 z-999 bg-shade-5 blur"
                     data-drawer-target="backdrop"
                     data-action="click-&gt;drawer#close"
                     hidden=""
@@ -1343,7 +1343,7 @@
                     aria-label="Right drawer"
                   >
                     <div
-                      class="pa3 bb b--border-1 flex items-center justify-between g3"
+                      class="p4 bb b--border-1 flex items-center justify-between g4"
                     >
                       <h4 class="f4 fw8 mt0 mb0">Activity</h4>
                       <button
@@ -1355,13 +1355,13 @@
                         x
                       </button>
                     </div>
-                    <div class="pa3 flex flex-column g3">
-                      <div class="pa3 bg-surface-1 ba b--border-1 br0">
+                    <div class="p4 flex flex-column g4">
+                      <div class="p4 bg-surface-1 ba b--border-1 br0">
                         <p class="mt0 mb0 text-2">
                           New deployment finished two minutes ago.
                         </p>
                       </div>
-                      <div class="pa3 bg-washed-green ba b--dark-green br0">
+                      <div class="p4 bg-success-subtle ba b--success br0">
                         <p class="mt0 mb0 text-2">
                           Backup completed successfully.
                         </p>
@@ -1372,13 +1372,13 @@
                 <div data-controller="drawer" class="dib">
                   <button
                     type="button"
-                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw7"
+                    class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw7"
                     data-action="drawer#open"
                   >
                     Bottom drawer
                   </button>
                   <div
-                    class="fixed absolute--fill z-999 bg-black-50 blur"
+                    class="fixed inset-0 z-999 bg-shade-5 blur"
                     data-drawer-target="backdrop"
                     data-action="click-&gt;drawer#close"
                     hidden=""
@@ -1391,7 +1391,7 @@
                     aria-label="Bottom drawer"
                   >
                     <div
-                      class="pa3 bb b--border-1 flex items-center justify-between g3"
+                      class="p4 bb b--border-1 flex items-center justify-between g4"
                     >
                       <h4 class="f4 fw8 mt0 mb0">Bulk actions</h4>
                       <button
@@ -1404,21 +1404,21 @@
                       </button>
                     </div>
                     <div
-                      class="pa3 flex flex-column flex-row-ns justify-between items-start items-center-ns g3"
+                      class="p4 flex flex-column flex-row-s justify-between items-start items-center-s g4"
                     >
                       <p class="text-2 mt0 mb0">
                         3 rows selected. Choose an action to apply.
                       </p>
-                      <div class="flex flex-wrap g2">
+                      <div class="flex flex-wrap g3">
                         <button
                           type="button"
-                          class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw6"
+                          class="button-reset pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw6"
                         >
                           Export
                         </button>
                         <button
                           type="button"
-                          class="button-reset pointer bg-dark-red white ba b--dark-red br0 ph3 pv2 fw7"
+                          class="button-reset pointer bg-red-4 white ba b--danger br0 px4 py3 fw7"
                         >
                           Delete
                         </button>
@@ -1430,41 +1430,41 @@
             </article>
           </div>
         </section>
-        <section id="content" class="mb5" data-scrollspy-target="section">
-          <div class="mb3">
-            <p class="f7 fw8 ttu tracked text-2 mt0 mb1">Content</p>
-            <h2 class="f3 fw8 lh-title mt0 mb1">
+        <section id="content" class="mb6" data-scrollspy-target="section">
+          <div class="mb4">
+            <p class="f1 fw8 ttu tracked text-2 mt0 mb2">Content</p>
+            <h2 class="f5 fw8 lh-title mt0 mb2">
               Cards, carousel, list groups, tables, collapse
             </h2>
           </div>
-          <div class="grid gtc1 gtc2-l g3">
+          <div class="grid cols-1 cols-2-l g4">
             <article class="bg-surface-base ba b--border-1 br0 overflow-hidden">
-              <div class="aspect-ratio--16x9 bg-text-1"></div>
-              <div class="pa3">
-                <div class="flex items-start justify-between g3 mb2">
+              <div class="aspect-ratio-16x9 bg-text-1"></div>
+              <div class="p4">
+                <div class="flex items-start justify-between g4 mb3">
                   <h3 class="f4 fw8 mt0 mb0">Card title</h3>
-                  <span class="dib br0 bg-text-1 text-inverted f7 fw8 ph2 pv1"
+                  <span class="dib br0 bg-text-1 text-inverted f1 fw8 px3 py2"
                     >New</span
                   >
                 </div>
-                <p class="text-2 mt0 mb3">
+                <p class="text-2 mt0 mb4">
                   Card header, media, body, links, and footer patterns are
                   represented with utility markup.
                 </p>
-                <div class="flex flex-wrap g2">
+                <div class="flex flex-wrap g3">
                   <a
                     href="#"
-                    class="link pointer bg-text-1 text-inverted ba b--text-1 br0 ph3 pv2 fw7"
+                    class="link pointer bg-text-1 text-inverted ba b--text-1 br0 px4 py3 fw7"
                     >Primary action</a
                   >
                   <a
                     href="#"
-                    class="link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 ph3 pv2 fw6"
+                    class="link pointer bg-surface-base hover-bg-surface-2 text-1 ba b--border-2 br0 px4 py3 fw6"
                     >Secondary</a
                   >
                 </div>
               </div>
-              <div class="pa3 bg-surface-1 bt b--border-1 f6 text-2">
+              <div class="p4 bg-surface-1 bt b--border-1 f2 text-2">
                 Card footer
               </div>
             </article>
@@ -1474,40 +1474,40 @@
             >
               <div class="relative overflow-hidden br0 bg-surface-1">
                 <div
-                  class="pa5 bg-dark-blue white"
+                  class="p6 bg-blue-4 white"
                   data-carousel-target="slide"
                 >
-                  <p class="f7 fw8 ttu tracked mt0 mb2">First slide</p>
-                  <h3 class="f1 fw8 lh-title mt0 mb2">Carousel component</h3>
+                  <p class="f1 fw8 ttu tracked mt0 mb3">First slide</p>
+                  <h3 class="f7 fw8 lh-title mt0 mb3">Carousel component</h3>
                   <p class="f4 measure mt0 mb0">
                     Previous, next, and indicators are managed by Stimulus.
                   </p>
                 </div>
                 <div
-                  class="pa5 bg-dark-green white"
+                  class="p6 bg-green-4 white"
                   data-carousel-target="slide"
                   hidden=""
                 >
-                  <p class="f7 fw8 ttu tracked mt0 mb2">Second slide</p>
-                  <h3 class="f1 fw8 lh-title mt0 mb2">Accessible state</h3>
+                  <p class="f1 fw8 ttu tracked mt0 mb3">Second slide</p>
+                  <h3 class="f7 fw8 lh-title mt0 mb3">Accessible state</h3>
                   <p class="f4 measure mt0 mb0">
                     Hidden slides are removed from visual flow.
                   </p>
                 </div>
                 <div
-                  class="pa5 bg-purple white"
+                  class="p6 bg-violet-4 white"
                   data-carousel-target="slide"
                   hidden=""
                 >
-                  <p class="f7 fw8 ttu tracked mt0 mb2">Third slide</p>
-                  <h3 class="f1 fw8 lh-title mt0 mb2">Token colors</h3>
+                  <p class="f1 fw8 ttu tracked mt0 mb3">Third slide</p>
+                  <h3 class="f7 fw8 lh-title mt0 mb3">Token colors</h3>
                   <p class="f4 measure mt0 mb0">
                     The visual system stays close to Tachyons Neo.
                   </p>
                 </div>
                 <button
                   type="button"
-                  class="button-reset absolute top-2 left-1 z-2 pointer flex items-center justify-center br0 bg-black-50 hover-bg-text-1 text-inverted bn w3 h3 f3 fw8"
+                  class="button-reset absolute top-2 left-1 z-2 pointer flex items-center justify-center br0 bg-shade-5 hover-bg-text-1 text-inverted bn w4 h4 f5 fw8"
                   data-action="carousel#prev"
                   aria-label="Previous slide"
                 >
@@ -1515,19 +1515,19 @@
                 </button>
                 <button
                   type="button"
-                  class="button-reset absolute top-2 right-1 z-2 pointer flex items-center justify-center br0 bg-black-50 hover-bg-text-1 text-inverted bn w3 h3 f3 fw8"
+                  class="button-reset absolute top-2 right-1 z-2 pointer flex items-center justify-center br0 bg-shade-5 hover-bg-text-1 text-inverted bn w4 h4 f5 fw8"
                   data-action="carousel#next"
                   aria-label="Next slide"
                 >
                   &gt;
                 </button>
                 <div
-                  class="absolute left-0 right-0 bottom-1 z-2 flex justify-center g2"
+                  class="absolute left-0 right-0 bottom-1 z-2 flex justify-center g3"
                   aria-label="Slide indicators"
                 >
                   <button
                     type="button"
-                    class="button-reset pointer br-100 w1 h1 pa0 ba b--white bg-white"
+                    class="button-reset pointer br-100 w1 h1 p0 ba b--white bg-white"
                     data-carousel-target="indicator"
                     data-action="carousel#go"
                     data-carousel-index-param="0"
@@ -1536,7 +1536,7 @@
                   ></button>
                   <button
                     type="button"
-                    class="button-reset pointer br-100 w1 h1 pa0 ba b--white bg-white-40"
+                    class="button-reset pointer br-100 w1 h1 p0 ba b--white bg-tint-4"
                     data-carousel-target="indicator"
                     data-action="carousel#go"
                     data-carousel-index-param="1"
@@ -1545,7 +1545,7 @@
                   ></button>
                   <button
                     type="button"
-                    class="button-reset pointer br-100 w1 h1 pa0 ba b--white bg-white-40"
+                    class="button-reset pointer br-100 w1 h1 p0 ba b--white bg-tint-4"
                     data-carousel-target="indicator"
                     data-action="carousel#go"
                     data-carousel-index-param="2"
@@ -1556,37 +1556,37 @@
               </div>
             </article>
             <article class="bg-surface-base ba b--border-1 br0 overflow-hidden">
-              <div class="pa3 bg-surface-1 bb b--border-1">
+              <div class="p4 bg-surface-1 bb b--border-1">
                 <h3 class="f4 fw8 mt0 mb0">List group</h3>
               </div>
-              <div class="ma3 ba b--border-1 br0 overflow-hidden">
+              <div class="m4 ba b--border-1 br0 overflow-hidden">
                 <a
                   href="#"
-                  class="link flex items-center justify-between g3 pa3 text-1 bg-surface-1 bb b--border-1"
+                  class="link flex items-center justify-between g4 p4 text-1 bg-surface-1 bb b--border-1"
                   aria-current="true"
                   ><span
                     ><span class="db fw8">Active item</span>
-                    <span class="db f6 text-2"
+                    <span class="db f2 text-2"
                       >Includes supporting copy</span
                     ></span
                   >
-                  <span class="dib br0 bg-text-1 text-inverted f7 fw8 ph2 pv1"
+                  <span class="dib br0 bg-text-1 text-inverted f1 fw8 px3 py2"
                     >14</span
                   ></a
                 >
                 <a
                   href="#"
-                  class="link flex items-center justify-between g3 pa3 text-1 bg-surface-base hover-bg-surface-1 bb b--border-1"
+                  class="link flex items-center justify-between g4 p4 text-1 bg-surface-base hover-bg-surface-1 bb b--border-1"
                   ><span>Second item</span>
-                  <span class="dib br0 bg-surface-3 text-1 f7 fw8 ph2 pv1"
+                  <span class="dib br0 bg-surface-3 text-1 f1 fw8 px3 py2"
                     >8</span
                   ></a
                 >
                 <a
                   href="#"
-                  class="link flex items-center justify-between g3 pa3 text-1 bg-surface-base hover-bg-surface-1"
+                  class="link flex items-center justify-between g4 p4 text-1 bg-surface-base hover-bg-surface-1"
                   ><span>Third item</span>
-                  <span class="dib br0 bg-surface-3 text-1 f7 fw8 ph2 pv1"
+                  <span class="dib br0 bg-surface-3 text-1 f1 fw8 px3 py2"
                     >3</span
                   ></a
                 >
@@ -1596,14 +1596,14 @@
               class="bg-surface-base ba b--border-1 br0 overflow-hidden"
               data-controller="accordion"
             >
-              <div class="pa3 bg-surface-1 bb b--border-1">
+              <div class="p4 bg-surface-1 bb b--border-1">
                 <h3 class="f4 fw8 mt0 mb0">Accordion and collapse</h3>
               </div>
               <div>
                 <div class="bb b--border-1">
                   <button
                     type="button"
-                    class="button-reset pointer w-100 flex items-center justify-between g3 bg-surface-base hover-bg-surface-1 text-1 bn pa3 fw8 tl"
+                    class="button-reset pointer w-100 flex items-center justify-between g4 bg-surface-base hover-bg-surface-1 text-1 bn p4 fw8 tl"
                     aria-expanded="true"
                     data-accordion-target="button"
                     data-action="accordion#toggle"
@@ -1611,7 +1611,7 @@
                     Accordion item one
                     <span data-accordion-target="icon">-</span>
                   </button>
-                  <div class="pa3 pt0 text-2" data-accordion-target="panel">
+                  <div class="p4 pt0 text-2" data-accordion-target="panel">
                     This panel is visible by default and collapses when another
                     item opens.
                   </div>
@@ -1619,7 +1619,7 @@
                 <div class="bb b--border-1">
                   <button
                     type="button"
-                    class="button-reset pointer w-100 flex items-center justify-between g3 bg-surface-base hover-bg-surface-1 text-1 bn pa3 fw8 tl"
+                    class="button-reset pointer w-100 flex items-center justify-between g4 bg-surface-base hover-bg-surface-1 text-1 bn p4 fw8 tl"
                     aria-expanded="false"
                     data-accordion-target="button"
                     data-action="accordion#toggle"
@@ -1628,7 +1628,7 @@
                     <span data-accordion-target="icon">+</span>
                   </button>
                   <div
-                    class="pa3 pt0 text-2"
+                    class="p4 pt0 text-2"
                     data-accordion-target="panel"
                     hidden=""
                   >
@@ -1639,7 +1639,7 @@
                 <div>
                   <button
                     type="button"
-                    class="button-reset pointer w-100 flex items-center justify-between g3 bg-surface-base hover-bg-surface-1 text-1 bn pa3 fw8 tl"
+                    class="button-reset pointer w-100 flex items-center justify-between g4 bg-surface-base hover-bg-surface-1 text-1 bn p4 fw8 tl"
                     aria-expanded="false"
                     data-accordion-target="button"
                     data-action="accordion#toggle"
@@ -1648,7 +1648,7 @@
                     <span data-accordion-target="icon">+</span>
                   </button>
                   <div
-                    class="pa3 pt0 text-2"
+                    class="p4 pt0 text-2"
                     data-accordion-target="panel"
                     hidden=""
                   >
@@ -1658,54 +1658,54 @@
               </div>
             </article>
             <article
-              class="bg-surface-base ba b--border-1 br0 overflow-hidden csp-full"
+              class="bg-surface-base ba b--border-1 br0 overflow-hidden col-full"
             >
-              <div class="pa3 bg-surface-1 bb b--border-1">
+              <div class="p4 bg-surface-1 bb b--border-1">
                 <h3 class="f4 fw8 mt0 mb0">Responsive table</h3>
               </div>
               <div class="overflow-auto">
-                <table class="collapse w-100 f6">
+                <table class="collapse w-100 f2">
                   <thead>
                     <tr class="tl text-2 bg-surface-1">
-                      <th class="fw8 pa3 bb b--border-1">Project</th>
-                      <th class="fw8 pa3 bb b--border-1">Status</th>
-                      <th class="fw8 pa3 bb b--border-1">Owner</th>
-                      <th class="fw8 pa3 bb b--border-1 tr">Budget</th>
+                      <th class="fw8 p4 bb b--border-1">Project</th>
+                      <th class="fw8 p4 bb b--border-1">Status</th>
+                      <th class="fw8 p4 bb b--border-1">Owner</th>
+                      <th class="fw8 p4 bb b--border-1 tr">Budget</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td class="pa3 bb b--border-1">Catalog rebuild</td>
-                      <td class="pa3 bb b--border-1">
+                      <td class="p4 bb b--border-1">Catalog rebuild</td>
+                      <td class="p4 bb b--border-1">
                         <span
-                          class="dib br0 bg-washed-green dark-green ba b--dark-green f7 fw8 ph2 pv1 ttu tracked"
+                          class="dib br0 bg-success-subtle green-4 ba b--success f1 fw8 px3 py2 ttu tracked"
                           >Live</span
                         >
                       </td>
-                      <td class="pa3 bb b--border-1">Mira Patel</td>
-                      <td class="pa3 bb b--border-1 tr tnum">$24,000</td>
+                      <td class="p4 bb b--border-1">Mira Patel</td>
+                      <td class="p4 bb b--border-1 tr tnum">$24,000</td>
                     </tr>
                     <tr>
-                      <td class="pa3 bb b--border-1">Checkout flow</td>
-                      <td class="pa3 bb b--border-1">
+                      <td class="p4 bb b--border-1">Checkout flow</td>
+                      <td class="p4 bb b--border-1">
                         <span
-                          class="dib br0 bg-washed-yellow text-1 ba b--gold f7 fw8 ph2 pv1 ttu tracked"
+                          class="dib br0 bg-warning-subtle text-1 ba b--warning f1 fw8 px3 py2 ttu tracked"
                           >Queued</span
                         >
                       </td>
-                      <td class="pa3 bb b--border-1">Jonas Klein</td>
-                      <td class="pa3 bb b--border-1 tr tnum">$18,500</td>
+                      <td class="p4 bb b--border-1">Jonas Klein</td>
+                      <td class="p4 bb b--border-1 tr tnum">$18,500</td>
                     </tr>
                     <tr>
-                      <td class="pa3">Notifications</td>
-                      <td class="pa3">
+                      <td class="p4">Notifications</td>
+                      <td class="p4">
                         <span
-                          class="dib br0 bg-washed-red dark-red ba b--dark-red f7 fw8 ph2 pv1 ttu tracked"
+                          class="dib br0 bg-danger-subtle red-4 ba b--danger f1 fw8 px3 py2 ttu tracked"
                           >Blocked</span
                         >
                       </td>
-                      <td class="pa3">Aya Brooks</td>
-                      <td class="pa3 tr tnum">$9,200</td>
+                      <td class="p4">Aya Brooks</td>
+                      <td class="p4 tr tnum">$9,200</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1713,24 +1713,24 @@
             </article>
           </div>
         </section>
-        <section id="status" class="mb5" data-scrollspy-target="section">
-          <div class="mb3">
-            <p class="f7 fw8 ttu tracked text-2 mt0 mb1">Loading states</p>
-            <h2 class="f3 fw8 lh-title mt0 mb1">
+        <section id="status" class="mb6" data-scrollspy-target="section">
+          <div class="mb4">
+            <p class="f1 fw8 ttu tracked text-2 mt0 mb2">Loading states</p>
+            <h2 class="f5 fw8 lh-title mt0 mb2">
               Placeholders and utility states
             </h2>
           </div>
-          <div class="grid gtc1 gtc2-l g3">
-            <article class="pa3 bg-surface-base ba b--border-1 br0">
-              <h3 class="f4 fw8 mt0 mb3">Placeholder card</h3>
-              <div class="aspect-ratio--16x9 bg-surface-2 br0 mb3"></div>
-              <span class="db h1 bg-surface-3 br0 w-60 mb2"></span>
-              <span class="db h1 bg-surface-3 br0 w-80 mb2"></span>
+          <div class="grid cols-1 cols-2-l g4">
+            <article class="p4 bg-surface-base ba b--border-1 br0">
+              <h3 class="f4 fw8 mt0 mb4">Placeholder card</h3>
+              <div class="aspect-ratio-16x9 bg-surface-2 br0 mb4"></div>
+              <span class="db h1 bg-surface-3 br0 w-60 mb3"></span>
+              <span class="db h1 bg-surface-3 br0 w-80 mb3"></span>
               <span class="db h1 bg-surface-3 br0 w-40"></span>
             </article>
-            <article class="pa3 bg-surface-base ba b--border-1 br0">
-              <h3 class="f4 fw8 mt0 mb3">Bootstrap-like component checklist</h3>
-              <div class="grid gtc1 gtc2-m g2 f6">
+            <article class="p4 bg-surface-base ba b--border-1 br0">
+              <h3 class="f4 fw8 mt0 mb4">Bootstrap-like component checklist</h3>
+              <div class="grid cols-1 cols-2-m g3 f2">
                 <span>Accordion</span> <span>Alerts</span> <span>Badges</span>
                 <span>Breadcrumbs</span> <span>Buttons</span>
                 <span>Button groups</span> <span>Cards</span>
@@ -2210,8 +2210,8 @@
               indicator.setAttribute("aria-current", String(active));
               swapClasses(
                 indicator,
-                active ? "bg-white-40" : "bg-white",
-                active ? "bg-white" : "bg-white-40",
+                active ? "bg-tint-4" : "bg-white",
+                active ? "bg-white" : "bg-tint-4",
               );
             });
           }

@@ -1,0 +1,23 @@
+@responsive {
+  .br-primary { border-radius: var(--border-radius, var(--border-radius-2)); }
+  .br0 { border-radius: var(--border-radius-0); }
+  .br1 { border-radius: var(--border-radius-1); }
+  .br2 { border-radius: var(--border-radius-2); }
+  .br3 { border-radius: var(--border-radius-3); }
+  .br4 { border-radius: var(--border-radius-4); }
+  .br5 { border-radius: var(--border-radius-5); }
+  .br6 { border-radius: var(--border-radius-6); }
+  .br7 { border-radius: var(--border-radius-7); }
+  .br8 { border-radius: var(--border-radius-8); }
+  .br9 { border-radius: var(--border-radius-9); }
+  .br10 { border-radius: var(--border-radius-10); }
+  .br11, .br-pill { border-radius: var(--border-radius-pill); }
+  .br-100 { border-radius: var(--border-radius-100); }
+  .br--bottom { border-top-left-radius: 0; border-top-right-radius: 0; }
+  .br--top { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .br--right { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  .br--left { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .br-inherit { border-radius: inherit; }
+  .br-initial { border-radius: initial; }
+  .br-unset { border-radius: unset; }
+}

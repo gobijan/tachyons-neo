@@ -1,0 +1,15 @@
+@responsive {
+  .o12 { opacity: var(--opacity-12); }
+  .o11 { opacity: var(--opacity-11); }
+  .o10 { opacity: var(--opacity-10); }
+  .o9 { opacity: var(--opacity-9); }
+  .o8 { opacity: var(--opacity-8); }
+  .o7 { opacity: var(--opacity-7); }
+  .o6 { opacity: var(--opacity-6); }
+  .o5 { opacity: var(--opacity-5); }
+  .o4 { opacity: var(--opacity-4); }
+  .o3 { opacity: var(--opacity-3); }
+  .o2 { opacity: var(--opacity-2); }
+  .o1 { opacity: var(--opacity-1); }
+  .o0 { opacity: var(--opacity-0); }
+}

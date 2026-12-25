@@ -1,0 +1,7 @@
+.root { container-type: inline-size; }
+
+@responsive {
+  .container-inline { container-type: inline-size; }
+  .container-size { container-type: size; }
+  .container-normal { container-type: normal; }
+}

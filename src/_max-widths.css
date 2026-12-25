@@ -1,0 +1,13 @@
+@responsive {
+  .mw-100 { max-width: 100%; }
+  .mw1 { max-width: var(--max-width-1); }
+  .mw2 { max-width: var(--max-width-2); }
+  .mw3 { max-width: var(--max-width-3); }
+  .mw4 { max-width: var(--max-width-4); }
+  .mw5 { max-width: var(--max-width-5); }
+  .mw6 { max-width: var(--max-width-6); }
+  .mw7 { max-width: var(--max-width-7); }
+  .mw8 { max-width: var(--max-width-8); }
+  .mw9 { max-width: var(--max-width-9); }
+  .mw-none { max-width: none; }
+}

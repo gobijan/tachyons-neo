@@ -1,0 +1,6 @@
+@responsive {
+  .lh-headline { line-height: var(--line-height-headline); }
+  .lh-solid { line-height: var(--line-height-solid); }
+  .lh-title { line-height: var(--line-height-heading); }
+  .lh-copy { line-height: var(--line-height-body); }
+}

@@ -1,12 +1,12 @@
 ---
 title: Tokens
 section: Tokens
-summary: "Every design value is available as a CSS custom property, so custom CSS can share the same system as the utilities."
+summary: "Every spacing, size, type, radius, opacity, motion, and OKLCH color value lives in @layer tokens so custom CSS shares the exact same scale."
 ---
 
-## Token Groups
+## Scale Tokens
 
-The token table mirrors the `:root` block in `tachyons.css`.
+These custom properties live in `src/_variables.css` inside `@layer tokens`. For all 26 OKLCH color scales (`--gray-0` through `--steel-11`, plus `--tint-*` and `--shade-*`), see [Color]({{ '/docs/color/' | relative_url }}).
 
 {% for group in site.data.token_groups %}
 ### {{ group.name }}
@@ -22,27 +22,29 @@ The token table mirrors the `:root` block in `tachyons.css`.
 
 ```css
 .card {
-  border-radius: var(--radius-2);
-  box-shadow: var(--shadow-2);
-  color: var(--near-black);
-  padding: var(--spacing-3);
+  border-radius: var(--border-radius-3);
+  color: var(--gray-1);
+  padding: var(--spacing-4);
 }
 ```
 
-Tokens live in `@layer tachyons`, but custom properties resolve everywhere. Redefine a token in your own unlayered CSS when a project needs a different value.
+Tokens live in `@layer tokens`, and custom properties resolve everywhere. Redefine any token in your own unlayered `:root` (or on a subtree) to override it:
 
 ```css
 :root {
-  --dark-blue: oklch(0.46 0.18 255);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --blue-5: oklch(0.5 0.24 258);
 }
 ```
+
+Optional hook aliases (`--border-width`, `--border-radius`, `--border-color`, `--size`, `--shadow-1`..`--shadow-8`) resolve locally where utilities apply, so scoped overrides work cleanly without redeclaring dependent utilities.
 
 ## Cascade Layers
 
 The layer order is fixed:
 
 ```css
-@layer reset, tachyons, app, debug;
+@layer reset, tokens, utilities, app, debug;
 ```
 
-Reset rules lose to utilities, utilities lose to optional `app.css`, app helpers lose to debug helpers, and unlayered project CSS wins over layered CSS.
+Reset rules lose to utilities, utilities lose to optional `app.css`, app helpers lose to debug helpers, and unlayered project CSS wins over every layer.

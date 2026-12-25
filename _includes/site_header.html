@@ -1,5 +1,5 @@
-<nav class="site-nav flex items-center justify-between g3" aria-label="Primary">
-  <div class="flex items-center g2">
+<nav class="site-nav flex items-center justify-between g4" aria-label="Primary">
+  <div class="flex items-center g3">
     {% if page.layout == 'doc' %}
       <button class="button-reset mode-btn docs-menu-btn focus-ring" type="button" id="menu-open" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -16,9 +16,9 @@
     {% if page.url contains '/docs/' %}{% assign is_docs = true %}{% endif %}
     {% if page.url contains '/demos/' %}{% assign is_demos = true %}{% endif %}
     {% if site.cdn_ref == 'main' %}
-      <a href="{{ '/docs/#migrating-to-v4' | relative_url }}" class="link site-nav-meta f7 tnum focus-ring">v4 dev</a>
+      <a href="{{ '/docs/#migrating-to-v5' | relative_url }}" class="link site-nav-meta f1 tnum focus-ring">v5 dev</a>
     {% else %}
-      <span class="site-nav-meta f7 tnum">v{{ site.version }}</span>
+      <span class="site-nav-meta f1 tnum">v{{ site.version }}</span>
     {% endif %}
     <a href="{{ '/' | relative_url }}" class="link site-nav-link site-nav-hide-sm focus-ring{% if is_home %} is-active{% endif %}"{% if is_home %} aria-current="page"{% endif %}>Home</a>
     <a href="{{ '/docs/' | relative_url }}" class="link site-nav-link focus-ring{% if is_docs %} is-active{% endif %}"{% if is_docs %} aria-current="page"{% endif %}>Docs</a>

@@ -1,0 +1,5 @@
+@responsive {
+  .outline { outline: var(--border-width, var(--border-width-1, 1px)) solid; }
+  .outline-transparent { outline: var(--border-width, var(--border-width-1, 1px)) solid transparent; }
+  .outline-0 { outline: 0; }
+}

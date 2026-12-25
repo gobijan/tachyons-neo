@@ -1,6 +1,6 @@
 /*! TACHYONS NEO app.css | Optional application tokens for tachyons-neo */
 
-@layer reset, tachyons, app, debug;
+@layer reset, tokens, utilities, app, debug;
 
 @layer app {
 
@@ -59,9 +59,9 @@
   --focus-offset: 2px;
   --focus-ring: 0 0 0 2px color-mix(in oklch, var(--focus) 28%, transparent);
   --backdrop: light-dark(rgb(0 0 0 / .45), rgb(0 0 0 / .65));
-  --anchor-gap: var(--spacing-2);
-  --radius-control: var(--radius-3);
-  --radius-button: var(--radius-pill);
+  --anchor-gap: var(--spacing-3);
+  --radius-control: var(--border-radius-3);
+  --radius-button: var(--border-radius-pill);
 }
 
 @supports (color: contrast-color(white)) {
@@ -358,7 +358,7 @@
 .fade-y {
   opacity: 0;
   visibility: hidden;
-  transform: translateY(calc(var(--spacing-2) * -1));
+  transform: translateY(calc(var(--spacing-3) * -1));
   transition:
     opacity var(--duration-fast) ease-out,
     transform var(--duration-fast) ease-out,
@@ -378,7 +378,7 @@
   .fade-y:popover-open,
   .fade-y[open] {
     opacity: 0;
-    transform: translateY(calc(var(--spacing-2) * -1));
+    transform: translateY(calc(var(--spacing-3) * -1));
   }
 }
 
@@ -430,7 +430,7 @@ body {
   border-radius: var(--radius-control);
   background-color: light-dark(var(--surface-base), var(--surface-1));
   color: var(--text-1);
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-2);
   line-height: 1.45;
   transition:
     border-color var(--duration-fast) ease,
@@ -462,7 +462,7 @@ select[size] {
 select[multiple] option,
 select[size] option {
   padding: .3rem .5rem;
-  border-radius: min(var(--radius-control), var(--radius-2));
+  border-radius: min(var(--radius-control), var(--border-radius-1));
 }
 
 input::placeholder,
@@ -512,7 +512,7 @@ select:disabled {
 input[type="file"] {
   max-width: 100%;
   color: var(--text-2);
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-2);
   cursor: pointer;
 }
 
@@ -588,7 +588,7 @@ input[type="color"]::-moz-color-swatch {
   border-radius: var(--radius-button);
   background-color: var(--surface-1);
   color: var(--text-1);
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-2);
   font-weight: 500;
   line-height: 1.25;
   cursor: pointer;
@@ -651,7 +651,7 @@ input[type="radio"] {
   height: 1.0625rem;
   margin: 0;
   border: 1px solid var(--border-3);
-  border-radius: min(var(--radius-control), var(--radius-2));
+  border-radius: min(var(--radius-control), var(--border-radius-1));
   background-color: light-dark(var(--surface-base), var(--surface-1));
   cursor: pointer;
   vertical-align: middle;
@@ -661,7 +661,7 @@ input[type="radio"] {
 }
 
 input[type="radio"] {
-  border-radius: var(--radius-100);
+  border-radius: var(--border-radius-100);
 }
 
 input[type="checkbox"]:not([switch])::before,
@@ -682,7 +682,7 @@ input[type="checkbox"]:not([switch])::before {
 input[type="radio"]::before {
   width: .4375rem;
   height: .4375rem;
-  border-radius: var(--radius-100);
+  border-radius: var(--border-radius-100);
   background-color: var(--on-accent);
 }
 
@@ -705,7 +705,7 @@ input[type="checkbox"][switch] {
   height: 1.375rem;
   padding: 2px;
   border-color: var(--border-2);
-  border-radius: var(--radius-pill);
+  border-radius: var(--border-radius-pill);
   background-color: var(--surface-3);
 }
 
@@ -713,7 +713,7 @@ input[type="checkbox"][switch]::before {
   content: "";
   width: calc(1.375rem - 6px);
   height: calc(1.375rem - 6px);
-  border-radius: var(--radius-100);
+  border-radius: var(--border-radius-100);
   background-color: light-dark(#fff, var(--text-1));
   box-shadow: 0 1px 2px rgba(0, 0, 0, .22);
   transform: translateX(0);
@@ -754,7 +754,7 @@ input[type="range"] {
 
 input[type="range"]::-webkit-slider-runnable-track {
   height: 4px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--border-radius-pill);
   background: var(--border-2);
 }
 
@@ -764,7 +764,7 @@ input[type="range"]::-webkit-slider-thumb {
   height: 1rem;
   margin-top: -6px;
   border: 1px solid var(--border-2);
-  border-radius: var(--radius-100);
+  border-radius: var(--border-radius-100);
   background: light-dark(#fff, var(--text-1));
   box-shadow: 0 1px 3px rgba(0, 0, 0, .22);
   transition: transform var(--duration-fast) ease, border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
@@ -778,7 +778,7 @@ input[type="range"]:hover:not(:disabled)::-webkit-slider-thumb {
 
 input[type="range"]::-moz-range-track {
   height: 4px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--border-radius-pill);
   background: var(--border-2);
 }
 
@@ -786,7 +786,7 @@ input[type="range"]::-moz-range-thumb {
   width: 1rem;
   height: 1rem;
   border: 1px solid var(--border-2);
-  border-radius: var(--radius-100);
+  border-radius: var(--border-radius-100);
   background: light-dark(#fff, var(--text-1));
   box-shadow: 0 1px 3px rgba(0, 0, 0, .22);
   transition: transform var(--duration-fast) ease, border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;

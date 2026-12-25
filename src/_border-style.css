@@ -1,0 +1,6 @@
+@responsive {
+  .b--solid { border-style: solid; }
+  .b--dotted { border-style: dotted; }
+  .b--dashed { border-style: dashed; }
+  .b--none { border-style: none; }
+}

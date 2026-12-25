@@ -1,87 +1,76 @@
 ---
 title: Color
 section: Modules
-summary: "Color utilities map directly to named tokens for foregrounds, backgrounds, borders, and hover states."
+summary: "26 native OKLCH/P3 color families with WCAG 4.5:1 contrast steps, 12 curated utility families in core, and alpha tints/shades."
 ---
 
-## Foreground, Background, Border
+## OKLCH Architecture
 
-Each named color exposes foreground, background, border, hover foreground, and hover background forms. Core Tachyons Neo does not include hover border-color utilities; those live in `app.css` for semantic app tokens.
+Tachyons Neo v5 generates **26 native OKLCH color families** (12 steps each, from `0` dark to `11` light) from `src/palette.json`. Every family passes WCAG 4.5:1 contrast in both sRGB and Display P3 gamut mapping:
+
+- **Steps `0`–`5`:** pair with `white` text (`>= 4.5:1`).
+- **Steps `6`–`11`:** pair with `black` text (`>= 4.5:1`).
+
+All 26 families are emitted as `:root` tokens (`--blue-5`, `--taupe-8`, `--steel-4`, etc.) inside `@layer tokens`, so custom CSS and `app.css` theme seeds can reference any family. To keep the core stylesheet lean, **12 curated families** plus `tint-0..11` and `shade-0..11` ship as utility classes (`color`, `bg-*`, `hover-*`, `hover-bg-*`, where `hover-*` also matches `:focus-visible`).
+
+For product UI with automatic light/dark theming, prefer the semantic utilities in [App CSS]({{ '/docs/app-css/' | relative_url }}).
 
 ```html
-<p class="dark-blue">Foreground</p>
-<p class="bg-light-blue near-black">Background</p>
-<p class="ba b--dark-blue">Border</p>
+<p class="blue-5">Foreground</p>
+<p class="bg-blue-10 black">Light tinted surface</p>
+<p class="ba b--color" style="--border-color: var(--steel-6)">Border via token hook</p>
 ```
 
 | Form | Example |
 | --- | --- |
-| foreground | `blue`, `near-black`, `white-70` |
-| background | `bg-blue`, `bg-near-black`, `bg-white-10` |
-| border | `b--blue`, `b--near-black`, `b--white-10` |
-| hover foreground | `hover-blue`, `hover-white` |
-| hover background | `hover-bg-blue`, `hover-bg-white-10` |
+| foreground | `blue-5`, `gray-1`, `shade-7`, `black`, `white` |
+| background | `bg-blue-10`, `bg-stone-11`, `bg-tint-2`, `bg-transparent` |
+| hover + focus-visible | `hover-blue-4`, `hover-bg-gray-10`, `hover-white` |
+| borders | `b--color` (uses `--border-color`), `b--light`, `b--dark`, `b--shade-1`..`3`, `b--tint-1`..`3`, `b--transparent`, `b--current` |
 
-Color inheritance and reset helpers are also available: `color-inherit`, `bg-transparent`, `bg-inherit`, `b--transparent`, `b--inherit`, `b--initial`, and `b--unset`.
+## Curated Utility Families (12)
 
-## Palette
+These 12 families ship with `.name-0..11`, `.bg-name-0..11`, `.hover-name-0..11`, and `.hover-bg-name-0..11`.
 
-{% for group in site.data.colors %}
-### {{ group.name }}
+{% for family in site.data.palette.families %}{% if family.utility %}
+### {{ family.name }}
 
-<div class="grid gtc2 gtc3-m g3">
-{% for color in group.colors %}
-  <div class="ba b--border-1 bg-surface-1 br3 overflow-hidden">
-    <div class="swatch flex items-end pa2 {{ color.text }} bg-{{ color.name }}">
-      <code class="swatch-label">{{ color.name }}</code>
+<div class="grid cols-2 cols-4-s cols-6-m g2 mb4">
+{% for color in family.steps %}
+  <div class="ba b--border-1 bg-surface-1 br1 overflow-hidden">
+    <div class="swatch flex items-end p2 {{ color.text }} bg-{{ color.name }}">
+      <code class="swatch-label">{{ color.step }}</code>
     </div>
-    <div class="pa2 f7 lh-copy">
-      <div><code>{{ color.name }}</code></div>
-      <div><code>bg-{{ color.name }}</code></div>
-      <div><code>b--{{ color.name }}</code></div>
-      <div><code>hover-{{ color.name }}</code></div>
-      <div><code>hover-bg-{{ color.name }}</code></div>
-      <div class="text-3 mt1"><code>{{ color.value }}</code></div>
+    <div class="p2 f1 lh-copy">
+      <div class="truncate"><code>{{ color.name }}</code></div>
     </div>
   </div>
 {% endfor %}
 </div>
+{% endif %}{% endfor %}
+
+## Extended Token Families (14)
+
+These 14 additional OKLCH families are included as `:root` tokens (`--name-0` through `--name-11`) for custom CSS and `app.css` seeds. Add any family name to `utilityFamilies` in `src/palette.json` and run `npm run build` to include its utility classes in a custom bundle.
+
+{% for family in site.data.palette.families %}{% unless family.utility %}
+### {{ family.name }}
+
+<div class="grid cols-4 cols-6-s cols-12-m g2 mb4">
+{% for color in family.steps %}
+  <div class="ba b--border-1 br1 overflow-hidden">
+    <div class="p2 {{ color.text }} f1 code tc" style="background: var({{ color.token }})">{{ color.step }}</div>
+  </div>
 {% endfor %}
-
-## Alpha Steps
-
-Neo adds low-alpha black and white steps for hairline UI. They are available as foreground, background, border, hover foreground, and hover background utilities.
-
-| Black | White |
-| --- | --- |
-| `black-90` through `black-05` | `white-90` through `white-05` |
-| `black-025` | `white-025` |
-| `black-0125` | `white-0125` |
-
-```html
-<div class="bt b--black-025 bg-white-05">
-  Quiet divider
 </div>
-```
+{% endunless %}{% endfor %}
 
-## Stripes
+## Alpha Tints & Shades
 
-Use striped helpers on repeated children.
-
-| Class | Odd-row background |
-| --- | --- |
-| `striped--light-silver` | `light-silver` |
-| `striped--moon-gray` | `moon-gray` |
-| `striped--light-gray` | `light-gray` |
-| `striped--near-white` | `near-white` |
-| `stripe-light` | `white-10` |
-| `stripe-dark` | `black-10` |
+Twelve white-alpha tints (`tint-0`..`tint-11`) and twelve black-alpha shades (`shade-0`..`shade-11`) cover subtle dividers, overlays, and hairline borders:
 
 ```html
-<table class="collapse w-100">
-  <tbody>
-    <tr class="striped--near-white"><td>One</td></tr>
-    <tr class="striped--near-white"><td>Two</td></tr>
-  </tbody>
-</table>
+<div class="bt b--shade-1 bg-tint-1 p4">
+  Quiet overlay
+</div>
 ```
