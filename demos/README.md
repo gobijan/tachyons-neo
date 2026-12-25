@@ -1,11 +1,11 @@
 # Demos
 
-Canonical component patterns built with `tachyons.css` and `app.css`. Reference for Rails/ERB work and for AI assistants grepping the repo for working examples.
+Canonical component patterns built with single-file `tachyons.css`. Reference for Rails/ERB work and for AI assistants grepping the repo for working examples.
 
 ## Conventions
 
 - One pattern per file. Filename is a component noun (`dropdown.html`, `modal.html`, …).
-- Each file is self-contained with relative stylesheet paths (`../tachyons.css` and `../app.css`) and automatic light/dark theme support.
+- Each file is self-contained with a single stylesheet (`../tachyons.css`) and automatic light/dark theme support.
 - Top-of-file comment names the platform primitives used, so searches for a given feature land on the canonical example.
 - Prefer zero JS. When JS is unavoidable, inline it — no shared scripts.
 - Use Tachyons Neo tokens (`var(--duration-fast)`, `var(--spacing-4)`, etc.) over hardcoded values where a token exists.
@@ -25,4 +25,4 @@ Canonical component patterns built with `tachyons.css` and `app.css`. Reference 
 | [current-state.html](current-state.html) | Current state | `.current-*` navigation, segmented control, and keyboard-operable tabs driven by ARIA attributes |
 | [table.html](table.html) | Table | Sticky header, tabular numerals, row actions, keyboard-scrollable container |
 | [card.html](card.html) | Card | Editorial media card, clipped radius, subtle hover scale, hairline metadata |
-| [shell.html](shell.html) | Minimal shell | Three-column responsive workspace shell using container queries and `app.css` surfaces |
+| [shell.html](shell.html) | Minimal shell | Three-column responsive workspace shell using container queries and semantic surfaces |

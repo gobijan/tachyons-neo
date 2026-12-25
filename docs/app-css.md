@@ -1,19 +1,18 @@
 ---
-title: App CSS
-section: App Layer
-summary: "app.css is the optional semantic layer for product interfaces: theme tokens, surfaces, text ramps, borders, states, and focus helpers."
+title: Themes & UI
+section: Semantic UI
+summary: "Built-in semantic theming and UI helpers inside tachyons.min.css: light/dark tokens, surfaces, text ramps, borders, states, native forms, and focus helpers."
 ---
 
-## Load Order
+## Built Into Core
 
-Load `app.css` after `tachyons.min.css` (or `tachyons.css`).
+Starting in v5, semantic themes, ARIA state helpers, popover/dialog motion, and minimalist native form defaults are built straight into `tachyons.min.css` (and `tachyons.css`) — no second stylesheet or load-order dance required.
 
 ```html
 <link rel="stylesheet" href="/tachyons.min.css">
-<link rel="stylesheet" href="/app.css">
 ```
 
-It places tokens in `@layer tokens` and utilities in `@layer app`, above core utilities and below debug helpers. Because `@layer app` outranks `@layer utilities`, pair semantic app surfaces (`bg-surface-1`) with app hover helpers (`hover-bg-surface-2`) rather than core palette hover helpers (`hover-bg-gray-10`).
+Theme tokens live in `@layer tokens`, minimalist form defaults live in `@layer reset`, and semantic utilities share `@layer utilities` with the OKLCH palette. Because semantic and palette classes live in the same layer, they compose freely in either direction (`bg-surface-1 hover-bg-gray-10` and `bg-blue-10 hover-bg-surface-2` both work).
 
 ## Themes
 
@@ -87,7 +86,7 @@ The set is deliberately small. Write project CSS for other state styles. The [cu
 <div id="menu" popover class="anchor-bottom-start fade-y p3 bg-surface-base ba b--border-1 br3 shadow-4">…</div>
 ```
 
-These classes sit in `@layer app`, so margin utilities do not move the popover. Use `--anchor-gap`:
+These classes sit after base spacing utilities in `@layer utilities`, so margin utilities like `m0` or `mt4` do not move the popover. Use `--anchor-gap`:
 
 ```html
 <div id="menu" popover class="anchor-bottom-end fade-y" style="--anchor-gap: var(--spacing-2)">…</div>
@@ -186,7 +185,7 @@ Check text and focus contrast on the actual surface. `text-2` and `text-3` meet 
 
 ## Native Form Controls
 
-`app.css` styles native form controls directly inside `@layer reset`: text inputs, `textarea`, `select` (with a crisp custom chevron), `checkbox`, `checkbox[switch]`, `radio`, `range`, `file`, `color`, `[aria-invalid="true"]`, `[readonly]`, `:disabled`, and buttons (`button:not(.button-reset)`, with monochrome primary styling on `type="submit"`).
+Tachyons Neo styles native form controls directly inside `@layer reset`: text inputs, `textarea`, `select` (with a crisp custom chevron), `checkbox`, `checkbox[switch]`, `radio`, `range`, `file`, `color`, `[aria-invalid="true"]`, `[readonly]`, `:disabled`, and buttons (`button:not(.button-reset)`, with monochrome primary styling on `type="submit"`).
 
 Because these defaults live in `@layer reset`, plain semantic HTML looks polished immediately — and any utility (`w-100`, `bg-accent on-accent`, `br-pill`, `p4`, `bn`) or `.button-reset` overrides them cleanly without specificity hacks. When overriding horizontal padding on a `<select>`, keep right room for the chevron (e.g. `px4 pr6`).
 

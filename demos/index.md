@@ -2,13 +2,13 @@
 layout: doc
 title: Demos
 section: Patterns
-summary: "Self-contained HTML patterns built with Tachyons Neo and app.css. Every demo works across light and dark themes with minimal or zero JavaScript."
+summary: "Self-contained HTML patterns built with single-file Tachyons Neo. Every demo works across light and dark themes with minimal or zero JavaScript."
 permalink: /demos/
 ---
 
 ## Live Controls Preview
 
-Every control below uses bare HTML with `app.css` defaults—customize any property with utility classes when needed.
+Every control below uses bare HTML with Tachyons Neo's built-in reset defaults—customize any property with utility classes when needed.
 
 <div class="ba b--border-1 bg-surface-1 br3 p4 p5-s flex flex-column g4 mb5">
   <div class="grid cols-1 cols-2-s g4">
@@ -61,7 +61,7 @@ Open any pattern below to inspect its self-contained source.
 
 ## Conventions
 
-- One pattern per file, plain HTML with relative stylesheet paths (`../tachyons.css` and `../app.css`).
-- Automatic light and dark theme support via `app.css` semantic tokens.
+- One pattern per file, plain HTML loading a single stylesheet (`../tachyons.css`).
+- Automatic light and dark theme support via built-in semantic tokens.
 - Prefer zero JavaScript; when interaction requires JS (such as `showModal()`), keep it inline.
 - Use Tachyons Neo tokens (`var(--spacing-4)`, `var(--duration-fast)`) over hardcoded values.

@@ -20,8 +20,8 @@
   sample: '<h1 class="f7 f9-l lh-headline fw9">Tachyons <span class="stroke">Neo</span></h1>'
 - number: "06"
   title: "Cascade layers & local shadow tokens"
-  summary: "Ships as @layer reset, tokens, utilities, app, debug — unlayered CSS always wins, and shadow/border hooks resolve locally."
-  sample: '@layer reset, tokens, utilities, app, debug;'
+  summary: "Ships as @layer reset, tokens, utilities, debug — unlayered CSS always wins, and shadow/border hooks resolve locally."
+  sample: '@layer reset, tokens, utilities, debug;'
 - number: "07"
   title: "Dynamic viewport & media utilities"
   summary: "dvh-25..100, min-dvh-100, min-w-0/min-h-0 shrink safety, aspect-ratio-*, and object-cover/object-contain."
@@ -31,6 +31,6 @@
   summary: ".button-reset and .input-reset in @layer reset, clip-path .clip, .select-none, .pe-none/.pe-auto, .not-allowed, and reduced-motion tokens."
   sample: '<button class="button-reset bg-accent on-accent px4 py3 br3">Save</button>'
 - number: "09"
-  title: "Optional semantic app.css layer"
+  title: "Built-in semantic themes & native forms"
   summary: "Automatic light/dark theming, surface/text/border ramps, subtle state surfaces, current-* ARIA states, anchored popovers, and minimalist native form controls."
   sample: '<main class="bg-surface-base text-1">...</main>'

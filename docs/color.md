@@ -11,9 +11,9 @@ Tachyons Neo v5 generates **26 native OKLCH color families** (12 steps each, fro
 - **Steps `0`–`5`:** pair with `white` text (`>= 4.5:1`).
 - **Steps `6`–`11`:** pair with `black` text (`>= 4.5:1`).
 
-All 26 families are emitted as `:root` tokens (`--blue-5`, `--taupe-8`, `--steel-4`, etc.) inside `@layer tokens`, so custom CSS and `app.css` theme seeds can reference any family. To keep the core stylesheet lean, **12 curated families** plus `tint-0..11` and `shade-0..11` ship as utility classes (`color`, `bg-*`, `hover-*`, `hover-bg-*`, where `hover-*` also matches `:focus-visible`).
+All 26 families are emitted as `:root` tokens (`--blue-5`, `--taupe-8`, `--steel-4`, etc.) inside `@layer tokens`, so custom CSS and semantic theme seeds can reference any family. To keep the core stylesheet lean, **12 curated families** plus `tint-0..11` and `shade-0..11` ship as utility classes (`color`, `bg-*`, `hover-*`, `hover-bg-*`, where `hover-*` also matches `:focus-visible`).
 
-For product UI with automatic light/dark theming, prefer the semantic utilities in [App CSS]({{ '/docs/app-css/' | relative_url }}).
+For product UI with automatic light/dark theming, prefer the semantic utilities in [Themes & UI]({{ '/docs/app-css/' | relative_url }}).
 
 ```html
 <p class="blue-5">Foreground</p>
@@ -51,7 +51,7 @@ These 12 families ship with `.name-0..11`, `.bg-name-0..11`, `.hover-name-0..11`
 
 ## Extended Token Families (14)
 
-These 14 additional OKLCH families are included as `:root` tokens (`--name-0` through `--name-11`) for custom CSS and `app.css` seeds. Add any family name to `utilityFamilies` in `src/palette.json` and run `npm run build` to include its utility classes in a custom bundle.
+These 14 additional OKLCH families are included as `:root` tokens (`--name-0` through `--name-11`) for custom CSS and semantic theme seeds. Add any family name to `utilityFamilies` in `src/palette.json` and run `npm run build` to include its utility classes in a custom bundle.
 
 {% for family in site.data.palette.families %}{% unless family.utility %}
 ### {{ family.name }}

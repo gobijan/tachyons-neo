@@ -1,23 +1,23 @@
 # Tachyons Neo v5
 
-> Composable CSS toolkit with zero-build consumption, open-ended `rem` container queries (`-s`, `-m`, `-l`, `-xl`), 26 native OKLCH color families (WCAG 4.5:1 verified), a 12-column CSS Grid layer, explicit cascade layers, and an optional semantic `app.css` layer for light/dark product UI.
+> Single-file composable CSS toolkit with zero-build consumption, open-ended `rem` container queries (`-s`, `-m`, `-l`, `-xl`), 26 native OKLCH color families (WCAG 4.5:1 verified), a 12-column CSS Grid layer, explicit cascade layers, and built-in light/dark semantic UI and native form defaults.
 
 - Docs: https://tachyonsneo.com/
 - Source: https://github.com/gobijan/tachyons-neo
-- Core stylesheet: `tachyons.min.css` (28.6 KB gzip / 12.1 KB brotli) or `tachyons.css` (zero build step for consumers)
-- Optional semantic app layer: `app.css` (4.9 KB gzip; load after `tachyons.min.css`)
+- Stylesheet (everything in one file): `tachyons.min.css` (31.9 KB gzip / 15.3 KB brotli) or `tachyons.css` (zero build step for consumers)
 
 ## Mental Model & Cascade Layers
 
-Tachyons Neo v5 ships as five explicit cascade layers (low to high priority):
+Tachyons Neo v5 ships as four explicit cascade layers (low to high priority):
 
 ```css
-@layer reset, tokens, utilities, app, debug;
+@layer reset, tokens, utilities, debug;
 ```
 
-- Unlayered project CSS always wins over any utility or app helper without `!important`.
+- Unlayered project CSS always wins over any utility or reset rule without `!important`.
 - Put project-level element resets inside `@layer reset { ... }` so utilities can still override them.
-- All design tokens (13 scale groups + 26 native OKLCH color families + tints/shades) live on `:root` inside `@layer tokens`; redefining any token in unlayered `:root` overrides it everywhere.
+- All design tokens (13 scale groups + 26 native OKLCH color families + tints/shades + light/dark semantic theme tokens) live on `:root` inside `@layer tokens`; redefining any token in unlayered `:root` overrides it everywhere.
+- Semantic UI utilities and OKLCH palette utilities share `@layer utilities`, so they compose freely (`bg-surface-1 hover-bg-gray-10` and `bg-blue-10 hover-bg-surface-2` both work).
 - Never invent Tailwind classes (`p-4`, `gap-3`, `text-sm`, `rounded-lg`, `md:flex`). Use only the classes below, and write normal project CSS using `var(--...)` tokens for complex selectors, states, or custom layouts.
 
 ## Responsive Container Queries
@@ -34,7 +34,7 @@ Responsive utilities use open-ended `rem` `@container` queries, not viewport med
 
 **Responsive-enabled families:** container-type (`container-inline|size|normal`), spacing (`p*`, `px*`, `py*`, `pt/pr/pb/pl*`, `m*`, `mx*`, `my*`, `mt/mr/mb/ml*`, `na*`, `nx*`, `ny*`, `nt/nr/nb/nl*`, `g*`, `gc*`, `gr*`, `center`, `*-auto`), display (`dn`, `di`, `db`, `dib`, `flex`, `inline-flex`, `grid`, `inline-grid`, `grid-lanes`, `inline-grid-lanes`), flex & alignment (incl. `justify-self-*`), grid (`cols-1`–`cols-12`, `cols-min-*`, `subgrid`, `cols-none`, `col-1`–`col-12`, `col-full`, `col-auto`, `start-1`–`12`, `end-1`–`13`, `row-1`–`6`, `row-auto`, `flow-*`), width/height/dvh/vh (`w0`–`w8`, `w-*`, `mw1`–`mw9`, `h0`–`h8`, `h-*`, `min-w-0`, `min-h-0`, `dvh-*`, `min-dvh-100`, `vh-*`), position & offsets (`static`..`sticky`, `top-*`..`left-*`, `inset-0`), overflow, aspect-ratio, object-fit, background position/size, outlines (`outline*`), borders/widths/styles/radii, shadows (`shadow`, `shadow-1`–`shadow-8`, `shadow-border-1`–`3`), opacity (`o0`–`o12`), rotate, typography (`f1`–`f12`, `lh-*`, `measure*`, `tl`/`tr`/`tc`/`tj`, `fw*`, `normal`, `b`, `i`, `fs-normal`, `ttu`..`ttn`, `tracked*`, `strike`/`underline`/`no-underline`, `tnum`, `truncate`, `indent`, `small-caps`, `ws-normal`, `nowrap`, `pre`, `word-*`, `v-*`, `sideways-lr`, `horizontal-tb`), visibility (`clip`).
 
-**Base-only (NO `-s`/`-m`/`-l`/`-xl` variants):** all color & hover utilities, `shadow-hover`, `z-*`, font families (`sans-serif`, `serif`, `code`), `stroke`, `list`, `list-inside`, `link`, `collapse`, `border-box`, `nested-*`, interaction helpers, debug helpers, and all `app.css` utilities.
+**Base-only (NO `-s`/`-m`/`-l`/`-xl` variants):** all color & hover utilities, `shadow-hover`, `z-*`, font families (`sans-serif`, `serif`, `code`), `stroke`, `list`, `list-inside`, `link`, `collapse`, `border-box`, `nested-*`, interaction helpers, debug helpers, and all semantic theme/UI utilities.
 
 ## Core Utilities (`tachyons.min.css` / `tachyons.css`)
 
@@ -75,9 +75,9 @@ Responsive utilities use open-ended `rem` `@container` queries, not viewport med
 - Resets & interaction: `button-reset` & `input-reset` (in `@layer reset`), `pointer`, `not-allowed`, `select-none`, `pe-none`, `pe-auto`, `resize-none`, `dim`, `active-dim`, `glow`, `grow-small`, `grow`, `grow-large`, `trans-all`, `trans-bg`, `trans-color`, `hide-child` + `child`, `blur`, `invert`
 - Native OKLCH Palette: All **26 native OKLCH color families** (`0` dark → `11` light; `0–5` pair with `white` >= 4.5:1, `6–11` with `black` >= 4.5:1) are available as `:root` tokens (`--gray-0..11`, `--slate-gray-*`, `--stone-*`, `--taupe-*`, `--mauve-*`, `--mist-*`, `--olive-*`, `--steel-*`, `--blue-*`, `--indigo-*`, `--violet-*`, `--purple-*`, `--magenta-*`, `--pink-*`, `--rose-*`, `--red-*`, `--red-orange-*`, `--orange-*`, `--gold-*`, `--yellow-*`, `--lime-*`, `--green-*`, `--emerald-*`, `--teal-*`, `--cyan-*`, `--sky-*`), plus `--tint-0..11`, `--shade-0..11`, `--black`, `--white`, `--transparent`. Twelve curated families (`gray`, `slate-gray`, `stone`, `red`, `orange`, `yellow`, `green`, `emerald`, `cyan`, `blue`, `violet`, `pink`) plus `tint-*`, `shade-*`, `black`, `white`, `transparent` ship with `name`, `bg-*`, `hover-*`, and `hover-bg-*` utilities (`hover-*` also matches `:focus-visible`).
 
-## Semantic App Layer (`app.css`)
+## Semantic Themes & UI (Built In)
 
-Prefer `app.css` utilities over static palette colors for product UI so light, dark, and scoped `data-theme="light"|"dark"` subtrees work automatically.
+Prefer semantic utilities over static palette colors for product UI so light, dark, and scoped `data-theme="light"|"dark"` subtrees work automatically — no second stylesheet required.
 
 - **Seeds (override on `:root`):** `--accent`, `--surface-base`, `--ink`, `--danger`, `--success`, `--warning`, `--info` (or split `*-light` / `*-dark` seeds).
 - **Accent & State** (7 utilities each: `name`, `bg-name`, `b--name`, `on-name`, `hover-name`, `hover-bg-name`, `hover-b--name`): `accent`, `danger`, `success`, `warning`, `info`.
@@ -91,7 +91,7 @@ Prefer `app.css` utilities over static palette colors for product UI so light, d
 
 ## Design Tokens (`@layer tokens`)
 
-Reuse in custom CSS: `--spacing-0`..`--spacing-9`, `--size-0`..`--size-8`, `--max-width-1`..`--max-width-9`, `--font-size-1`..`--font-size-12`, `--measure-narrow`, `--measure`, `--measure-wide`, `--line-height-headline|solid|heading|body`, `--letter-spacing-tight|tracked|mega`, `--font-sans`, `--font-serif`, `--font-mono`, `--border-radius-0`..`--border-radius-10`, `--border-radius-pill`, `--border-radius-100`, `--border-width-0`..`--border-width-5`, `--shadow-color`, `--shadow-opacity`, `--opacity-0`..`--opacity-12`, `--duration-fast|medium|slow`, `--ease-out`, `--ease-in-out`, all 26 OKLCH color families, and all `app.css` tokens.
+Reuse in custom CSS: `--spacing-0`..`--spacing-9`, `--size-0`..`--size-8`, `--max-width-1`..`--max-width-9`, `--font-size-1`..`--font-size-12`, `--measure-narrow`, `--measure`, `--measure-wide`, `--line-height-headline|solid|heading|body`, `--letter-spacing-tight|tracked|mega`, `--font-sans`, `--font-serif`, `--font-mono`, `--border-radius-0`..`--border-radius-10`, `--border-radius-pill`, `--border-radius-100`, `--border-width-0`..`--border-width-5`, `--shadow-color`, `--shadow-opacity`, `--opacity-0`..`--opacity-12`, `--duration-fast|medium|slow`, `--ease-out`, `--ease-in-out`, all 26 OKLCH color families, and all semantic theme tokens.
 
 ## Tailwind → Tachyons Neo v5 Quick Map
 
@@ -110,12 +110,12 @@ Reuse in custom CSS: `--spacing-0`..`--spacing-9`, `--size-0`..`--size-8`, `--ma
 | `inset-0` / `sr-only` | `inset-0` / `clip` |
 | `cursor-pointer` / `cursor-not-allowed` | `pointer` / `not-allowed` |
 | `pointer-events-none` / `select-none` | `pe-none` / `select-none` |
-| `bg-red-50 text-red-700` | `bg-danger-subtle danger` (with `app.css`) |
+| `bg-red-50 text-red-700` | `bg-danger-subtle danger` |
 
 ## Canonical Snippets
 
 ```html
-<!-- Primary & secondary buttons (with app.css) -->
+<!-- Primary & secondary buttons -->
 <button class="button-reset bg-accent on-accent focus-ring active-dim pointer br3 px4 py3 f2 fw6">Save</button>
 <button class="button-reset bg-surface-1 hover-bg-surface-2 text-1 ba b--border-1 focus-ring pointer br3 px4 py3 f2">Cancel</button>
 
@@ -134,4 +134,4 @@ Reuse in custom CSS: `--spacing-0`..`--spacing-9`, `--size-0`..`--size-8`, `--ma
 
 ## Removed in v5 (Do Not Use)
 
-Do not emit v4 names: `pa*`, `ph*`, `pv*`, `ma*`, `mh*`, `mv*`, `-ns`, `gtc1`–`gtc4`, `csp1`–`csp3`, `csp-full`, `f-headline`, `f-subheadline`, `aspect-ratio--*`, `absolute--fill`, `bg-animate`, `o-100`..`o-0`, `near-black`, `near-white`, `dark-blue`, `black-10`, `white-10`. Use the v5 equivalents above.
+Do not emit v4 names or a separate `app.css` `<link>` (`app.css` is merged into `tachyons.min.css` / `tachyons.css` in v5): `pa*`, `ph*`, `pv*`, `ma*`, `mh*`, `mv*`, `-ns`, `gtc1`–`gtc4`, `csp1`–`csp3`, `csp-full`, `f-headline`, `f-subheadline`, `aspect-ratio--*`, `absolute--fill`, `bg-animate`, `o-100`..`o-0`, `near-black`, `near-white`, `dark-blue`, `black-10`, `white-10`. Use the v5 equivalents above.

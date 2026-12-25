@@ -1,0 +1,242 @@
+/* Semantic UI utilities: accent, text, surfaces, borders, states, current ARIA states,
+   focus rings, anchored popover placement, and popover/dialog entrance motion. */
+
+.accent { color: var(--accent); }
+.bg-accent { background-color: var(--accent); }
+.b--accent { border-color: var(--accent); }
+.on-accent { color: var(--on-accent); }
+.hover-accent:is(:hover, :focus-visible) { color: var(--accent); }
+.hover-bg-accent:is(:hover, :focus-visible) { background-color: var(--accent); }
+.hover-b--accent:is(:hover, :focus-visible) { border-color: var(--accent); }
+
+.text-1 { color: var(--text-1); }
+.bg-text-1 { background-color: var(--text-1); }
+.b--text-1 { border-color: var(--text-1); }
+.hover-text-1:is(:hover, :focus-visible) { color: var(--text-1); }
+.hover-bg-text-1:is(:hover, :focus-visible) { background-color: var(--text-1); }
+.hover-b--text-1:is(:hover, :focus-visible) { border-color: var(--text-1); }
+
+.text-2 { color: var(--text-2); }
+.bg-text-2 { background-color: var(--text-2); }
+.b--text-2 { border-color: var(--text-2); }
+.hover-text-2:is(:hover, :focus-visible) { color: var(--text-2); }
+.hover-bg-text-2:is(:hover, :focus-visible) { background-color: var(--text-2); }
+.hover-b--text-2:is(:hover, :focus-visible) { border-color: var(--text-2); }
+
+.text-3 { color: var(--text-3); }
+.bg-text-3 { background-color: var(--text-3); }
+.b--text-3 { border-color: var(--text-3); }
+.hover-text-3:is(:hover, :focus-visible) { color: var(--text-3); }
+.hover-bg-text-3:is(:hover, :focus-visible) { background-color: var(--text-3); }
+.hover-b--text-3:is(:hover, :focus-visible) { border-color: var(--text-3); }
+
+.text-inverted { color: var(--text-inverted); }
+.bg-text-inverted { background-color: var(--text-inverted); }
+.b--text-inverted { border-color: var(--text-inverted); }
+.hover-text-inverted:is(:hover, :focus-visible) { color: var(--text-inverted); }
+.hover-bg-text-inverted:is(:hover, :focus-visible) { background-color: var(--text-inverted); }
+.hover-b--text-inverted:is(:hover, :focus-visible) { border-color: var(--text-inverted); }
+
+.surface-base { color: var(--surface-base); }
+.bg-surface-base { background-color: var(--surface-base); }
+.b--surface-base { border-color: var(--surface-base); }
+.hover-surface-base:is(:hover, :focus-visible) { color: var(--surface-base); }
+.hover-bg-surface-base:is(:hover, :focus-visible) { background-color: var(--surface-base); }
+.hover-b--surface-base:is(:hover, :focus-visible) { border-color: var(--surface-base); }
+
+.surface-1 { color: var(--surface-1); }
+.bg-surface-1 { background-color: var(--surface-1); }
+.b--surface-1 { border-color: var(--surface-1); }
+.hover-surface-1:is(:hover, :focus-visible) { color: var(--surface-1); }
+.hover-bg-surface-1:is(:hover, :focus-visible) { background-color: var(--surface-1); }
+.hover-b--surface-1:is(:hover, :focus-visible) { border-color: var(--surface-1); }
+
+.surface-2 { color: var(--surface-2); }
+.bg-surface-2 { background-color: var(--surface-2); }
+.b--surface-2 { border-color: var(--surface-2); }
+.hover-surface-2:is(:hover, :focus-visible) { color: var(--surface-2); }
+.hover-bg-surface-2:is(:hover, :focus-visible) { background-color: var(--surface-2); }
+.hover-b--surface-2:is(:hover, :focus-visible) { border-color: var(--surface-2); }
+
+.surface-3 { color: var(--surface-3); }
+.bg-surface-3 { background-color: var(--surface-3); }
+.b--surface-3 { border-color: var(--surface-3); }
+.hover-surface-3:is(:hover, :focus-visible) { color: var(--surface-3); }
+.hover-bg-surface-3:is(:hover, :focus-visible) { background-color: var(--surface-3); }
+.hover-b--surface-3:is(:hover, :focus-visible) { border-color: var(--surface-3); }
+
+.surface-4 { color: var(--surface-4); }
+.bg-surface-4 { background-color: var(--surface-4); }
+.b--surface-4 { border-color: var(--surface-4); }
+.hover-surface-4:is(:hover, :focus-visible) { color: var(--surface-4); }
+.hover-bg-surface-4:is(:hover, :focus-visible) { background-color: var(--surface-4); }
+.hover-b--surface-4:is(:hover, :focus-visible) { border-color: var(--surface-4); }
+
+.border-1 { color: var(--border-1); }
+.bg-border-1 { background-color: var(--border-1); }
+.b--border-1 { border-color: var(--border-1); }
+.hover-border-1:is(:hover, :focus-visible) { color: var(--border-1); }
+.hover-bg-border-1:is(:hover, :focus-visible) { background-color: var(--border-1); }
+.hover-b--border-1:is(:hover, :focus-visible) { border-color: var(--border-1); }
+
+.border-2 { color: var(--border-2); }
+.bg-border-2 { background-color: var(--border-2); }
+.b--border-2 { border-color: var(--border-2); }
+.hover-border-2:is(:hover, :focus-visible) { color: var(--border-2); }
+.hover-bg-border-2:is(:hover, :focus-visible) { background-color: var(--border-2); }
+.hover-b--border-2:is(:hover, :focus-visible) { border-color: var(--border-2); }
+
+.border-3 { color: var(--border-3); }
+.bg-border-3 { background-color: var(--border-3); }
+.b--border-3 { border-color: var(--border-3); }
+.hover-border-3:is(:hover, :focus-visible) { color: var(--border-3); }
+.hover-bg-border-3:is(:hover, :focus-visible) { background-color: var(--border-3); }
+.hover-b--border-3:is(:hover, :focus-visible) { border-color: var(--border-3); }
+
+.danger { color: var(--danger); }
+.bg-danger { background-color: var(--danger); }
+.b--danger { border-color: var(--danger); }
+.on-danger { color: var(--on-danger); }
+.hover-danger:is(:hover, :focus-visible) { color: var(--danger); }
+.hover-bg-danger:is(:hover, :focus-visible) { background-color: var(--danger); }
+.hover-b--danger:is(:hover, :focus-visible) { border-color: var(--danger); }
+
+.success { color: var(--success); }
+.bg-success { background-color: var(--success); }
+.b--success { border-color: var(--success); }
+.on-success { color: var(--on-success); }
+.hover-success:is(:hover, :focus-visible) { color: var(--success); }
+.hover-bg-success:is(:hover, :focus-visible) { background-color: var(--success); }
+.hover-b--success:is(:hover, :focus-visible) { border-color: var(--success); }
+
+.warning { color: var(--warning); }
+.bg-warning { background-color: var(--warning); }
+.b--warning { border-color: var(--warning); }
+.on-warning { color: var(--on-warning); }
+.hover-warning:is(:hover, :focus-visible) { color: var(--warning); }
+.hover-bg-warning:is(:hover, :focus-visible) { background-color: var(--warning); }
+.hover-b--warning:is(:hover, :focus-visible) { border-color: var(--warning); }
+
+.info { color: var(--info); }
+.bg-info { background-color: var(--info); }
+.b--info { border-color: var(--info); }
+.on-info { color: var(--on-info); }
+.hover-info:is(:hover, :focus-visible) { color: var(--info); }
+.hover-bg-info:is(:hover, :focus-visible) { background-color: var(--info); }
+.hover-b--info:is(:hover, :focus-visible) { border-color: var(--info); }
+
+.accent-subtle { color: var(--accent-subtle); }
+.bg-accent-subtle { background-color: var(--accent-subtle); }
+.b--accent-subtle { border-color: var(--accent-subtle); }
+.hover-accent-subtle:is(:hover, :focus-visible) { color: var(--accent-subtle); }
+.hover-bg-accent-subtle:is(:hover, :focus-visible) { background-color: var(--accent-subtle); }
+.hover-b--accent-subtle:is(:hover, :focus-visible) { border-color: var(--accent-subtle); }
+
+.danger-subtle { color: var(--danger-subtle); }
+.bg-danger-subtle { background-color: var(--danger-subtle); }
+.b--danger-subtle { border-color: var(--danger-subtle); }
+.hover-danger-subtle:is(:hover, :focus-visible) { color: var(--danger-subtle); }
+.hover-bg-danger-subtle:is(:hover, :focus-visible) { background-color: var(--danger-subtle); }
+.hover-b--danger-subtle:is(:hover, :focus-visible) { border-color: var(--danger-subtle); }
+
+.success-subtle { color: var(--success-subtle); }
+.bg-success-subtle { background-color: var(--success-subtle); }
+.b--success-subtle { border-color: var(--success-subtle); }
+.hover-success-subtle:is(:hover, :focus-visible) { color: var(--success-subtle); }
+.hover-bg-success-subtle:is(:hover, :focus-visible) { background-color: var(--success-subtle); }
+.hover-b--success-subtle:is(:hover, :focus-visible) { border-color: var(--success-subtle); }
+
+.warning-subtle { color: var(--warning-subtle); }
+.bg-warning-subtle { background-color: var(--warning-subtle); }
+.b--warning-subtle { border-color: var(--warning-subtle); }
+.hover-warning-subtle:is(:hover, :focus-visible) { color: var(--warning-subtle); }
+.hover-bg-warning-subtle:is(:hover, :focus-visible) { background-color: var(--warning-subtle); }
+.hover-b--warning-subtle:is(:hover, :focus-visible) { border-color: var(--warning-subtle); }
+
+.info-subtle { color: var(--info-subtle); }
+.bg-info-subtle { background-color: var(--info-subtle); }
+.b--info-subtle { border-color: var(--info-subtle); }
+.hover-info-subtle:is(:hover, :focus-visible) { color: var(--info-subtle); }
+.hover-bg-info-subtle:is(:hover, :focus-visible) { background-color: var(--info-subtle); }
+.hover-b--info-subtle:is(:hover, :focus-visible) { border-color: var(--info-subtle); }
+
+/* Current state: applies while aria-current, aria-selected, or aria-pressed is active. */
+.current-accent:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { color: var(--accent); }
+.current-text-1:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { color: var(--text-1); }
+.current-bg-surface-base:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { background-color: var(--surface-base); }
+.current-bg-surface-2:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { background-color: var(--surface-2); }
+.current-bg-accent-subtle:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { background-color: var(--accent-subtle); }
+.current-b--border-2:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { border-color: var(--border-2); }
+.current-b--accent:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { border-color: var(--accent); }
+.current-fw5:is([aria-current]:not([aria-current="false"], [aria-current=""]), [aria-selected="true"], [aria-pressed="true"]) { font-weight: 500; }
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+.focus-ring-box:focus-visible {
+  outline: 2px solid transparent;
+  border-color: var(--focus);
+  box-shadow: var(--focus-ring);
+}
+
+.hover-border:is(:hover, :focus-visible) {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* Popover placement: anchor defaults to the invoking button; override with --anchor and --anchor-gap. */
+.anchor-bottom-start,
+.anchor-bottom-end {
+  position: fixed;
+  position-anchor: var(--anchor, auto);
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  inset: auto;
+  margin: 0;
+  margin-block-start: var(--anchor-gap);
+}
+
+.anchor-bottom-start { position-area: block-end span-inline-end; }
+.anchor-bottom-end { position-area: block-end span-inline-start; }
+
+.fade-y {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(var(--spacing-3) * -1));
+  transition:
+    opacity var(--duration-fast) ease-out,
+    transform var(--duration-fast) ease-out,
+    visibility var(--duration-fast) allow-discrete,
+    display var(--duration-fast) allow-discrete,
+    overlay var(--duration-fast) allow-discrete;
+}
+
+.fade-y:popover-open,
+.fade-y[open] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@starting-style {
+  .fade-y:popover-open,
+  .fade-y[open] {
+    opacity: 0;
+    transform: translateY(calc(var(--spacing-3) * -1));
+  }
+}
+
+dialog.fade-y::backdrop {
+  background-color: var(--backdrop);
+  opacity: 0;
+  transition:
+    opacity var(--duration-fast) ease-out,
+    display var(--duration-fast) allow-discrete,
+    overlay var(--duration-fast) allow-discrete;
+}
+
+dialog.fade-y[open]::backdrop { opacity: 1; }
+
+@starting-style {
+  dialog.fade-y[open]::backdrop { opacity: 0; }
+}

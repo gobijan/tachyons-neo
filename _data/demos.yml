@@ -33,4 +33,4 @@
   features: "Editorial media card, clipped radius, subtle hover scale, and hairline metadata"
 - title: Minimal Shell
   url: /demos/shell.html
-  features: "Three-column responsive workspace shell using container queries and app.css surfaces"
+  features: "Three-column responsive workspace shell using container queries and semantic surfaces"

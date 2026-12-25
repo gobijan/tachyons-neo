@@ -44,7 +44,7 @@ Optional hook aliases (`--border-width`, `--border-radius`, `--border-color`, `-
 The layer order is fixed:
 
 ```css
-@layer reset, tokens, utilities, app, debug;
+@layer reset, tokens, utilities, debug;
 ```
 
-Reset rules lose to utilities, utilities lose to optional `app.css`, app helpers lose to debug helpers, and unlayered project CSS wins over every layer.
+Reset rules (including native form defaults) lose to utilities, utilities lose to debug helpers, and unlayered project CSS wins over every layer.

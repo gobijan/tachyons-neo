@@ -1,6 +1,6 @@
 <!--
   Flash / toast — dismissible status messages
-  Platform: CSS @keyframes slide-in, inline onclick for dismiss, app.css subtle state surfaces
+  Platform: CSS @keyframes slide-in, inline onclick for dismiss, built-in subtle state surfaces
   Rails pattern:
     <% flash.each do |type, msg| %>
       <div data-flash role="status" class="..."> ... </div>
@@ -14,7 +14,6 @@
   <title>Flash — tachyons-neo demo</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../tachyons.css">
-  <link rel="stylesheet" href="../app.css">
   <style>
     [data-flash] {
       animation: flash-in var(--duration-medium) ease-out;

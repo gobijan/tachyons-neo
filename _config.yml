@@ -1,5 +1,5 @@
 title: Tachyons Neo
-description: A small, composable CSS toolkit with container queries, OKLCH design tokens, CSS Grid, cascade layers, and an optional semantic app layer.
+description: A small, composable CSS toolkit with container queries, OKLCH design tokens, CSS Grid, cascade layers, and built-in light/dark semantic UI.
 url: "https://tachyonsneo.com"
 baseurl: ""
 repository: gobijan/tachyons-neo
@@ -29,7 +29,7 @@ defaults:
         path: /og.png
         width: 1200
         height: 630
-        alt: "Tachyons Neo — Composable CSS with container queries, OKLCH design tokens, CSS Grid, cascade layers, and app.css."
+        alt: "Tachyons Neo — Single-file composable CSS with container queries, OKLCH design tokens, CSS Grid, cascade layers, and semantic light/dark themes."
   - scope:
       path: "docs"
       type: "pages"

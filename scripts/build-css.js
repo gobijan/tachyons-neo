@@ -11,9 +11,9 @@ const { loadPaletteConfig, createPalette, colorCss, skinCss, paletteData } = req
 const root = path.resolve(__dirname, '..')
 const entryFile = path.join(root, 'src/tachyons.css')
 const generatedColors = new Set(['_colors.css', '_skins.css', '_skins-pseudo.css'])
-// Native container queries, cascade layers, OKLCH, and relative color syntax are required.
-// Newer features (grid-lanes, interpolate-size) progressively enhance.
-const targets = { chrome: 120 << 16, firefox: 128 << 16, safari: (17 << 16) | (2 << 8) }
+// Native container queries, cascade layers, OKLCH, relative color syntax, and light-dark() are required.
+// Newer features (grid-lanes, interpolate-size, contrast-color) progressively enhance.
+const targets = { chrome: 123 << 16, firefox: 128 << 16, safari: (17 << 16) | (5 << 8) }
 
 function readBanner () {
   const config = fs.readFileSync(path.join(root, '_config.yml'), 'utf8')

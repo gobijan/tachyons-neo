@@ -1,0 +1,86 @@
+/* Semantic light/dark theme tokens and scoped [data-theme] derivation. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Theme seeds (override on :root or a [data-theme] subtree) */
+  --accent-light: oklch(0.54 0.21 258);
+  --accent-dark: oklch(0.66 0.19 258);
+  --surface-base-light: #fff;
+  --surface-base-dark: oklch(0.14 0 none);
+  --ink-light: oklch(0.16 0 none);
+  --ink-dark: oklch(0.96 0 none);
+  --danger-light: oklch(0.55 0.21 25);
+  --danger-dark: oklch(0.68 0.18 23);
+  --success-light: oklch(0.50 0.15 152);
+  --success-dark: oklch(0.72 0.15 154);
+  --warning-light: oklch(0.53 0.145 62);
+  --warning-dark: oklch(0.79 0.15 80);
+  --info-light: oklch(0.54 0.19 256);
+  --info-dark: oklch(0.68 0.17 252);
+
+  /* Theme-aware public seeds */
+  --accent: light-dark(var(--accent-light), var(--accent-dark));
+  --surface-base: light-dark(var(--surface-base-light), var(--surface-base-dark));
+  --ink: light-dark(var(--ink-light), var(--ink-dark));
+  --danger: light-dark(var(--danger-light), var(--danger-dark));
+  --success: light-dark(var(--success-light), var(--success-dark));
+  --warning: light-dark(var(--warning-light), var(--warning-dark));
+  --info: light-dark(var(--info-light), var(--info-dark));
+
+  --focus-offset: 2px;
+  --anchor-gap: var(--spacing-3);
+  --radius-control: var(--border-radius-3);
+  --radius-button: var(--border-radius-pill);
+}
+
+/* Derived tokens re-evaluate on [data-theme] subtrees so scoped seed overrides propagate. */
+:root,
+[data-theme] {
+  --text-1: color-mix(in srgb, var(--ink) 92%, transparent);
+  --text-2: color-mix(in srgb, var(--ink) 70%, transparent);
+  --text-3: color-mix(in srgb, var(--ink) 58%, transparent);
+  --text-inverted: light-dark(var(--white), var(--black));
+  --surface-1: color-mix(in oklch, var(--surface-base), var(--ink) 2.5%);
+  --surface-2: color-mix(in oklch, var(--surface-base), var(--ink) 5%);
+  --surface-3: color-mix(in oklch, var(--surface-base), var(--ink) 8%);
+  --surface-4: color-mix(in oklch, var(--surface-base), var(--ink) 12%);
+  --accent-subtle: color-mix(in oklch, var(--surface-base), var(--accent) 10%);
+  --danger-subtle: color-mix(in oklch, var(--surface-base), var(--danger) 10%);
+  --success-subtle: color-mix(in oklch, var(--surface-base), var(--success) 10%);
+  --warning-subtle: color-mix(in oklch, var(--surface-base), var(--warning) 12%);
+  --info-subtle: color-mix(in oklch, var(--surface-base), var(--info) 10%);
+  --border-1: color-mix(in srgb, var(--ink) 8%, transparent);
+  --border-2: color-mix(in srgb, var(--ink) 14%, transparent);
+  --border-3: color-mix(in srgb, var(--ink) 24%, transparent);
+  /* Readable defaults for browsers without contrast-color(). */
+  --on-accent: light-dark(var(--white), var(--black));
+  --on-danger: light-dark(var(--white), var(--black));
+  --on-success: light-dark(var(--white), var(--black));
+  --on-warning: light-dark(var(--white), var(--black));
+  --on-info: light-dark(var(--white), var(--black));
+  --focus: var(--accent);
+  --focus-ring: 0 0 0 2px color-mix(in oklch, var(--focus) 28%, transparent);
+  --backdrop: light-dark(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.65));
+  accent-color: var(--accent);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@supports (color: contrast-color(white)) {
+  :root,
+  [data-theme] {
+    --text-inverted: contrast-color(var(--ink));
+    --on-accent: contrast-color(var(--accent));
+    --on-danger: contrast-color(var(--danger));
+    --on-success: contrast-color(var(--success));
+    --on-warning: contrast-color(var(--warning));
+    --on-info: contrast-color(var(--info));
+  }
+}

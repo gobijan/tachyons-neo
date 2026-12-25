@@ -2,7 +2,7 @@
   Inputs — complete native form-control showcase
   Covers: native switch, checkbox, radio, range/output, text/email/password/search/url/tel/number/date/time,
   datalist, selects, textarea, color, file, read-only, disabled, reset, and submit.
-  Every control uses app.css reset-layer defaults with zero component classes; utilities override cleanly where needed.
+  Every control uses @layer reset defaults with zero component classes; utilities override cleanly where needed.
 -->
 <!DOCTYPE html>
 <html lang="en">
@@ -12,7 +12,6 @@
   <title>Inputs — tachyons-neo demo</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../tachyons.css">
-  <link rel="stylesheet" href="../app.css">
   <style>
     .field-plain:focus-visible {
       box-shadow: none;
@@ -25,7 +24,7 @@
     <header class="flex flex-column g2 pb4 bb b--border-1">
       <a href="./" class="link f1 text-3 hover-text-1 mb3">&larr; Demos</a>
       <h1 class="f5 fw6 lh-title m0">Inputs</h1>
-      <p class="f2 text-2 m0">Default HTML form elements styled cleanly in <code>app.css</code> <code>@layer reset</code>—no class soup required.</p>
+      <p class="f2 text-2 m0">Default HTML form elements styled cleanly in <code>@layer reset</code>—no class soup required.</p>
     </header>
 
     <form action="#" class="grid cols-1 cols-4-m g4 g5-m">

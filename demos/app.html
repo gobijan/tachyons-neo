@@ -1,5 +1,5 @@
 <!--
-  App Shell — refined workspace interface using app.css semantic tokens
+  App Shell — refined workspace interface using built-in semantic tokens
   Covers: bg-surface-*, text-*, b--border-*, subtle state surfaces, scoped data-theme="dark",
   native form controls, CSS Anchor Positioning + Popover API with .fade-y motion.
 -->
@@ -11,7 +11,6 @@
   <title>Application shell — tachyons-neo demo</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../tachyons.css">
-  <link rel="stylesheet" href="../app.css">
   <style>
     .shell-header {
       height: 3.25rem;
@@ -111,7 +110,7 @@
 
       <div class="dn db-l p4 bt b--border-1">
         <div class="flex items-center justify-between f1 text-3 code">
-          <span>app.css</span>
+          <span>tachyons.css</span>
           <span class="inline-flex items-center g2 text-2">
             <span class="shell-dot db br-100 bg-success" aria-hidden="true"></span>
             Synced
@@ -280,7 +279,7 @@
       const views = {
         overview: ["Overview", "Semantic surfaces, hairline borders, and scoped theming composed without custom component CSS."],
         orders: ["Orders", "Recent billing activity with subtle status pills, tabular figures, and row hover actions."],
-        campaigns: ["Campaigns", "Native form controls and scoped dark surfaces updating live via app.css variables."],
+        campaigns: ["Campaigns", "Native form controls and scoped dark surfaces updating live via semantic CSS variables."],
         settings: ["Settings", "Workspace defaults inherit light/dark mode automatically from prefers-color-scheme."]
       };
       const navBtns = document.querySelectorAll("[data-shell-nav]");

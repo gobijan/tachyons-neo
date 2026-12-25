@@ -1,7 +1,7 @@
 ---
 layout: home
 title: Tachyons Neo
-description: Functional CSS without a build step. One stylesheet with container queries, design tokens, cascade layers, and an optional semantic app layer.
+description: Functional CSS without a build step. One stylesheet with container queries, OKLCH design tokens, cascade layers, and built-in light/dark semantic UI.
 ---
 
 <main>
@@ -17,8 +17,7 @@ description: Functional CSS without a build step. One stylesheet with container 
     </div>
 
     <div class="home-install p4 tl flex flex-column flex-row-s items-start items-center-s justify-between g4">
-      <pre id="home-cdn-snippet" class="m0 home-install-code code flex-auto min-w-0 w-100"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@{{ site.cdn_ref }}/tachyons.min.css"&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@{{ site.cdn_ref }}/app.css"&gt;</code></pre>
+      <pre id="home-cdn-snippet" class="m0 home-install-code code flex-auto min-w-0 w-100"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@{{ site.cdn_ref }}/tachyons.min.css"&gt;</code></pre>
       <button type="button" id="home-copy" class="button-reset home-copy-btn pointer focus-ring select-none">Copy</button>
     </div>
   </header>
@@ -76,7 +75,7 @@ description: Functional CSS without a build step. One stylesheet with container 
                 </div>
               </div>
               <div class="dn db-m pt4 bt b--border-1 px3">
-                <div class="f1 code text-3">app.css · 4.9 KB</div>
+                <div class="f1 code text-3">one file · 31.9 KB</div>
               </div>
             </aside>
 
@@ -331,7 +330,7 @@ description: Functional CSS without a build step. One stylesheet with container 
       <dl class="home-spec m0 f2 lh-copy">
         <div class="home-spec-row">
           <dt class="fw6 text-1">Layers</dt>
-          <dd class="m0 text-2"><code class="code f1">@layer reset, tokens, utilities, app, debug</code></dd>
+          <dd class="m0 text-2"><code class="code f1">@layer reset, tokens, utilities, debug</code></dd>
         </div>
         <div class="home-spec-row">
           <dt class="fw6 text-1">Responsive</dt>
@@ -346,8 +345,8 @@ description: Functional CSS without a build step. One stylesheet with container 
           <dd class="m0 text-2"><a href="{{ '/docs/layout/' | relative_url }}" class="home-spec-link">Flex, 12-col CSS Grid &amp; subgrid</a> (<code class="code f1">cols-1</code>–<code class="code f1">cols-12</code>, <code class="code f1">g0</code>–<code class="code f1">g9</code>)</dd>
         </div>
         <div class="home-spec-row">
-          <dt class="fw6 text-1">App layer</dt>
-          <dd class="m0 text-2"><a href="{{ '/docs/app-css/' | relative_url }}" class="home-spec-link">Optional app.css</a> for surfaces, subtle states &amp; dark mode</dd>
+          <dt class="fw6 text-1">Themes &amp; UI</dt>
+          <dd class="m0 text-2"><a href="{{ '/docs/app-css/' | relative_url }}" class="home-spec-link">Built-in semantic UI</a> for light/dark surfaces, states &amp; forms</dd>
         </div>
         <div class="home-spec-row">
           <dt class="fw6 text-1">Patterns</dt>
@@ -359,7 +358,7 @@ description: Functional CSS without a build step. One stylesheet with container 
         </div>
         <div class="home-spec-row">
           <dt class="fw6 text-1">Payload</dt>
-          <dd class="m0 text-2 tnum">28.6 KB core (12.1 KB brotli) + 4.9 KB app · MIT</dd>
+          <dd class="m0 text-2 tnum">31.9 KB gzip (15.3 KB brotli) · one file · MIT</dd>
         </div>
       </dl>
     </div>

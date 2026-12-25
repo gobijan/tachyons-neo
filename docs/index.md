@@ -1,40 +1,32 @@
 ---
 title: Documentation
 section: Overview
-summary: "Learn the small surface area: drop in the CSS, compose utilities, use container-query suffixes, and add app.css when product UI needs semantic tokens."
+summary: "Learn the small surface area: drop in one CSS file, compose utilities, use container-query suffixes, and theme product UI with built-in semantic tokens."
 ---
 
 ## Install
 
-Use the core stylesheet by itself for utility-first prototypes and static pages. Consuming the CSS needs no build step.
+Drop in one stylesheet and go — consuming Tachyons Neo requires no build step. Utilities, 26 OKLCH color families, light/dark semantic tokens, ARIA state helpers, and minimalist native form defaults all ship in `tachyons.min.css` (or unminified `tachyons.css`).
 
 ```html
 <link rel="stylesheet" href="/tachyons.min.css">
 ```
 
-Load `app.css` after it when the interface needs semantic theme tokens, surfaces, text ramps, state colors, and focus helpers.
-
-```html
-<link rel="stylesheet" href="/tachyons.min.css">
-<link rel="stylesheet" href="/app.css">
-```
-
-These CDN links match this documentation. {% if site.cdn_ref == 'main' %}`@main` follows unreleased v5 development. {% endif %}For production, vendor both files together or pin both to the same published tag or full commit SHA.
+Or load from jsDelivr. {% if site.cdn_ref == 'main' %}`@main` follows unreleased v5 development. {% endif %}For production, vendor the file or pin it to a published tag or full commit SHA.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@{{ site.cdn_ref }}/tachyons.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gobijan/tachyons-neo@{{ site.cdn_ref }}/app.css">
 ```
 
 ## Mental Model
 
-Tachyons Neo stays true to functional CSS: classes do one thing, compose directly in markup, and avoid component assumptions. v5 unifies a modern CSS Grid & spacing system, native OKLCH/P3 color scales, open-ended `rem` container queries, cascade layers, and `app.css` into one clean toolkit.
+Tachyons Neo stays true to functional CSS: classes do one thing, compose directly in markup, and avoid component assumptions. v5 unifies a modern CSS Grid & spacing system, native OKLCH/P3 color scales, open-ended `rem` container queries, cascade layers, light/dark semantic theming, and minimalist native form defaults into one single stylesheet.
 
 ## Browser Support
 
-Core layout requires CSS cascade layers, inline-size container queries with range syntax, native `oklch()`, relative color syntax (`oklch(from ...)`), and dynamic viewport units (Chrome/Edge 120+, Firefox 128+, Safari 17.2+). The optional app layer also requires `light-dark()` and `color-mix()`.
+Tachyons Neo v5 targets modern evergreen browsers with CSS cascade layers, inline-size container queries with range syntax, native `oklch()`, relative color syntax (`oklch(from ...)`), `light-dark()`, `color-mix()`, and dynamic viewport units (Chrome/Edge 123+, Firefox 128+, Safari 17.5+).
 
-`grid-lanes` is experimental and falls back to regular grid. Automatic `contrast-color()` foregrounds have explicit defaults for older browsers; custom themes must provide matching foreground overrides when that function is unavailable. See [App CSS]({{ '/docs/app-css/' | relative_url }}).
+`grid-lanes` is experimental and falls back to regular grid. Automatic `contrast-color()` foregrounds have explicit defaults for older browsers; custom themes must provide matching foreground overrides when that function is unavailable. See [Themes & UI]({{ '/docs/app-css/' | relative_url }}).
 
 The popover demos additionally use the Popover API and CSS anchor positioning. Modal demos use native `dialog`.
 
@@ -56,14 +48,15 @@ When `prefers-reduced-motion: reduce` is active, Neo sets its duration tokens (`
 
 ## AI and Coding Agents
 
-Load [`/llms.txt`]({{ '/llms.txt' | relative_url }}) into your coding agent or project rules for a compact single-file reference of utilities, design tokens, `app.css` semantics, and Tailwind-to-Tachyons Neo translations.
+Load [`/llms.txt`]({{ '/llms.txt' | relative_url }}) into your coding agent or project rules for a compact single-file reference of utilities, design tokens, semantic light/dark themes, and Tailwind-to-Tachyons Neo translations.
 
 ## Migrating to v5
 
-v5 is a clean major harmonization combining modular `@responsive` generation, native OKLCH/P3 color scales, ascending scales, and a full 12-column CSS Grid system — while keeping `app.css` intact and consumers zero-build.
+v5 is a clean major harmonization combining modular `@responsive` generation, native OKLCH/P3 color scales, ascending scales, and a full 12-column CSS Grid system — while merging `app.css` into the single stylesheet and keeping consumers zero-build.
 
 | v4 | v5 | Notes |
 | --- | --- | --- |
+| Two files (`tachyons.css` + `app.css`) | One file (`tachyons.min.css` or `tachyons.css`) | Semantic themes, ARIA states, popover/dialog helpers, and native form defaults are now built in |
 | `-ns`, `-m`, `-l`, `-xl` | `-s`, `-m`, `-l`, `-xl` | Same thresholds: `@container (width >= 30 / 48 / 64 / 80rem)` |
 | `pa*`, `ph*`, `pv*`, `ma*`, `mh*`, `mv*` (`0`..`7`) | `p*`, `px*`, `py*`, `m*`, `mx*`, `my*` (`0`..`9`) | Steps shift up by 1 (`pa3` `1rem` → `p4`, `g3` → `g4`); new `0.125rem` (`1`) and `32rem` (`9`) steps |
 | `f7` (12px) … `f1` (48px), `f-headline` (96px) | `f1` (`0.75rem`) … `f12` (`16rem`) | Ascending scale (`f6` → `f2`, `f5` → `f3`, `f3` → `f5`, `f1` → `f7`, `f-headline` → `f9`) |
@@ -74,10 +67,10 @@ v5 is a clean major harmonization combining modular `@responsive` generation, na
 | `measure` (`30em`), `measure-wide` (`34em`), `measure-narrow` (`20em`) | `measure` (`66ch`), `measure-wide` (`80ch`), `measure-narrow` (`45ch`) | Character-based prose measure |
 | `o-100` … `o-0` | `o12` … `o0` | Responsive opacity scale (`o0` = `0`, `o12` = `1`) |
 | `aspect-ratio--16x9`, `absolute--fill`, `bg-animate` | `aspect-ratio-16x9`, `inset-0`, `trans-bg` | Cleaner modern names |
-| 2016 hex palette (`dark-blue`, `near-white`, `black-10`, `b--<color>`) | 26 native OKLCH/P3 families (`--gray-0`..`--steel-11`, `tint-*`, `shade-*`) | 12 curated utility families in core + all 26 in `:root` tokens; use `b--color` + `--border-color` (or `app.css` `b--border-*`) |
+| 2016 hex palette (`dark-blue`, `near-white`, `black-10`, `b--<color>`) | 26 native OKLCH/P3 families (`--gray-0`..`--steel-11`, `tint-*`, `shade-*`) | 12 curated utility families in core + all 26 in `:root` tokens; use `b--color` + `--border-color` (or semantic `b--border-*`) |
 | Tokens `--tracked*`, `--lh-*`, `--mw-*`, `--radius-*`, `--font-sans-serif`, `--font-code`, `--ease-shadow` | `--letter-spacing-*`, `--line-height-*`, `--max-width-*`, `--border-radius-*`, `--font-sans`, `--font-mono`, `--ease-in-out` | Consistent long-form token names |
-| Removed legacy helpers (`bg-inherit`, `color-inherit`, `hover-inherit`, `antialiased`, `striped--*`, `stripe-*`, `overflow-container`, `system-sans-serif`, `system-serif`) | Standard CSS or semantic `app.css` surfaces | Keeps the core vocabulary small and modern |
-| `@layer reset, tachyons, app, debug;` | `@layer reset, tokens, utilities, app, debug;` | Tokens get their own explicit layer |
+| Removed legacy helpers (`bg-inherit`, `color-inherit`, `hover-inherit`, `antialiased`, `striped--*`, `stripe-*`, `overflow-container`, `system-sans-serif`, `system-serif`) | Standard CSS or built-in semantic surfaces | Keeps the core vocabulary small and modern |
+| `@layer reset, tachyons, app, debug;` | `@layer reset, tokens, utilities, debug;` | Tokens get their own layer; semantic UI shares `@layer utilities` so palette and semantic hover classes compose freely |
 
 **Watch for colliding names:** Several v4 classes still exist in v5 with different values (`pt3`, `mb4`, `g3`, `f6`, `w4`, `br2`, `bw1`). Update them in a single pass rather than sequential search-and-replace.
 

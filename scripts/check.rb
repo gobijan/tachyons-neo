@@ -56,13 +56,11 @@ def normalize(value)
 end
 
 core = File.read("tachyons.css")
-app = File.read("app.css")
 vars_src = File.read("src/_variables.css")
 core_rules = rules(core)
 core_classes = classes(core)
-app_classes = classes(app)
-known = core_classes | app_classes | classes(File.read("site.css"))
-all_variables = variables(core + app)
+known = core_classes | classes(File.read("site.css"))
+all_variables = variables(core)
 
 scale_tokens = rules(vars_src).select { |s, _, _| s == ":root" }.flat_map { |_, d, _| d }.to_h
 groups = YAML.load_file("_data/token_groups.yml")
@@ -90,6 +88,7 @@ end
 readme = File.read("README.md")
 llms = File.read("llms.txt")
 check.call(File.file?("tachyons.min.css"), "Missing minified bundle tachyons.min.css")
+check.call(!File.file?("app.css"), "Standalone app.css should not exist in single-file v5")
 check.call(readme.include?("**#{palette_data.fetch('families').size} native OKLCH color families**"), "README OKLCH family count is stale")
 check.call(llms.include?("#{palette_data.fetch('families').size} native OKLCH color families"), "llms.txt OKLCH family count is stale")
 
@@ -99,10 +98,8 @@ gzip_kb = ->(path) {
   format("%.1f KB", io.string.bytesize / 1000.0)
 }
 core_kb = gzip_kb.call("tachyons.min.css")
-app_kb = gzip_kb.call("app.css")
-{ "README.md" => [core_kb, app_kb], "llms.txt" => [core_kb, app_kb], "index.html" => [core_kb, app_kb], "demos/card.html" => [core_kb] }.each do |path, sizes|
-  text = File.read(path)
-  sizes.each { |kb| check.call(text.include?(kb), "#{path}: payload figure missing or stale (expected #{kb})") }
+%w[README.md llms.txt index.html demos/card.html].each do |path|
+  check.call(File.read(path).include?(core_kb), "#{path}: payload figure missing or stale (expected #{core_kb})")
 end
 
 # Every existing responsive utility must agree with its base and other query steps.
@@ -137,16 +134,16 @@ variants.each do |suffix, utilities|
 end
 
 YAML.load_file("_data/app_utility_groups.yml").each do |group|
-  group.fetch("tokens").each { |token| check.call(all_variables.include?(token), "App docs reference missing token: #{token}") }
+  group.fetch("tokens").each { |token| check.call(all_variables.include?(token), "Semantic UI docs reference missing token: #{token}") }
   group.fetch("utilities").each do |pattern|
-    check.call(app_classes.any? { |name| File.fnmatch?(pattern, name) }, "App docs reference missing utility: #{pattern}")
+    check.call(core_classes.any? { |name| File.fnmatch?(pattern, name) }, "Semantic UI docs reference missing utility: #{pattern}")
   end
   next if ["Current state", "Popover placement", "Focus and motion"].include?(group.fetch("name"))
   group.fetch("tokens").reject { |token| token.start_with?("--on-") }.each do |token|
     name = token.delete_prefix("--")
     prefixes = ["", "bg-", "b--", "hover-", "hover-bg-", "hover-b--"]
     prefixes << "on-" if %w[Accent State].include?(group.fetch("name"))
-    prefixes.each { |prefix| check.call(app_classes.include?(prefix + name), "Incomplete semantic family: #{prefix + name}") }
+    prefixes.each { |prefix| check.call(core_classes.include?(prefix + name), "Incomplete semantic family: #{prefix + name}") }
   end
 end
 
@@ -174,7 +171,6 @@ sources.each do |path|
     end
   end
   # Tables can promise classes even when there is no runnable HTML example.
-  # Ignore migration/removed sections and Tailwind comparison source columns.
   scan_source = source
     .sub(/^## Removed in v\d+.*?(?=^## |\z)/m, "")
     .sub(/^## Migrating to v\d+.*?(?=^## |\z)/m, "")
@@ -195,11 +191,11 @@ banner = "v#{version}#{ref == 'main' ? '+dev' : ''}"
 check.call(core.lines.first.include?("TACHYONS NEO #{banner} |"), "CSS version banner must be #{banner}")
 check.call(File.read("tachyons.min.css").lines.first.include?("TACHYONS NEO #{banner} |"), "Minified CSS version banner must be #{banner}")
 check.call(YAML.load_file("_data/releases.yml").first.fetch("version") == "v#{version}", "Site version differs from latest changelog entry")
-check.call(readme.scan(%r{tachyons-neo@([^/]+)/(?:tachyons(?:\.min)?|app)\.css}).flatten.uniq == [ref], "README downloads must match cdn_ref #{ref}")
+check.call(readme.scan(%r{tachyons-neo@([^/]+)/tachyons(?:\.min)?\.css}).flatten.uniq == [ref], "README downloads must match cdn_ref #{ref}")
 status = readme[/<!-- RELEASE:STATUS -->(.*?)<!-- \/RELEASE:STATUS -->/m, 1].to_s
 check.call(ref == "main" ? status.include?("Development documentation: main") : status.include?("Released documentation: v#{version}"), "README release status differs from site")
 %w[index.html docs/index.md].each do |path|
-  check.call(File.read(path).scan("@{{ site.cdn_ref }}").size >= 2, "#{path}: CDN links must use site.cdn_ref")
+  check.call(File.read(path).scan("@{{ site.cdn_ref }}").size >= 1, "#{path}: CDN links must use site.cdn_ref")
 end
 
 if release&.match?(semver_tag)
@@ -210,16 +206,15 @@ if release&.match?(semver_tag)
     previous = latest.delete_prefix("v").split(".").map(&:to_i)
     proposed = release.delete_prefix("v").split("-", 2).first.split(".").map(&:to_i)
     check.call((proposed <=> previous) == 1, "Release #{release} must be newer than #{latest}")
-    old_css = %w[tachyons.css app.css].map do |path|
-      text, result = Open3.capture2("git", "show", "#{latest}:#{path}")
-      check.call(result.success?, "Cannot read #{latest}:#{path}")
-      text
+    old_css = %w[tachyons.css app.css].filter_map do |path|
+      text, result = Open3.capture2e("git", "show", "#{latest}:#{path}")
+      text if result.success?
     end.join("\n")
-    removed = (classes(old_css) - (core_classes | app_classes)) | (variables(old_css) - all_variables)
+    removed = (classes(old_css) - core_classes) | (variables(old_css) - all_variables)
     check.call(removed.empty? || proposed[0] > previous[0], "Public API removed since #{latest}; use a major release: #{removed.to_a.sort.join(', ')}")
   end
 elsif ref != "main"
-  %w[tachyons.css tachyons.min.css app.css].each do |path|
+  %w[tachyons.css tachyons.min.css].each do |path|
     tagged, result = Open3.capture2e("git", "show", "#{ref}:#{path}")
     check.call(result.success? && tagged == File.read(path), "#{path} differs from #{ref}; mark this checkout as development or prepare a release")
   end
@@ -229,4 +224,4 @@ if errors.any?
   warn errors.map { |message| "FAIL #{message}" }.join("\n")
   exit 1
 end
-puts "Consistency OK: #{scale_tokens.size} scale tokens + #{palette_data.fetch('families').size} OKLCH color families, #{variants.fetch('s').size} responsive utilities per step, #{sources.size} example sources, #{ref} documentation."
+puts "Consistency OK: #{scale_tokens.size} scale tokens + #{palette_data.fetch('families').size} OKLCH color families, #{variants.fetch('s').size} responsive utilities per step, #{sources.size} example sources, #{core_kb} gzipped, #{ref} documentation."

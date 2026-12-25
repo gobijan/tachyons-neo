@@ -18,8 +18,13 @@
   .grow-large,
   .grow-large:hover,
   .grow-large:focus-visible,
-  .grow-large:active {
+  .grow-large:active,
+  .fade-y {
     transform: none;
+    transition: none;
+  }
+
+  dialog.fade-y::backdrop {
     transition: none;
   }
 }

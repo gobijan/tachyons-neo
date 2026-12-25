@@ -1,7 +1,7 @@
 {
   "name": "tachyons-neo",
   "version": "5.0.0-dev",
-  "description": "A small, composable CSS toolkit with container queries, OKLCH design tokens, cascade layers, CSS Grid, and an optional semantic app layer.",
+  "description": "A small, composable CSS toolkit with container queries, OKLCH design tokens, cascade layers, CSS Grid, and built-in light/dark semantic UI.",
   "license": "MIT",
   "repository": "github:gobijan/tachyons-neo",
   "style": "tachyons.min.css",

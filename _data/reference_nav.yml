@@ -18,9 +18,9 @@
   items:
     - label: Design Tokens
       url: /docs/tokens/
-- title: App Layer
+- title: Semantic UI
   items:
-    - label: App CSS
+    - label: Themes & UI
       url: /docs/app-css/
 - title: Patterns
   items:

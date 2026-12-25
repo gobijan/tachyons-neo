@@ -22,7 +22,7 @@
   url: /docs/responsive/
   summary: Open-ended rem container queries with page-level defaults and component-local .root containers.
   classes: -s, -m, -l, -xl, root
-- title: App CSS
+- title: Themes & UI
   url: /docs/app-css/
-  summary: Optional semantic product UI layer for themes, surfaces, text ramps, borders, focus, forms, and states.
+  summary: Built-in semantic layer for light/dark themes, surfaces, text ramps, borders, focus, native forms, and states.
   classes: bg-surface-*, text-*, accent, current-*, focus-ring

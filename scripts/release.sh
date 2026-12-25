@@ -70,7 +70,7 @@ date_iso="$(date +%Y-%m-%d)"
 # Diff of real changes since the previous tag, using src/ rather than built bundles.
 diff_text=""
 if [[ "$latest" != "v0.0.0" ]]; then
-  diff_text="$(git diff "${latest}..HEAD" -- src app.css index.html README.md _config.yml _data docs \
+  diff_text="$(git diff "${latest}..HEAD" -- src index.html README.md _config.yml _data docs \
     | grep -Ev "^[-+]version: \"[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?\"" \
     || true)"
 fi
@@ -202,7 +202,6 @@ npm run build
 # unpinned forms alone. Development @main refs become release pins as well.
 sed -i.bak -E \
   -e "s~tachyons-neo@(${version_pattern}|main)/tachyons(\.min)?\.css~tachyons-neo@${new}/tachyons\2.css~g" \
-  -e "s~tachyons-neo@(${version_pattern}|main)/app\.css~tachyons-neo@${new}/app.css~g" \
   README.md
 rm -f README.md.bak
 

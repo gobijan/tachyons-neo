@@ -18,7 +18,7 @@ function fixture (t, files) {
 
 test('native imports preserve cascade layer order and entry rules', t => {
   const entry = fixture(t, {
-    'entry.css': `@layer reset, tokens, utilities, app, debug;
+    'entry.css': `@layer reset, tokens, utilities, debug;
       @import './reset.css' layer(reset);
       @import './utility.css' layer(utilities);
       .application { color: blue; }`,
@@ -64,8 +64,9 @@ test('responsive generation emits open-ended rem container queries in s, m, l, x
   }
 })
 
-test('shipped bundle preserves layer order reset < tokens < utilities < app < debug', () => {
-  const root = postcss.parse(fs.readFileSync(path.join(__dirname, '..', 'tachyons.css'), 'utf8'))
+test('shipped bundle preserves layer order reset < tokens < utilities < debug and native light-dark()', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'tachyons.css'), 'utf8')
+  const root = postcss.parse(css)
   const seen = []
   for (const node of root.nodes) {
     if (node.type === 'atrule' && node.name === 'layer') {
@@ -74,7 +75,9 @@ test('shipped bundle preserves layer order reset < tokens < utilities < app < de
       }
     }
   }
-  assert.deepEqual(seen, ['reset', 'tokens', 'utilities', 'app', 'debug'])
+  assert.deepEqual(seen, ['reset', 'tokens', 'utilities', 'debug'])
+  assert.match(css, /light-dark\(/)
+  assert.doesNotMatch(css, /--lightningcss-light/)
 })
 
 test('shipped bundle preserves cross-module cascade contracts and OKLCH shadows', () => {

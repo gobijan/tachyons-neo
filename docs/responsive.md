@@ -39,7 +39,7 @@ Layout, spacing, sizing, border, shadow, opacity, and typography utilities have 
 | Shadow, opacity, and rotate | `shadow-3-m`, `o7-s`, `rotate-90-l` |
 | Type and visibility | `f6-m`, `lh-copy-l`, `tc-s`, `nowrap-l`, `clip-s` |
 
-Color, hover/focus effects, z-index, debug helpers, and semantic `app.css` utilities are base-only. They do not have `-s`, `-m`, `-l`, or `-xl` variants.
+Color, hover/focus effects, z-index, debug helpers, and semantic UI utilities (`surface-*`, `text-*`, `accent`, `current-*`, etc.) are base-only. They do not have `-s`, `-m`, `-l`, or `-xl` variants.
 
 ## Page-Level Behavior
 

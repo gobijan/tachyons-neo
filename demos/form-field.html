@@ -1,7 +1,7 @@
 <!--
   Form fields — canonical styling for Rails form_with output
   Covers: text, textarea, select, radio group, native switch toggle, hint + aria-invalid error states
-  Zero utility soup: app.css @layer reset gives every native form element smooth, minimalist defaults
+  Zero utility soup: @layer reset gives every native form element smooth, minimalist defaults
   that layout utilities (w-100, resize-none) can still override cleanly.
 -->
 <!DOCTYPE html>
@@ -12,7 +12,6 @@
   <title>Form fields — tachyons-neo demo</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../tachyons.css">
-  <link rel="stylesheet" href="../app.css">
 </head>
 <body class="p5 p6-s sans-serif bg-surface-base text-1">
 
@@ -20,7 +19,7 @@
     <header class="flex flex-column g2 pb4 bb b--border-1">
       <a href="./" class="link f1 text-3 hover-text-1 mb3">&larr; Demos</a>
       <h1 class="f5 fw6 lh-title m0">Form Fields</h1>
-      <p class="f2 text-2 m0">Plain Rails <code>form_with</code> HTML—polished out of the box by <code>app.css</code>.</p>
+      <p class="f2 text-2 m0">Plain Rails <code>form_with</code> HTML—polished out of the box by <code>@layer reset</code>.</p>
     </header>
 
     <form class="flex flex-column g5">

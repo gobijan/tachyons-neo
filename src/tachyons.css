@@ -1,11 +1,13 @@
-@layer reset, tokens, utilities, app, debug;
+@layer reset, tokens, utilities, debug;
 
-/* Reset */
+/* Reset & Native Controls */
 @import './_reset.css' layer(reset);
+@import './_controls.css' layer(reset);
 
-/* Tokens */
+/* Tokens & Semantic Theme */
 @import './_colors.css' layer(tokens);
 @import './_variables.css' layer(tokens);
+@import './_theme.css' layer(tokens);
 
 /* Layout & Structure */
 @import './_box-sizing.css' layer(utilities);
@@ -54,9 +56,10 @@
 @import './_tables.css' layer(utilities);
 @import './_nested.css' layer(utilities);
 
-/* Colors, Effects & Interaction */
+/* Colors, Semantic UI, Effects & Interaction */
 @import './_skins.css' layer(utilities);
 @import './_skins-pseudo.css' layer(utilities);
+@import './_semantic.css' layer(utilities);
 @import './_opacity.css' layer(utilities);
 @import './_rotations.css' layer(utilities);
 @import './_visibility.css' layer(utilities);

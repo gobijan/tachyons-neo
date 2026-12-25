@@ -253,6 +253,30 @@ async (page) => {
   assert(contracts.linkDeco.includes("underline"), `link underline failed: ${JSON.stringify(contracts)}`);
   assert(contracts.shadow && contracts.shadow !== "none" && !contracts.shadow.includes("0, 0, 0"), `OKLCH --shadow-color failed: ${JSON.stringify(contracts)}`);
   assert(contracts.scopedSubtle !== contracts.rootSubtle, `Scoped [data-theme] --accent-subtle did not derive: ${JSON.stringify(contracts)}`);
+
+  // Verify semantic and palette utilities share @layer utilities and compose on hover in both directions.
+  await page.evaluate(() => {
+    const box = document.createElement("div");
+    box.id = "c-hover-probe";
+    box.style.cssText = "position:fixed;top:0;left:0;z-index:9999;display:flex;gap:8px";
+    box.innerHTML = `
+      <button type="button" id="c-h1" class="button-reset bg-surface-1 hover-bg-gray-10 p3">A</button>
+      <button type="button" id="c-h2" class="button-reset bg-blue-10 hover-bg-surface-2 p3">B</button>
+    `;
+    document.body.append(box);
+  });
+  try {
+    const h1Rest = await page.locator("#c-h1").evaluate((e) => getComputedStyle(e).backgroundColor);
+    const h2Rest = await page.locator("#c-h2").evaluate((e) => getComputedStyle(e).backgroundColor);
+    await page.locator("#c-h1").hover();
+    const h1Hover = await page.locator("#c-h1").evaluate((e) => getComputedStyle(e).backgroundColor);
+    await page.locator("#c-h2").hover();
+    const h2Hover = await page.locator("#c-h2").evaluate((e) => getComputedStyle(e).backgroundColor);
+    assert(h1Hover !== h1Rest, `Semantic base + palette hover failed: ${JSON.stringify({ h1Rest, h1Hover })}`);
+    assert(h2Hover !== h2Rest, `Palette base + semantic hover failed: ${JSON.stringify({ h2Rest, h2Hover })}`);
+  } finally {
+    await page.evaluate(() => document.getElementById("c-hover-probe")?.remove());
+  }
   // Verify html acts as the default page-level query container at -l (1100px) and -xl (1440px).
   const pageContainer = {};
   for (const width of [1100, 1440]) {
@@ -385,7 +409,7 @@ async (page) => {
 
   await page.evaluate(() => { localStorage.removeItem("neo-site-mode"); document.documentElement.removeAttribute("data-theme"); });
 
-  // Verify native switch and default form controls in app.css reset layer
+  // Verify native switch and default form controls in @layer reset
   await visit("/demos/inputs.html");
   const forms = await page.evaluate(() => {
     const sw = document.querySelector('input[type="checkbox"][switch]');
@@ -545,9 +569,9 @@ async (page) => {
   assert(await page.getByRole("button").getAttribute("aria-describedby") === "demo-tooltip", "Tooltip must describe its trigger");
 
   // Exercise the shipped fallback even in a browser supporting contrast-color().
-  await page.route("**/app.css", async route => {
+  await page.route("**/tachyons*.css", async route => {
     const response = await route.fetch();
-    const body = (await response.text()).replace("@supports (color: contrast-color(white))", "@supports (color: unsupported-neo-color(white))");
+    const body = (await response.text()).replace(/@supports\s*\(color:\s*contrast-color\(white\)\)/g, "@supports (color: unsupported-neo-color(white))");
     await route.fulfill({ response, body });
   });
   try {
@@ -558,7 +582,7 @@ async (page) => {
       assert(JSON.stringify(fallback) === JSON.stringify(themes[scheme]), `Contrast fallback differs in ${scheme}: ${JSON.stringify({ native: themes[scheme], fallback })}`);
     }
   } finally {
-    await page.unroute("**/app.css");
+    await page.unroute("**/tachyons*.css");
     await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
   }
   return { pages: paths.length, widths: viewportWidths, themes: "passed", containers: "passed", motion: "passed", interactions: "passed", contrastFallback: "passed", focusContrast: "passed" };
