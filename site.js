@@ -37,8 +37,17 @@
       modeBtn.setAttribute("title", label);
     }
 
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", isDark ? "#0b0b0d" : "#ffffff");
+    const themeMetas = document.querySelectorAll('meta[name="theme-color"]');
+    if (pref === "system") {
+      themeMetas.forEach((meta) => {
+        const media = meta.getAttribute("media") || "";
+        meta.setAttribute("content", media.includes("dark") ? "#090909" : "#ffffff");
+      });
+    } else {
+      themeMetas.forEach((meta) => {
+        meta.setAttribute("content", isDark ? "#090909" : "#ffffff");
+      });
+    }
   };
 
   applyMode(getSavedMode());

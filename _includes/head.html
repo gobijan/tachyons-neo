@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title and page.title != site.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#090909" media="(prefers-color-scheme: dark)">
 <script>
   try {
     var m = localStorage.getItem("neo-site-mode");
@@ -14,6 +14,8 @@
 </script>
 <link rel="stylesheet" href="{{ '/neo.min.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/site.css' | relative_url }}">
-<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<link rel="icon" href="{{ '/favicon.ico?v=5' | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ '/favicon.svg?v=5' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png?v=5' | relative_url }}">
+<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 {% seo title=false %}
